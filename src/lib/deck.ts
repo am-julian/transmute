@@ -78,6 +78,9 @@ export function upgradeRows<C extends Card>(deck: Upgraded<C>): UpgradeRow<C>[] 
   return [...rows].sort((a, b) => order(a[0]) - order(b[0])).map(([, r]) => r);
 }
 
+/** Is the commander the only card to buy? A free build is owned cards only, but its commander needn't be owned. */
+export const onlyCommanderToBuy = (deck: { buy_list: { role?: string | null }[] }) => deck.buy_list.length === 1 && deck.buy_list[0].role === "commander";
+
 export type Trade = { adds?: string[]; loses?: string[]; both?: string[] };
 /** Why a swap is better or worse: "Adds to: draw off big power. Loses: a board wipe." */
 export function tradeLine({ adds = [], loses = [], both = [] }: Trade, commander = ""): string {
