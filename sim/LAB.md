@@ -18,7 +18,7 @@ A scheduled Claude Code session fires every hour, reads this file and follows it
 
 `python3 pipeline/shift.py play` plays in chunks of 20 games, on every core, and pushes after each. Beside each chunk it builds a new commander, up to the day's number. The games go where they can settle most commanders (`pipeline/pods.py`, `pipeline/strength.py`). Never build, pick or judge a deck by hand.
 
-Each push includes `data/sims/`, with a copy of every deck in `data/decks/` that has played. If those come from your own cards, run the lab in a private copy.
+Each push includes `data/sims/`, with a copy of every deck in `data/decks/` that has played. So run the lab in a private copy: here git ignores that folder. At the end of the copy's `.gitignore`, add the lines `# This is a private copy` (`pipeline/collection_check.py` then lets your own files into git) and `!/data/sims/`.
 
 Check every 10 minutes with `python3 pipeline/shift.py status`, and do what it says. `python3 pipeline/shift.py feeds <folder>` writes the data for a rankings page.
 

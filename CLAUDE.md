@@ -21,6 +21,13 @@ Commander deck builder: a Next.js app (`src/`) over a Python pipeline (`pipeline
 - Right after opening a PR, start a code review of it in a subagent. Don't merge before the review has reported and what it confirmed is fixed.
 - Before starting a change, list the open PRs and their files, so two sessions don't edit the same thing.
 
+## This repo is public
+
+- Commits, branch names, PR titles, descriptions and comments can be read by anyone the moment they're pushed or posted. Leave out the names of friends and raters, quotes from ratings or feedback, personal email addresses, and links to Claude sessions.
+- Write code in a clone that holds no private data. Collections, friends' lists, ratings and the lab's games belong in a private copy. Nothing goes from that copy into this one.
+- Never add a file under `data/` with `git add -f`, or loosen `.gitignore`, without the owner's word. `pipeline/collection_check.py` fails if a card list, a deck or a simulated game gets in.
+- Never push a branch that starts with `sims/` here: those are the lab's results.
+
 ## Lessons
 
 - Shared lessons (`data/lessons/_all.json`) are guidelines a build can set aside with a reason, not rules. Prompts take them from `plan.guidelines()`.

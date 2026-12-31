@@ -70,8 +70,7 @@ __pycache__/
 # The shipped game plans are in git; new ones stay with you, since your notes are saved in them (git add -f shares one)
 !/data/plans/
 /data/plans/*
-# The lab's results: it commits these itself (sim/LAB.md)
-!/data/sims/
+# Simulated games stay out too. To run the lab, use a private copy and allow data/sims/ there (sim/LAB.md)
 # Half-written files, if the app is stopped while it saves
 .*.tmp
 *.tmp

@@ -27,7 +27,10 @@ PRIVATE = ["collection.csv", ".collection.csv.123.tmp", "collection.csv.restore-
            "collections/.r1.csv.123.tmp", "collection-sources/r1/idle/a.txt", "demo_owned.csv", "decks/my-deck.json", "decks/my-deck.txt", "decks/r1/my-deck.json",
            "decks/history/my-deck.json", "decks/.my-deck.json.123.tmp", "bench/runs/a.json", "bench/latest.md", "plans/my-commander.json", "plans/old/a.json",
            "plans/a--imported.json", "lessons/goad.json", "evals/r1.json", "human/a.txt", "ratings.jsonl", "feedback.jsonl", "waitlist.jsonl", "prefs.json", "unfinished.json",
+           "sims/games.jsonl", "sims/notes/2027-01-01.md", "sims/lessons/first-groups/run.json",
            ".restore-undo/a.tar.gz", ".seed-backup/a", "anything-new.json"]
+MARK = "# This is a private copy"  # a line in .gitignore. Such a copy may hold your own cards and the lab's games, so only the first checks count there
+private = MARK in (ROOT / ".gitignore").read_text().splitlines()
 fails = []
 
 
@@ -50,15 +53,18 @@ with tempfile.TemporaryDirectory() as tmp:
     check("another collection is never filled in", (cardbase.seed_collection(), cardbase.COLLECTION.exists()), (False, False))
 
 # What git holds must be the samples as they shipped: with your own cards saved over one, this fails before you push.
-for name, want in SHIPPED.items():
+for name, want in SHIPPED.items() if not private else ():
     f = ROOT / "data" / name
     check(f"data/{name} is as it shipped (to put it back: git checkout data/{name})", f.exists() and hashlib.sha256(f.read_bytes()).hexdigest()[:16], want)
-if (ROOT / ".git").exists():
+if private:
+    print("collection_check: a private copy, so what is in git wasn't checked")
+elif (ROOT / ".git").exists():
     git = lambda *a: subprocess.run(["git", "-C", str(ROOT), *a], capture_output=True, text=True)  # noqa: E731
     for f in PRIVATE:
         check(f"git ignores data/{f}", git("check-ignore", "-q", "--no-index", f"data/{f}").returncode, 0)
     tracked = [f.removeprefix("data/") for f in git("ls-files", "data/collection*", "data/decks").stdout.split()]
     check("the samples are the only card lists and decks in git", sorted(tracked), sorted(SHIPPED))
+    check("no simulated games in git", git("ls-files", "data/sims").stdout.split(), [])
     for f in git("ls-files", "data/plans").stdout.split():
         check(f"{f} holds none of your notes", json.loads((ROOT / f).read_text()).get("lessons") or [], [])
 else:
