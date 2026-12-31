@@ -1,19 +1,18 @@
 """Offline checks for Upgrade (decklist.propose and decklist.apply): what is offered, and which deck it's saved to.
 
-Needs card data (npm run index). Works on copies: no deck is touched."""
+Needs card data (npm run index). It builds its own deck in a temporary folder: no deck is touched, and none has to be there."""
 import json
+import os
 import sys
 import tempfile
 from pathlib import Path
 
+os.environ["TRANSMUTE_NO_CLAUDE"] = "1"
 sys.path.insert(0, str(Path(__file__).parent))
-from common import DATA, DECKS  # noqa: E402
+from common import DATA  # noqa: E402
 
 if not (DATA / "scryfall" / "oracle-cards.jsonl.gz").exists():
     print("upgrade_check skipped: no card data yet (run: npm run index)")
-    sys.exit()
-if not (DECKS / "ghalta-primal-hunger.json").exists():  # a free build from your own collection, which this repo doesn't hold
-    print("upgrade_check skipped: build Ghalta, Primal Hunger on the site first")
     sys.exit()
 
 import api  # noqa: E402
@@ -22,6 +21,8 @@ import cardbase  # noqa: E402
 import decklist  # noqa: E402
 import finish  # noqa: E402
 import naming  # noqa: E402
+import plan  # noqa: E402
+import shells  # noqa: E402
 import swap  # noqa: E402
 
 fails = []
@@ -58,14 +59,26 @@ def refused(what, *a, says="", **kw):
         check(what, says in str(e), True)
     check(f"{what}: nothing is saved", {p.name: p.read_text() for p in tmp.glob("*.json")}, before)
 
-(tmp / f"{free}.json").write_text((DECKS / f"{free}.json").read_text())
+(tmp / f"{free}.json").write_text(json.dumps(shells.build_for("Ghalta, Primal Hunger", save=False, cb=cb)))
 start = load(free)
 offer = decklist.propose(free, 50, cb)["swaps"]
 buy = [r for r in offer if r["buy"]]
 ins, outs = [r["in"]["name"] for r in offer], [r["out"]["name"] for r in offer if "Basic" not in r["out"]["type"]]
 check("no row needs another", (set(ins) & set(outs), len(set(ins)), len(set(outs))), (set(), len(ins), len(outs)))
-lands = [r for r in offer if r["land"]]
-check("a land's row cuts a land the deck has", (len(lands) > 0, all(r["out"]["name"] in {c["name"] for c in start["cards"] if "Land" in c["type"]} for r in lands)), (True, True))
+# The same deck on basics alone, with a plan that names lands from the card list.
+wants = plan.load("Ghalta, Primal Hunger")
+real_plans, plan.PLANS = plan.PLANS, tmp / "plans"
+named = [c.name.lower() for c in cb.owned() if c.is_land and not c.basic and c.ci in ("", "G")][:4]
+wants = {**wants, "steps": [*wants["steps"][:2], {"label": "These lands", "kind": "enabler", "target": 4, "weight": 1.5, "match": {"cards": named}}]}
+plan.save("Ghalta, Primal Hunger", wants)
+plain = [c for c in start["cards"] if c.get("qty") or "Land" not in c["type"]]
+spare = len(start["cards"]) - len(plain)
+(tmp / f"{free}.json").write_text(json.dumps({**start, "plan": wants, "basics": {"Forest": start["basics"]["Forest"] + spare},
+                                              "cards": [{**c, "qty": c["qty"] + spare} if c.get("qty") else c for c in plain]}))
+lands = [r for r in decklist.propose(free, 50, cb)["swaps"] if r["land"]]
+check("a land's row cuts a land the deck has", (len(lands) > 0, all(r["out"]["name"] == "Forest" for r in lands)), (True, True))
+plan.PLANS = real_plans
+(tmp / f"{free}.json").write_text(json.dumps(start))
 check("$50 offers cards to buy, within it", (len(buy) > 2, sum(r["usd"] for r in buy) <= 50), (True, True))
 refused("no new deck during a round", free, pairs(buy), budget=50, new_ok=False, says="eval round")
 refused("a card is cut once", free, [{**r, "out": pairs(buy)[0]["out"]} for r in pairs(buy)[:2]], budget=50, says="only be cut once")

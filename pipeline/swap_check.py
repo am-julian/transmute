@@ -1,11 +1,15 @@
 """Offline checks for one-card changes (pipeline/swap.py) and for the plan an older deck is judged by (plan.built_with).
 
-The swaps need card data (npm run index); without it only the plan checks run. Works on copies: no deck is touched."""
+The swaps need card data (npm run index); without it only the plan checks run. It builds its own decks, from the plans in
+data/plans and your card list, in a temporary folder: no deck is touched, and none has to be there."""
 import json
+import os
+import shutil
 import sys
 import tempfile
 from pathlib import Path
 
+os.environ["TRANSMUTE_NO_CLAUDE"] = "1"
 sys.path.insert(0, str(Path(__file__).parent))
 import adds  # noqa: E402
 import cardfit  # noqa: E402
@@ -14,7 +18,7 @@ import feedback  # noqa: E402
 import finish  # noqa: E402
 import plan  # noqa: E402
 import swap  # noqa: E402
-from common import DATA, DECKS, load_prefs  # noqa: E402
+from common import DATA, load_prefs  # noqa: E402
 
 fails = []
 
@@ -115,16 +119,30 @@ cardfit.DIR, cardfit._shared = real_dir, real_shared
 
 if (DATA / "scryfall" / "oracle-cards.jsonl.gz").exists():
     import cardbase
+    import shells
 
     cb = cardbase.load()
     adds.DECKS = swap.DECKS = finish.DECKS = tmp
     import unfinished
     swap.BEFORE, unfinished.FILE = tmp / "swap-before.json", tmp / "unfinished.json"  # a killed check leaves nothing behind for the real decks
     names = lambda d: sorted(c["name"] for c in d["cards"] for _ in range(c.get("qty") or 1))  # noqa: E731
-    # Irulan's first deck was built from a plan that has since been rewritten (a full rebuild changes 28 cards of it).
+    ghalta, irulan = "Ghalta, Primal Hunger", "Princess Irulan Corrino"
+    built = {}
+    for name, how in ((ghalta, {}), (ghalta, {"mode": "finish", "budget": 50}), (irulan, {}), (irulan, {"mode": "finish", "budget": 50}),
+                      ("Joel, Resolute Survivor + Abby, Merciless Soldier", {}), ("The Ur-Dragon", {"playstyle": "goad"})):
+        d = shells.build_for(name, save=False, cb=cb, prefs=load_prefs(), **how)
+        built[d["slug"]] = json.dumps(d)
+    put = lambda slug: (tmp / f"{slug}.json").write_text(built[slug])  # noqa: E731  the deck as it was built
+    # Irulan's plan is rewritten after her deck is built: a swap still goes by the plan the deck came from (a full rebuild
+    # would change many of its cards).
+    plan.PLANS = tmp / "plans"
+    shutil.copytree(real_plans, plan.PLANS)
+    on_file = plan.load(irulan)
+    plan.save(irulan, {**on_file, "steps": on_file["steps"][:-1] + [{**on_file["steps"][-1], "label": "Rewritten"}]})
+    check("the rewritten plan is on file", labels(plan.load(irulan))[-1], "Rewritten")
     for slug in ("princess-irulan-corrino", "ghalta-primal-hunger--finish"):
-        was = json.loads((DECKS / f"{slug}.json").read_text())
-        (tmp / f"{slug}.json").write_text(json.dumps(was))
+        put(slug)
+        was = json.loads(built[slug])
         for land in (False, True):
             ctx = swap.context(cb, slug)
             out = next(c for c in ctx[5] if c.is_land == land and not c.mdfc_land and c.name not in load_prefs()["always"])
@@ -144,7 +162,7 @@ if (DATA / "scryfall" / "oracle-cards.jsonl.gz").exists():
 
     # What a card came in for is kept, through later swaps and back again.
     slug = "ghalta-primal-hunger--finish"
-    (tmp / f"{slug}.json").write_text((DECKS / f"{slug}.json").read_text())
+    put(slug)
     on = lambda n: next((c.get("replaces") for c in json.loads((tmp / f"{slug}.json").read_text())["cards"] if c["name"] == n), None)  # noqa: E731
     first, was = next((c["name"], c["replaces"]) for c in json.loads((tmp / f"{slug}.json").read_text())["cards"] if c.get("replaces"))
     names_in = [first]
@@ -158,7 +176,7 @@ if (DATA / "scryfall" / "oracle-cards.jsonl.gz").exists():
     swap.change(cb, ctx, swap.in_deck(ctx, names_in[2]), cb.find(first))
     check("a card that comes back says what it said before", on(first), was)
     free = "ghalta-primal-hunger"
-    (tmp / f"{free}.json").write_text((DECKS / f"{free}.json").read_text())
+    put(free)
     ctx = swap.context(cb, free)
     out = next(c for c in ctx[5] if not c.is_land and not c.mdfc_land and c.name.lower() not in ctx[7])
     dear = next(c for c in cb.cards.values() if not c.owned and not c.is_land and not c.mdfc_land and c.ci == "G" and c.usd and not swap.in_deck(ctx, c.name))
@@ -167,8 +185,7 @@ if (DATA / "scryfall" / "oracle-cards.jsonl.gz").exists():
 
     # Partners: the second commander is never a cut or a buy. Playstyle decks keep their playstyle.
     slug = "joel-resolute-survivor-abby-merciless-soldier"
-    was = json.loads((DECKS / f"{slug}.json").read_text())
-    (tmp / f"{slug}.json").write_text(json.dumps(was))
+    put(slug)
     ctx = swap.context(cb, slug)
     abby = ctx[1].partners[1]
     check("partner is protected", abby.lower() in ctx[7], True)
@@ -181,8 +198,7 @@ if (DATA / "scryfall" / "oracle-cards.jsonl.gz").exists():
     except ValueError:
         pass
     slug = "the-ur-dragon--goad"
-    was = json.loads((DECKS / f"{slug}.json").read_text())
-    (tmp / f"{slug}.json").write_text(json.dumps(was))
+    put(slug)
     ctx = swap.context(cb, slug)
     out = next(c for c in ctx[5] if not swap.is_land(c) and c.name.lower() not in ctx[7])
     check("playstyle kept", swap.change(cb, ctx, out, swap.best(cb, ctx, out))["readout"]["playstyle"], "goad")
@@ -205,14 +221,13 @@ if (DATA / "scryfall" / "oracle-cards.jsonl.gz").exists():
     check("a name that ends in a mark", who("replace with To Arms!"), [("To Arms!", True)])
     check("plain words aren't cards", who("too slow, and I fear the opposition will murder it"), [])
     slug = "ghalta-primal-hunger--finish"
-    ghalta = "Ghalta, Primal Hunger"
     feedback.LOG, feedback.PREFS = tmp / "notes.jsonl", tmp / "note-prefs.json"
     real_prefs, feedback.load_prefs = feedback.load_prefs, lambda: json.loads(feedback.PREFS.read_text())
     real_claude, asked = feedback.run_claude, []
 
     def note_on(text, says, land=False):
         """Swap a card out, answer the note, and hand back (reply, the deck on file, the prompt)."""
-        (tmp / f"{slug}.json").write_text((DECKS / f"{slug}.json").read_text())
+        put(slug)
         feedback.PREFS.write_text(json.dumps(load_prefs()))
         asked.clear()
         feedback.run_claude = lambda prompt, **_: (asked.append(prompt), says(prompt))[1]
@@ -263,17 +278,18 @@ if (DATA / "scryfall" / "oracle-cards.jsonl.gz").exists():
     feedback.LOG, feedback.PREFS = tmp / "log.jsonl", tmp / "prefs.json"
     feedback.load_prefs = adds.load_prefs = lambda: json.loads(feedback.PREFS.read_text())
     feedback.PREFS.write_text(json.dumps(load_prefs()))
-    irulan, start = "Princess Irulan Corrino", names(json.loads((tmp / f"{slug}.json").read_text()))
-    a = feedback.replace(irulan, "Otter-Penguin", cb=cb, deck_slug=slug)["added"][0]
+    start, ctx = names(json.loads((tmp / f"{slug}.json").read_text())), swap.context(cb, slug)
+    gone = next(c.name for c in ctx[5] if not swap.is_land(c) and c.name.lower() not in ctx[7])
+    a = feedback.replace(irulan, gone, cb=cb, deck_slug=slug)["added"][0]
     b = feedback.replace(irulan, a, cb=cb, deck_slug=slug)["added"][0]
-    check("undo through two swaps", names(feedback.unban(irulan, "Otter-Penguin", slug, cb)), start)
+    check("undo through two swaps", names(feedback.unban(irulan, gone, slug, cb)), start)
     now = names(feedback.unban(irulan, a, slug, cb))
     check("a slot that's gone costs no card", now, start)
     other = "princess-irulan-corrino--finish"
-    (tmp / f"{other}.json").write_text((DECKS / f"{other}.json").read_text())
+    put(other)
     mine = names(json.loads((tmp / f"{other}.json").read_text()))
-    feedback.replace(irulan, "Otter-Penguin", cb=cb, deck_slug=slug)
-    check("undo from another deck leaves it alone", names(feedback.unban(irulan, "Otter-Penguin", other, cb)), mine)
+    feedback.replace(irulan, gone, cb=cb, deck_slug=slug)
+    check("undo from another deck leaves it alone", names(feedback.unban(irulan, gone, other, cb)), mine)
 
 print("\n".join(["swap_check FAILED:"] + fails) if fails else "swap_check: all passed")
 sys.exit(bool(fails))
