@@ -1,0 +1,187 @@
+{
+ "about": "The first round of lesson tests (sim/LESSON-TESTS.md). The deck lessons of the Dec 29 and 30 notes join `lessons` on Dec 31, before anything is written down. `asked`: the round of blind predictions a lesson was in, word for word.",
+ "always": [
+  "Extra combats are not extra turns: they give no new untap, upkeep or draw step."
+ ],
+ "groups": {
+  "notes": [
+   "A card belongs in a step only if its own text does that step's job: Zulaport Cutthroat drains but makes no tokens, Imprisoned in the Moon is removal not ramp, and a creature that draws once when it enters is not a draw engine.",
+   "Judge a card by what it gives for its cost: in a deck that cares about power, a 3-mana creature with 1 power is a poor card even if it helps later.",
+   "A fast or aggressive plan keeps its curve low: few cards at 5 or more mana, and no cards that only matter late in the game.",
+   "Don't run cards for a resource or synergy the deck won't have: treasure or Dwarf payoffs without treasures or Dwarves, artifact payoffs for a commander that isn't an artifact, a land that needs a wide board in a deck that won't have one.",
+   "Don't add an effect the commander gives for free (haste for creatures that already have it, evasion for a commander with trample). An effect the commander has at a cost, like a 3-mana blink, is worth redundancy.",
+   "Name how the deck wins: the win step lists the cards that end the game (Sheoldred), not the engines that set it up (Howling Mine).",
+   "Lands are cards: a land that does a step's job counts for that step (Talon Gates of Madara protects a creature, Gaea's Cradle ramps a creature deck), and the budget can go to lands as well as spells.",
+   "The plan fits the commander, not the archetype: Tannuk's warp lets any artifact or red creature be cast for 3, so it is a big-mana deck of haymakers, not low-curve aggro.",
+   "When the commander's text sets a threshold (an opponent losing 3 or more life in a turn, 3 or more poison counters), a card only counts toward it if it gets there on its own or reliably with others: a 1-point drain doesn't feed a 3-life trigger.",
+   "Field of the Dead and other cards that need lands with different names only belong in a deck with at least 8 differently named lands. A commander that puts many lands onto the battlefield (The Gitrog) gets there easily; a deck of mostly basics does not.",
+   "A commander bends a rule, often with a drawback. A few cards that dodge the drawback make a subtheme, never the main plan: Tannuk's warped cards are exiled at end step, so some blink keeps them; Nikya can't cast noncreature spells, so some adventure or omen creatures (Bloomvine Regent).",
+   "When the commander's text sets a bar that attackers reach (an opponent losing 3 or more life), pick attackers whose own power meets it. Don't plan anthems to push small attackers over the bar.",
+   "A plan step is a job this commander needs. Generic jobs belong to the role counts, not a step: 'pay for recasts' is ramp, 'refill' is card draw (repeatable or burst, not cantrips). Staples like Sol Ring and Fierce Guardianship go in as staples, not because a step's wording happens to fit them.",
+   "Don't plan a step that undoes a cost the deck pays on purpose; play more of the good thing instead. The Gitrog sacrifices saddlers, so it needs more big cheap saddlers and protection for Gitrog, not a step that returns saddlers.",
+   "When the commander triggers on a card type (Talrand: instants and sorceries), every fuel step is that type. Name timing steps by what matters (cast spells on opponents' turns), not a narrower moment (their end step).",
+   "A conditional card (pays off when you gain 5 life in a turn, cast many creature spells, have nontoken artifacts entering, control a creature type or tokens) belongs only if another step supplies plenty of that condition; otherwise leave it out. A card can be great or terrible for a step depending on",
+   "Match a payoff by what makes it big in this deck (damage equal to a creature's power, for a deck of huge bodies), not by the effect family (any damage to each opponent): otherwise 1-damage pingers fill a 'burn the table' step."
+  ],
+  "lab": [
+   "When the commander counts something on the battlefield (Ghalta: creature power; others: artifacts, lands, counters), cards that raise that count are its ramp and enablers. Don't shrink it for value (Skullclamp eating Ghalta's bodies); prefer draw that scales with the same count.",
+   "Every deck needs real interaction, precon level at least: removal that can answer one huge creature on its own (exile, destroy, bounce, steal, -X/-X), not just board wipes, plus some cheap creatures that can block early. Simulated games lose to an unanswered 12-power trampler or a go-wide board.",
+   "A deck whose plan runs on 5+ mana spells needs real ramp before them: mana rocks and dorks that make mana on the turn after they land, or land ramp. A rock that only taps for mana under a condition, or costs mana to use, is not ramp.",
+   "A deck that wins by counting to a number (poison counters, a commander's threshold) needs enough sources that it reliably draws several by turn 5, plus card draw to keep finding them; a handful of sources and no draw stalls.",
+   "A ramp or one-big-creature deck still plays early blockers or deterrents: with no board early it is the easy target and dies before its big turn.",
+   "An engine needs payloads: a deck that repeats an effect (blink, copy, untap, recast) needs a minimum of cards worth repeating, about 15 to 18. Set that minimum first, and never a maximum on engines: more engines make the deck more consistent. Only a repeatable effect is an engine (Soulherder, Thassa): it is what snowballs. A one-shot version (Cloudshift, Ghostly Flicker) is protection that can also reuse a payload: count it as protection, not as an engine. A creature that repeats another card when it enters (Flickerwisp, Charming Prince, Restoration Angel) is a payload first, and an extra engine once a repeatable one keeps reusing it.",
+   "Keep the curve low unless the posture is big mana or cheat, or the commander makes expensive cards cheaper (Ghalta): at most 8 nonland cards that cost 5 or more.",
+   "Effects that help every player (each player draws, each player ramps) help three opponents for each one of yours. Play at most a few, and only with a payoff already in the deck that punishes the opponents for it.",
+   "The commander's line is a bonus, not the only plan: the deck must also win fairly when the commander is answered, with cards that remove, draw or win on their own.",
+   "When the commander consumes creatures (saddle, sacrifice, crew), play many cheap bodies that are big for their cost: they feed it and block early.",
+   "A narrow plan (poison, small evasive attackers) needs enough pieces: more threats for the plan, or card draw to find them.",
+   "Don't lean on recasting the commander: paying its tax into removal lets the board fall behind. Count the backup threats.",
+   "Guideline: unless the deck is the one going wide (aggro, tokens), it usually wants a couple of answers to a go-wide board that it can cast by turn 5: a sweeper, a fog, or a creature that blocks many. Token decks beat our builds that had none."
+  ]
+ },
+ "lessons": [
+  {
+   "id": "real-removal",
+   "live": true,
+   "fit": "every",
+   "for": "Every deck",
+   "text": "Every deck needs real interaction, precon level at least: removal that can answer one huge creature on its own (exile, destroy, bounce, steal, -X/-X), not just board wipes, plus some cheap creatures that can block early. Simulated games lose to an unanswered 12-power trampler or a go-wide board.",
+   "moves": [
+    "removal",
+    1
+   ]
+  },
+  {
+   "id": "real-ramp",
+   "live": true,
+   "fit": "big-spells",
+   "for": "Decks with several 5+ mana spells",
+   "text": "A deck whose plan runs on 5+ mana spells needs real ramp before them: mana rocks and dorks that make mana on the turn after they land, or land ramp. A rock that only taps for mana under a condition, or costs mana to use, is not ramp.",
+   "moves": [
+    "ramp",
+    1
+   ]
+  },
+  {
+   "id": "ramp-blockers",
+   "live": true,
+   "fit": "ramp",
+   "for": "Ramp decks",
+   "text": "A ramp or one-big-creature deck still plays early blockers or deterrents: with no board early it is the easy target and dies before its big turn.",
+   "moves": [
+    "early",
+    1
+   ]
+  },
+  {
+   "id": "few-big-cards",
+   "live": true,
+   "fit": "not-big-mana",
+   "for": "Every deck that isn't big mana",
+   "text": "Keep the curve low unless the posture is big mana or cheat, or the commander makes expensive cards cheaper (Ghalta): at most 8 nonland cards that cost 5 or more.",
+   "moves": [
+    "top",
+    -1
+   ]
+  },
+  {
+   "id": "win-without-commander",
+   "live": true,
+   "fit": "every",
+   "for": "Every deck",
+   "text": "The commander's line is a bonus, not the only plan: the deck must also win fairly when the commander is answered, with cards that remove, draw or win on their own."
+  },
+  {
+   "id": "recasting",
+   "live": true,
+   "fit": "every",
+   "for": "Every deck",
+   "text": "Don't lean on recasting the commander: paying its tax into removal lets the board fall behind. Count the backup threats."
+  },
+  {
+   "id": "go-wide-answers",
+   "live": true,
+   "fit": "not-going-wide",
+   "for": "Decks that don't go wide themselves",
+   "text": "Guideline: unless the deck is the one going wide (aggro, tokens), it usually wants a couple of answers to a go-wide board that it can cast by turn 5: a sweeper, a fog, or a creature that blocks many. Token decks beat our builds that had none.",
+   "moves": [
+    "wipe",
+    1
+   ]
+  },
+  {
+   "id": "each-opponent",
+   "fit": "drain",
+   "for": "Decks that set off such triggers often",
+   "text": "Life loss or damage that hits each opponent counts three times at a four-player table. When the deck already sets off its trigger often, a few such cards finish games that attacks alone don't.",
+   "asked": "2026-12-31"
+  },
+  {
+   "id": "three-colours",
+   "fit": "three-colours",
+   "for": "Three-colour decks",
+   "text": "In three colours, check that the cheap spells can be cast off the lands that come into play untapped early.",
+   "asked": "2026-12-31"
+  },
+  {
+   "id": "one-sided-removal",
+   "fit": "small-creatures",
+   "for": "Decks that win with small creatures",
+   "text": "A deck that wins with its own small creatures wants removal that leaves them alone, more than sweepers that take its board too. A build can set this aside when its creatures survive the sweeper or it means to rebuild faster than the table.",
+   "asked": "2026-12-31",
+   "moves": [
+    "wipe",
+    -1
+   ]
+  },
+  {
+   "id": "support-cards",
+   "fit": "not-equipment",
+   "for": "Every deck not built on equipment, auras or tricks",
+   "text": "Cards that do nothing without a creature in play (equipment, auras, pump, protection, untap and copy tricks) don't make a board. About four is usually enough unless the commander or the plan is built on them; give the other slots to creatures or cards that work alone.",
+   "asked": "2026-12-31"
+  },
+  {
+   "id": "steady-draw",
+   "fit": "every",
+   "for": "Every deck",
+   "text": "Every deck wants steady card draw that doesn't depend on its commander: first engines that draw again and again, then one-time draw. A deck that empties its hand early, or has to find its answers, wants the most of it.",
+   "asked": "2026-12-31-second",
+   "moves": [
+    "draw",
+    1
+   ],
+   "hard": true
+  },
+  {
+   "id": "ways-to-win",
+   "fit": "every",
+   "for": "Every deck",
+   "text": "Give the deck clear ways to win, and enough of them to find one in time. A card counts if it ends or swings the game, whatever its type or cost. A card at 7 or more mana should change the game dramatically.",
+   "asked": "2026-12-31-second"
+  },
+  {
+   "id": "keep-commander-alive",
+   "fit": "leans-on-commander",
+   "for": "Decks that lean on their commander",
+   "text": "A deck that leans on its commander needs plenty of ways to keep it alive, and to keep its player alive: protection for the commander, plus blockers, fogs, goad, attack taxes or lifelink.",
+   "asked": "2026-12-31-second",
+   "moves": [
+    "protection",
+    1
+   ],
+   "hard": true
+  },
+  {
+   "id": "first-three-turns",
+   "fit": "every",
+   "for": "Every deck",
+   "text": "Count what the deck can play in its first three turns. Ramp, an engine or a creature all count: the point is not to spend those turns doing nothing.",
+   "asked": "2026-12-31-second",
+   "moves": [
+    "mv",
+    -1
+   ]
+  }
+ ]
+}

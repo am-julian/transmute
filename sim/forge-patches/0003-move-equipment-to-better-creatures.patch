@@ -1,0 +1,54 @@
+Transmute patch: move Equipment to a better creature, not only off useless ones (Sokka and Suki's trigger leaves swords on 1/1 Ally tokens, Dec 23).
+
+diff --git a/forge-gui/res/ai/Cautious.ai b/forge-gui/res/ai/Cautious.ai
+index 909cbb60..7f7c8193 100644
+--- a/forge-gui/res/ai/Cautious.ai
++++ b/forge-gui/res/ai/Cautious.ai
+@@ -97,7 +97,7 @@ DEFAULT_PLANAR_DIE_ROLL_CHANCE=50
+ PLANAR_DIE_ROLL_HESITATION_CHANCE=10
+ 
+ # Timings for moving equipment to other targets
+-MOVE_EQUIPMENT_TO_BETTER_CREATURES=from_useless_only
++MOVE_EQUIPMENT_TO_BETTER_CREATURES=always
+ MOVE_EQUIPMENT_CREATURE_EVAL_THRESHOLD=60
+ PRIORITIZE_MOVE_EQUIPMENT_IF_USELESS=true
+ # If there's a sacrifice cost to reattach an aura/equipment to another target creature, how big of an evaluation difference
+diff --git a/forge-gui/res/ai/Default.ai b/forge-gui/res/ai/Default.ai
+index 88a91abc..a0f9a33f 100644
+--- a/forge-gui/res/ai/Default.ai
++++ b/forge-gui/res/ai/Default.ai
+@@ -97,7 +97,7 @@ DEFAULT_PLANAR_DIE_ROLL_CHANCE=50
+ PLANAR_DIE_ROLL_HESITATION_CHANCE=10
+ 
+ # Timings for moving equipment to other targets
+-MOVE_EQUIPMENT_TO_BETTER_CREATURES=from_useless_only
++MOVE_EQUIPMENT_TO_BETTER_CREATURES=always
+ MOVE_EQUIPMENT_CREATURE_EVAL_THRESHOLD=60
+ PRIORITIZE_MOVE_EQUIPMENT_IF_USELESS=true
+ # If there's a sacrifice cost to reattach an aura/equipment to another target creature, how big of an evaluation difference
+diff --git a/forge-gui/res/ai/Hard.ai b/forge-gui/res/ai/Hard.ai
+index 9af842c7..7c276969 100644
+--- a/forge-gui/res/ai/Hard.ai
++++ b/forge-gui/res/ai/Hard.ai
+@@ -97,7 +97,7 @@ DEFAULT_PLANAR_DIE_ROLL_CHANCE=50
+ PLANAR_DIE_ROLL_HESITATION_CHANCE=10
+ 
+ # Timings for moving equipment to other targets
+-MOVE_EQUIPMENT_TO_BETTER_CREATURES=from_useless_only
++MOVE_EQUIPMENT_TO_BETTER_CREATURES=always
+ MOVE_EQUIPMENT_CREATURE_EVAL_THRESHOLD=60
+ PRIORITIZE_MOVE_EQUIPMENT_IF_USELESS=true
+ # If there's a sacrifice cost to reattach an aura/equipment to another target creature, how big of an evaluation difference
+diff --git a/forge-gui/res/ai/Hardest.ai b/forge-gui/res/ai/Hardest.ai
+index 81dd55b6..6a8164c7 100644
+--- a/forge-gui/res/ai/Hardest.ai
++++ b/forge-gui/res/ai/Hardest.ai
+@@ -97,7 +97,7 @@ DEFAULT_PLANAR_DIE_ROLL_CHANCE=50
+ PLANAR_DIE_ROLL_HESITATION_CHANCE=10
+ 
+ # Timings for moving equipment to other targets
+-MOVE_EQUIPMENT_TO_BETTER_CREATURES=from_useless_only
++MOVE_EQUIPMENT_TO_BETTER_CREATURES=always
+ MOVE_EQUIPMENT_CREATURE_EVAL_THRESHOLD=60
+ PRIORITIZE_MOVE_EQUIPMENT_IF_USELESS=true
+ # If there's a sacrifice cost to reattach an aura/equipment to another target creature, how big of an evaluation difference

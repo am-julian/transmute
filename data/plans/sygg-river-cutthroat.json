@@ -1,0 +1,123 @@
+{
+ "fantasy": "Draw a card on every turn by taking three life from someone.",
+ "fantasy_cards": [
+  "Court of Ambition",
+  "Bloodletter of Aclazotz",
+  "Dauthi Voidwalker"
+ ],
+ "line": "Evasive beats and repeat drain, closing with a big drain.",
+ "summary": "Hit for three, keep drawing with Sygg, then drain the whole table with one huge effect.",
+ "theme": null,
+ "posture": "midrange",
+ "steps": [
+  {
+   "label": "Evasive three-power hitters",
+   "kind": "enabler",
+   "why": "One clean hit earns a Sygg card.",
+   "need": "land three damage with evasive attackers",
+   "example": "Dauthi Voidwalker",
+   "weight": 1.5,
+   "target": 16,
+   "match": {
+    "tags": [
+     "evasion",
+     "ninjutsu"
+    ],
+    "oracle": [
+     "flying",
+     "menace",
+     "can't be blocked",
+     "shadow",
+     "skulk",
+     "fear",
+     "intimidate"
+    ],
+    "type": "Creature",
+    "max_mv": 5,
+    "min_power": 3
+   }
+  },
+  {
+   "label": "Repeat three-life hits",
+   "kind": "enabler",
+   "why": "Recurring life loss keeps cards coming when attacks stall.",
+   "need": "keep taking three life without attacking",
+   "example": "Court of Ambition",
+   "weight": 1.1,
+   "target": 7,
+   "match": {
+    "tags": [],
+    "oracle": [
+     "at the beginning of your upkeep",
+     "at the beginning of each upkeep",
+     "at the beginning of each opponent's upkeep",
+     "at the beginning of each player's upkeep",
+     "at the beginning of combat",
+     "at the beginning of your first main",
+     "at the beginning of each combat",
+     "whenever",
+     "{t}:",
+     "{t}, ",
+     "sacrifice a creature:",
+     "if an opponent would lose life"
+    ],
+    "types": [
+     "Creature",
+     "Artifact",
+     "Enchantment",
+     "Planeswalker"
+    ],
+    "min_amount": 3
+   }
+  },
+  {
+   "label": "Drain the table",
+   "kind": "payoff",
+   "why": "Sygg's extra cards find mana and a finisher that hits everyone.",
+   "need": "",
+   "win": "a table-wide drain",
+   "example": "Exsanguinate",
+   "weight": 1.0,
+   "target": 5,
+   "match": {
+    "tags": [],
+    "oracle": [
+     "each opponent loses x life",
+     "each opponent loses two times x life",
+     "each opponent loses 3 life unless",
+     "each opponent loses 4 life",
+     "each opponent loses 5 life",
+     "each opponent loses half",
+     "each opponent loses life equal",
+     "each opponent who lost life",
+     "deals x damage to each opponent"
+    ],
+    "min_amount": 3
+   }
+  }
+ ],
+ "avoid": [],
+ "dropped_tags": [],
+ "dropped_cards": [],
+ "loosened": [
+  "Drain the table: min_amount 3 (the commander's bar)"
+ ],
+ "review": [
+  "End-step drains (Wound Reflection, Archfiend of Despair, Warlock Class level 3) can match the 'each opponent loses life equal' or 'each opponent who lost life' text, but Sygg checks for the 3 life lost as the end step begins, so their loss arrives too late to earn that card. Don't count them as Sygg enablers, and keep them only as finishers.",
+  "'Reach three without swinging' asks for repeatable loss, but phrases like 'each opponent loses 3 life', 'deals 3 damage to each opponent' and 'loses half their life' also match one-shot spells and enter effects that feed Sygg only once. Restrict the step to permanents that can do it again (recurring triggers or activated abilities), plus standing doublers.",
+  "Bloodletter of Aclazotz causes no life loss itself and doubles only during your turn, so it needs a connecting attacker or another source of at least 2 and does nothing for opponents' end steps. Treat it as a doubler for the attack step, not as the example of reaching three without swinging.",
+  "'Drain the table' matches any drain or burn tag with an amount of 4 or more, which lets in single-target effects that can't finish three opponents. Require text that hits each opponent, such as Exsanguinate or Torment of Hailfire-style finishers.",
+  "Step \"Evasive three-power hitters\" matches only 23 playable cards in these colors, for a target of 16: the builder needs at least 32 to choose from. Widen it: prefer oracle tags (they catch every wording of an effect) over exact phrases, match on \"type\" or \"types\" alone when the step is about a card type, and drop tags the step does not need.",
+  "Step \"Reach three without swinging\" matches only 11 playable cards in these colors, for a target of 8: the builder needs at least 16 to choose from. Widen it: prefer oracle tags (they catch every wording of an effect) over exact phrases, match on \"type\" or \"types\" alone when the step is about a card type, and drop tags the step does not need."
+ ],
+ "counts": [],
+ "counts_missed": [],
+ "combos": [],
+ "commander": "Sygg, River Cutthroat",
+ "lessons": [],
+ "drafted": "2026-12-23",
+ "model": "sonnet",
+ "playstyle": null,
+ "playstyle_label": null,
+ "source": "claude"
+}

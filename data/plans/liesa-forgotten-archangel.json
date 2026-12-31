@@ -1,0 +1,82 @@
+{
+ "fantasy": "Sacrifice Ravenous Chupacabra every turn, draining the table as Liesa brings it back.",
+ "fantasy_cards": [
+  "Ravenous Chupacabra",
+  "Falkenrath Noble"
+ ],
+ "line": "Sacrifice enter-value creatures, recast them, and drain with every death.",
+ "summary": "Fill the board with nontoken creatures that do something when they enter. Sacrifice them, so Liesa returns each one to hand at end step and you recast it for more value. Every death also triggers drain effects that bleed the table, and opposing creatures are exiled instead of dying.",
+ "theme": "sacrifice",
+ "steps": [
+  {
+   "label": "Enter-value creatures",
+   "kind": "enabler",
+   "why": "Nontoken creatures with enter effects give fresh value each time Liesa returns them and you recast them.",
+   "need": "field nontoken creatures that pay off every time they enter",
+   "example": "Ravenous Chupacabra",
+   "weight": 1.5,
+   "target": 11,
+   "match": {
+    "tags": [],
+    "oracle": [
+     "when ~ enters",
+     "when this creature enters"
+    ],
+    "type": "Creature",
+    "max_mv": 4
+   }
+  },
+  {
+   "label": "Sacrifice outlets",
+   "kind": "enabler",
+   "why": "Outlets kill your own nontoken creatures on demand, which triggers Liesa's return each turn.",
+   "need": "kill our own creatures so Liesa returns them",
+   "example": "Viscera Seer",
+   "weight": 1.1,
+   "target": 6,
+   "match": {
+    "tags": [
+     "free-sacrifice-outlet",
+     "repeatable-sacrifice-outlet",
+     "sacrifice-outlet-creature"
+    ],
+    "oracle": [],
+    "max_mv": 3
+   }
+  },
+  {
+   "label": "Drain as creatures die",
+   "kind": "payoff",
+   "why": "Each repeated sacrifice and each creature that dies drains opponents, so the loop wins the game.",
+   "need": "",
+   "example": "Falkenrath Noble",
+   "weight": 1.2,
+   "target": 7,
+   "match": {
+    "tags": [
+     "blood-artist-ability"
+    ],
+    "oracle": [
+     "whenever a creature dies",
+     "whenever another creature dies",
+     "or another creature dies",
+     "creature you control dies"
+    ]
+   }
+  }
+ ],
+ "avoid": [],
+ "dropped_tags": [],
+ "dropped_cards": [],
+ "review": [
+  "Step 1's matcher uses the tag \"death-trigger-self\", which finds creatures with their own dies triggers, but the step is about enter-the-battlefield value that gets reused when the creature is recast. Drop that tag and match on ETB-value tags or oracle text like \"when ~ enters\" (for example Solemn Simulacrum, Mulldrifter, Ravenous Chupacabra).",
+  "Step 3's oracle strings \"whenever a creature dies\" and \"whenever another creature dies\" miss the drain wording of the example Falkenrath Noble, which reads \"Whenever Falkenrath Noble or another creature dies\". Add \"or another creature dies\" and \"creature you control dies\" so the drain payoffs are actually matched."
+ ],
+ "commander": "Liesa, Forgotten Archangel",
+ "lessons": [],
+ "drafted": "2026-12-19",
+ "model": "sonnet",
+ "playstyle": null,
+ "playstyle_label": null,
+ "source": "claude"
+}

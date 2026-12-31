@@ -1,0 +1,109 @@
+{
+ "fantasy": "Feed Daemogoth Titan to Gitrog, draw eleven, and flood the board with lands.",
+ "fantasy_cards": [
+  "Daemogoth Titan",
+  "Ob Nixilis, the Fallen"
+ ],
+ "line": "Sacrifice giant saddlers, dump lands, win with landfall.",
+ "summary": "Feed cheap giants to Gitrog for cards and lands. Landfall then drains opponents or builds a huge army.",
+ "theme": "landfall",
+ "posture": "midrange",
+ "steps": [
+  {
+   "label": "Cheap giant saddlers",
+   "kind": "enabler",
+   "why": "Their power sets how many cards and lands Gitrog gives you, and they block early.",
+   "need": "saddle Gitrog with big, cheap creatures",
+   "example": "Daemogoth Titan",
+   "weight": 1.5,
+   "target": 15,
+   "match": {
+    "tags": [],
+    "oracle": [],
+    "type": "Creature",
+    "max_mv": 4,
+    "min_mv": 2,
+    "min_power": 4,
+    "min_ratio": 1.25
+   }
+  },
+  {
+   "label": "Protect the ride",
+   "kind": "enabler",
+   "why": "Gitrog must survive to connect and turn a saddler into lands.",
+   "need": "keep Gitrog alive until it connects",
+   "example": "Tamiyo's Safekeeping",
+   "weight": 0.9,
+   "target": 7,
+   "match": {
+    "tags": [
+     "protects-creature",
+     "protects-all",
+     "gives-hexproof",
+     "gives-indestructible"
+    ],
+    "oracle": [],
+    "max_mv": 3,
+    "lands": true
+   }
+  },
+  {
+   "label": "Drain and swarm with lands",
+   "kind": "payoff",
+   "why": "A pile of lands entering at once drains a player or builds a lethal army.",
+   "need": "",
+   "win": "landfall drain and token armies",
+   "example": "Ob Nixilis, the Fallen",
+   "weight": 1.2,
+   "target": 7,
+   "match": {
+    "tags": [],
+    "oracle": [
+     "target player lose 3 life",
+     "plant creature token for each land you control",
+     "if you control six or more lands",
+     "create a 4/4 green beast creature token",
+     "seven or more lands with different names",
+     "create a 3/3 green badger creature token",
+     "create a 2/2 green elemental creature token",
+     "double the number of +1/+1 counters on this creature"
+    ],
+    "lands": true
+   }
+  }
+ ],
+ "avoid": [
+  {
+   "label": "Giants that don't last",
+   "why": "They die or shrink before their printed power can saddle for value.",
+   "penalty": 2.0,
+   "match": {
+    "tags": [],
+    "oracle": [
+     "sacrifice it unless you sacrifice",
+     "where x is your life total",
+     "at the beginning of the end step, sacrifice"
+    ],
+    "type": "Creature"
+   }
+  }
+ ],
+ "dropped_tags": [],
+ "dropped_cards": [],
+ "review": [
+  "'Landfall flood' matches any landfall card, including value and mana engines that end nothing, and Gitrog's lands arrive in the combat damage step, so new tokens can't attack that turn, landfall mana soon empties and Moraug gives no extra combat outside your main phase. List real finishers there, such as landfall drain or damage (Ob Nixilis, the Fallen) and mass token makers that can win on a later attack (Avenger of Zendikar, Scute Swarm, Rampaging Baloths, Field of the Dead).",
+  "The 'Cheap giant saddlers' matcher counts printed power only, so it admits creatures that can't deliver it, such as Phyrexian Dreadnought (sacrificed on entry unless you sacrifice 12 power of creatures) or Death's Shadow (tiny at a high life total). Exclude these and keep only bodies that stay on the battlefield with their full power long enough to saddle."
+ ],
+ "counts": [
+  "power"
+ ],
+ "counts_missed": [],
+ "combos": [],
+ "commander": "The Gitrog, Ravenous Ride",
+ "lessons": [],
+ "drafted": "2026-12-22",
+ "model": "sonnet",
+ "playstyle": null,
+ "playstyle_label": null,
+ "source": "claude"
+}

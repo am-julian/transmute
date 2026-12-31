@@ -1,0 +1,137 @@
+{
+ "fantasy": "Blink Riptide Gearhulk again and again until the table has nothing left.",
+ "fantasy_cards": [
+  "Riptide Gearhulk",
+  "Sun Titan",
+  "Mulldrifter"
+ ],
+ "line": "Blink value and removal creatures, then close with titans.",
+ "summary": "Re-use enter triggers to out-card the table and strip its board. Titans and big fliers finish.",
+ "theme": null,
+ "posture": "control",
+ "steps": [
+  {
+   "label": "Value bodies",
+   "kind": "enabler",
+   "why": "Cheap bodies block early, and each Abuelo blink draws more cards.",
+   "need": "draw cards from creatures worth blinking",
+   "example": "Mulldrifter",
+   "weight": 1.5,
+   "target": 11,
+   "match": {
+    "tags": [],
+    "oracle": [
+     "enters, draw",
+     "enters, you draw",
+     "enters, you may draw",
+     "enters, you gain 1 life and draw",
+     "enters, you gain 3 life and draw",
+     "enters or attacks, draw",
+     "enters, look at the top",
+     "enters, investigate"
+    ],
+    "type": "Creature",
+    "max_mv": 5
+   }
+  },
+  {
+   "label": "Strip their board",
+   "kind": "enabler",
+   "why": "Creatures that tuck or steal empty boards on repeat; temporary exile and bounce buy tempo.",
+   "need": "remove their threats with our creatures",
+   "example": "Riptide Gearhulk",
+   "weight": 1.4,
+   "target": 9,
+   "match": {
+    "tags": [
+     "removal-creature",
+     "removal-nonland",
+     "removal-tuck",
+     "man-o-war",
+     "theft-creature"
+    ],
+    "oracle": [],
+    "type": "Creature",
+    "max_mv": 5
+   }
+  },
+  {
+   "label": "Extra blinks",
+   "kind": "enabler",
+   "why": "Blinks that repeat snowball, and back up Abuelo. One-shot blinks (Cloudshift) are protection, not this.",
+   "need": "blink creatures again and again: a permanent that blinks every turn, or a creature whose own enter trigger blinks (each re-use blinks again). An instant or sorcery that blinks once does not do this step",
+   "example": "Soulherder",
+   "weight": 1.0,
+   "target": 5,
+   "match": {
+    "tags": [
+     "flicker-creature"
+    ],
+    "oracle": [],
+    "max_mv": 4,
+    "types": [
+     "Creature",
+     "Artifact",
+     "Enchantment"
+    ]
+   }
+  },
+  {
+   "label": "Titans close the game",
+   "kind": "payoff",
+   "why": "Big bodies with enter or attack value feed the blink engine and end games.",
+   "need": "",
+   "win": "titans and big fliers",
+   "example": "Sun Titan",
+   "weight": 1.1,
+   "target": 4,
+   "match": {
+    "tags": [],
+    "oracle": [
+     "enters or attacks",
+     "enters, draw",
+     "enters, return",
+     "enters, create",
+     "enters, you may exile up to three",
+     "whenever this creature attacks, draw"
+    ],
+    "type": "Creature",
+    "max_mv": 7,
+    "min_mv": 5,
+    "min_power": 4
+   }
+  }
+ ],
+ "avoid": [
+  {
+   "label": "Group hug",
+   "why": "Helping three opponents loses the attrition game.",
+   "penalty": 1.5,
+   "match": {
+    "tags": [
+     "group-hug",
+     "selective-group-hug"
+    ],
+    "oracle": []
+   }
+  }
+ ],
+ "dropped_tags": [],
+ "dropped_cards": [],
+ "review": [
+  "\"Strip their board\" counts on repeat flickers, but \"exile until this leaves the battlefield\" creatures (Banisher Priest style) give the old card back when Abuelo exiles them, and bounce just gets recast. Prefer triggers that permanently remove, tuck or steal (Riptide Gearhulk), and count the temporary ones only as tempo, not as cards that empty a board.",
+  "The \"Strip their board\" matcher catches cards that don't strip opponents: \"enters, exile another target\" hits self-blink like Felidar Guardian, \"enters, return target creature\" hits recursion like Karmic Guide, \"enters, exile target\" hits graveyard-card exile, and tapping removes nothing. Require text that targets an opponent's permanent or one you don't control, and drop the tap pattern.",
+  "\"Value bodies\" says it draws cards on entry, but \"enters, if an opponent controls more lands\" mostly finds land fetchers like Knight of the White Orchid, which are conditional ramp. Drop that pattern so the step holds only cards that give card advantage.",
+  "The \"Fliers and titans close\" matcher accepts any 5-7 mana, 4-power flier or vigilant body, including ones that do nothing with Abuelo and crowd the few expensive slots. Name real finishers with enter or attack value (Sun Titan), so each one both feeds the flicker engine and ends the game."
+ ],
+ "counts": [],
+ "counts_missed": [],
+ "combos": [],
+ "commander": "Abuelo, Ancestral Echo",
+ "lessons": [],
+ "drafted": "2026-12-23",
+ "model": "sonnet",
+ "playstyle": null,
+ "playstyle_label": null,
+ "source": "claude"
+}

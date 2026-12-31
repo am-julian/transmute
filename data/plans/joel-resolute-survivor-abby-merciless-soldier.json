@@ -1,0 +1,91 @@
+{
+ "fantasy": "Sacrifice a board of tokens at instant speed while Joel draws and everyone drains.",
+ "fantasy_cards": [
+  "Blood Artist",
+  "Viscera Seer",
+  "Bitterblossom"
+ ],
+ "line": "Token fodder, free sacrifice outlets, then death-drain finish.",
+ "summary": "Make a steady stream of creature tokens, which are also Joel's draw fuel. Joel's trigger works once per turn, so one token dying each turn (ideally on an opponent's turn, at instant speed) is enough for him. Free sacrifice outlets then turn the whole board into death-drain triggers like Blood Artist and Zulaport Cutthroat, so the opponents lose life without needing combat.",
+ "theme": "tokens",
+ "steps": [
+  {
+   "label": "Token fodder",
+   "kind": "enabler",
+   "why": "Creature tokens are what Joel's trigger needs to die, and they become drain fuel later.",
+   "need": "make creature tokens every turn to die",
+   "example": "Bitterblossom",
+   "weight": 1.5,
+   "target": 11,
+   "match": {
+    "tags": [
+     "repeatable-creature-tokens",
+     "multiple-bodies"
+    ],
+    "oracle": [
+     "create a 1/1",
+     "create two 1/1",
+     "create three"
+    ],
+    "max_mv": 4
+   }
+  },
+  {
+   "label": "Free sacrifice outlets",
+   "kind": "enabler",
+   "why": "Lets us kill a token on an opponent's turn so Joel draws there too. Extra sacrifices add nothing for Joel, since his trigger is once per turn, but they feed the drain payoff.",
+   "need": "sacrifice tokens for free, even on opponents' turns",
+   "example": "Viscera Seer",
+   "weight": 1.2,
+   "target": 6,
+   "match": {
+    "tags": [
+     "free-sacrifice-outlet",
+     "sacrifice-outlet-creature",
+     "repeatable-sacrifice-outlet"
+    ],
+    "oracle": [
+     "sacrifice a creature:",
+     "sacrifice another creature:"
+    ],
+    "max_mv": 4
+   }
+  },
+  {
+   "label": "Drain the table as it dies",
+   "kind": "payoff",
+   "why": "Each sacrificed token drains every opponent, so sacrificing the whole board at once ends the game.",
+   "need": "",
+   "example": "Blood Artist",
+   "weight": 1.3,
+   "target": 5,
+   "match": {
+    "tags": [
+     "blood-artist-ability",
+     "death-trigger-opponent"
+    ],
+    "oracle": [
+     "whenever a creature dies",
+     "whenever another creature dies",
+     "whenever a creature you control dies"
+    ]
+   }
+  }
+ ],
+ "avoid": [],
+ "dropped_tags": [
+  "sweeper"
+ ],
+ "dropped_cards": [],
+ "review": [
+  "The win ignores what the engine already does: a deck that sacrifices tokens every turn with free outlets wins by draining, not by attacking with an overrun like Craterhoof Behemoth (MV 8). Replace the overrun payoff with death-drain effects such as Blood Artist, Zulaport Cutthroat or Bastion of Remembrance, and use the outlets to sacrifice the whole board for the drain.",
+  "Joel's draw and counter trigger only once each turn, so extra sacrifices add nothing for Joel. Say so in the plan, and make the outlet step support the drain payoff and, if possible, an instant-speed sacrifice on an opponent's turn so Joel triggers there too."
+ ],
+ "commander": "Joel, Resolute Survivor + Abby, Merciless Soldier",
+ "lessons": [],
+ "drafted": "2026-12-17",
+ "model": "sonnet",
+ "playstyle": null,
+ "playstyle_label": null,
+ "source": "claude"
+}

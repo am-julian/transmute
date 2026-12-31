@@ -1,0 +1,88 @@
+{
+ "fantasy": "Sacrifice a token every turn, then return Grave Titan at end step.",
+ "fantasy_cards": [
+  "Grave Titan",
+  "Awakening Zone"
+ ],
+ "line": "Token fodder dies for experience, Meren recurs bombs; Craterhoof finishes.",
+ "summary": "Repeatable token makers and sacrifice outlets keep creatures dying every turn. That builds experience counters, so Meren's end-step trigger returns bigger creatures straight to the battlefield. Recurring enter-the-battlefield bombs builds a wide board, and an overrun like Craterhoof Behemoth ends the game.",
+ "theme": "sacrifice",
+ "steps": [
+  {
+   "label": "Endless creature fodder",
+   "kind": "enabler",
+   "why": "Cheap repeatable bodies give Meren creatures to lose, so experience builds every turn.",
+   "need": "make cheap creatures every turn to die",
+   "example": null,
+   "weight": 1.5,
+   "target": 12,
+   "match": {
+    "tags": [
+     "repeatable-creature-tokens"
+    ],
+    "oracle": [],
+    "max_mv": 4
+   }
+  },
+  {
+   "label": "Sacrifice outlets",
+   "kind": "enabler",
+   "why": "Turns that fodder into experience counters and puts good creatures into the graveyard for Meren to return.",
+   "need": "sacrifice fodder to gain experience and fill the graveyard",
+   "example": "Viscera Seer",
+   "weight": 1.2,
+   "target": 7,
+   "match": {
+    "tags": [
+     "free-sacrifice-outlet",
+     "repeatable-sacrifice-outlet"
+    ],
+    "oracle": [],
+    "max_mv": 3
+   }
+  },
+  {
+   "label": "Recur bombs, then overrun",
+   "kind": "payoff",
+   "why": "Meren returns enter-the-battlefield bombs, and the wide board of tokens and bombs ends the game with a mass pump.",
+   "need": "",
+   "example": "Craterhoof Behemoth",
+   "weight": 1.0,
+   "target": 6,
+   "match": {
+    "tags": [
+     "overrun"
+    ],
+    "oracle": [
+     "when this creature enters"
+    ],
+    "type": "Creature",
+    "min_mv": 5
+   }
+  }
+ ],
+ "avoid": [
+  {
+   "label": "Overpriced vanilla bodies",
+   "why": "Seven-plus mana creatures with little value are clunky and aren't worth recurring.",
+   "penalty": 1.5,
+   "match": {
+    "tags": [],
+    "oracle": [],
+    "type": "Creature",
+    "min_mv": 7
+   }
+  }
+ ],
+ "dropped_tags": [],
+ "dropped_cards": [
+  "Bitterbloom Bush"
+ ],
+ "commander": "Meren of Clan Nel Toth",
+ "lessons": [],
+ "drafted": "2026-12-17",
+ "model": "sonnet",
+ "playstyle": null,
+ "playstyle_label": null,
+ "source": "claude"
+}

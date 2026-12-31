@@ -1,0 +1,223 @@
+/* Transmute — generated from tokens.json */
+:root, [data-theme="daylight"] {
+  --background: #f6f5fb; /* Page ground. Vellum in daylight lab; Midnight in the reveal theme. */
+  --surface: #ffffff; /* Cards, panels, deck-list rows, the reveal card. Surface White in daylight; Slate in midnight. */
+  --surface-alt: #ecebf5; /* Mist in daylight: table stripes, chips, progress tracks, secondary button hover. Midnight value #2A2F43 is a derived step above Slate. */
+  --ink: #14161f; /* All primary text and headings. Midnight on background/surface/surface-alt (16.6:1, 15.3:1); Silver on Midnight/Slate (15.0:1, 13.0:1). */
+  --ink-muted: #5a5d70; /* Secondary text: quiet lines, metadata, captions. 6.0:1 on background, 5.5:1 on surface-alt in daylight; 7.6:1 on Midnight, 6.6:1 on Slate. Derived — not in the brief. */
+  --hairline: #dcdae8; /* Decorative dividers between rows and sections only. Never the only edge of a control — use border-strong. */
+  --border-strong: #827f9c; /* Control borders (quiet button, chips, inputs): 3.2:1+ on background and surface-alt in daylight; 3.7:1 on Slate. */
+  --action: #5b4bd6; /* Buttons, links, selected states. Deep Violet in daylight (5.7:1 on Vellum, 6.1:1 on white); Arcane Violet in midnight (5.4:1 on Midnight, 4.6:1 on Slate). */
+  --on-action: #ffffff; /* Text on an action fill: white on Deep Violet (6.1:1); Midnight on Arcane Violet (5.4:1). */
+  --focus: #5b4bd6; /* 2px focus ring with a 2px offset. Deep Violet in daylight; Arcane Violet in midnight, because Deep Violet on Midnight is only 2.9:1. */
+  --violet-deep: #5b4bd6; /* Deep Violet — the text-safe violet: text, links and buttons on pale grounds. Never on Midnight (2.9:1). */
+  --violet-arcane: #8b7cf0; /* Arcane Violet — fills, rings, glows; text only on Midnight/Slate. Never text on pale backgrounds (3.1:1 on Vellum). */
+  --violet-tint: #e9e6fb; /* Quiet violet fill behind selected chips and the active nav item. Daylight: violet-deep text on it (5.0:1). Midnight: ink text on it. */
+  --mint: #7fd1b9; /* Alchemist Mint — readiness and completion fills, highlights, progress-complete. Never text on pale grounds (1.8:1 on white); fine as text on Midnight (10.1:1). */
+  --mint-deep: #1f8a6e; /* Deep Mint — completion icons, ring strokes, and mint text at 24px+ or bold 19px+ on surface (4.3:1 on white, 3.9:1 on Vellum). FLAG: below 4.5:1 for body-size text — see mint-deep-text. */
+  --mint-deep-text: #18735b; /* Proposed AA-safe mint for small text (flex: mint hue): 5.8:1 on white, 5.3:1 on Vellum, 4.9:1 on Mist, 5.1:1 on mint-tint. Midnight uses Alchemist Mint (10.1:1). */
+  --mint-tint: #e3f5ef; /* Quiet completion fill behind 'owned' chips and the done toast icon. Daylight: mint-deep-text on it (5.1:1). Midnight: ink on it. */
+  --on-mint: #14161f; /* Text on a mint fill: Midnight (10.1:1). */
+  --glow: rgba(139, 124, 240, 0.28); /* The violet glow — the only gradient in the brand, reserved for the reveal moment. Never on buttons, cards at rest, or marketing chrome. */
+  --vellum: #f6f5fb; /* Palette constant · Background Vellum. */
+  --white: #ffffff; /* Palette constant · Surface White. */
+  --mist: #ecebf5; /* Palette constant · Surface-alt Mist. */
+  --midnight: #14161f; /* Palette constant · Ink Midnight / Background Midnight. The wordmark ink on light grounds. */
+  --slate: #1f2333; /* Palette constant · Surface Slate (midnight theme). */
+  --silver: #e8eaf2; /* Palette constant · Ink Silver. The wordmark ink on Midnight. */
+  --glow-reveal: 0 0 0 1px rgba(139, 124, 240, 0.22), 0 24px 80px rgba(139, 124, 240, 0.28); /* The reveal glow on the card as it crosses into midnight. Nowhere else. */
+  --lift: 0 1px 2px rgba(20, 22, 31, 0.06), 0 8px 24px rgba(20, 22, 31, 0.06); /* Toasts and menus that float above content. Cards at rest are flat. */
+}
+[data-theme="midnight"] {
+  --background: #14161f;
+  --surface: #1f2333;
+  --surface-alt: #2a2f43;
+  --ink: #e8eaf2;
+  --ink-muted: #a3a8bd;
+  --hairline: #33384d;
+  --border-strong: #757a99;
+  --action: #8b7cf0;
+  --on-action: #14161f;
+  --focus: #8b7cf0;
+  --violet-tint: #2e2a55;
+  --mint-deep-text: #7fd1b9;
+  --mint-tint: #1e3a34;
+  --glow: rgba(139, 124, 240, 0.40);
+  --glow-reveal: 0 0 0 1px rgba(139, 124, 240, 0.35), 0 0 96px rgba(139, 124, 240, 0.42);
+  --lift: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+:root {
+  --space-1: 4px; /* Icon-to-label gaps, chip inner gaps. */
+  --space-2: 8px; /* Tight stacks: eyebrow to title. */
+  --space-3: 12px; /* Row padding (vertical), chip padding. */
+  --space-4: 16px; /* Default gap; button horizontal padding is space-5. */
+  --space-5: 20px; /* Button horizontal padding. */
+  --space-6: 24px; /* Card inner gaps; row horizontal padding. */
+  --space-8: 32px; /* Reveal card padding (sparse). */
+  --space-12: 48px; /* Section spacing inside a page; reveal card padding at hero size. */
+  --space-16: 64px; /* Board margins, hero spacing. */
+  --space-24: 96px; /* Space between major page bands. */
+  --radius-sm: 6px; /* Chips, inputs, small tags. */
+  --radius-md: 10px; /* Buttons, rows, toasts. */
+  --radius-lg: 16px; /* Panels and secondary cards. */
+  --radius-xl: 24px; /* The reveal card. */
+  --radius-pill: 999px; /* Collection chips and progress bars. */
+  --duration-ui: 160ms; /* Hover, press, focus, chip toggle. */
+  --duration-details: 320ms; /* Detail rows fading in after the reveal; 60ms stagger. */
+  --duration-reveal: 720ms; /* Daylight-to-midnight surface cross-fade on 'Show the transmutation'. */
+  --duration-resolve: 900ms; /* Percentage resolving and the glow blooming, starting with the cross-fade. */
+  --ease-calm: cubic-bezier(0.2, 0, 0, 1); /* Every transition. Decelerates, never overshoots — no bounce. */
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1); /* Elements leaving: toasts, collapsing details. */
+  --font-display: "Unbounded", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --text-wordmark: 700 40px/44px var(--font-display); /* The wordmark only. Prefer the outlined SVG in assets/Logos. */
+  --text-display: 700 56px/60px var(--font-display); /* Homepage hero headline. One per page. */
+  --text-h1: 700 36px/44px var(--font-display); /* Page titles. */
+  --text-h2: 500 26px/34px var(--font-display); /* Section titles and the commander name on the reveal card. */
+  --text-h3: 500 18px/26px var(--font-display); /* Card and panel titles. Never smaller than 18px — Unbounded is never body text. */
+  --text-body-lg: 400 18px/28px var(--font-body); /* Tagline support, the reveal card's quiet line, onboarding. */
+  --text-body: 400 16px/24px var(--font-body); /* Default reading text, deck lists, long sessions. */
+  --text-body-strong: 600 16px/24px var(--font-body); /* Card names inside lists, emphasis, button labels. */
+  --text-body-sm: 400 14px/20px var(--font-body); /* Metadata, captions, helper text. */
+  --text-eyebrow: 600 12px/16px var(--font-body); /* Uppercase labels above titles. The only all-caps style. */
+  --text-readiness-xl: 500 120px/1 var(--font-mono); /* The revealed percentage on the reveal card and midnight screen. */
+  --text-readiness-lg: 500 64px/1 var(--font-mono); /* Deck detail headers, homepage card at narrow widths. */
+  --text-readiness-sm: 500 20px/24px var(--font-mono); /* Inline in deck-list rows and chips. */
+  --text-price: 500 16px/24px var(--font-mono); /* Every price and price line. */
+  --text-count: 500 14px/20px var(--font-mono); /* Card counts, quantities, dates in lists. */
+  --text-data-xs: 500 12px/16px var(--font-mono); /* Timestamps and tiny figures in chips. */
+}
+.wordmark {
+  font-family: var(--font-display);
+  font-size: 40px;
+  line-height: 44px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.display {
+  font-family: var(--font-display);
+  font-size: 56px;
+  line-height: 60px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.h1 {
+  font-family: var(--font-display);
+  font-size: 36px;
+  line-height: 44px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.h2 {
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 34px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.h3 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.body-lg {
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body-strong {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.body-sm {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+.readiness-xl {
+  font-family: var(--font-mono);
+  font-size: 120px;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+.readiness-lg {
+  font-family: var(--font-mono);
+  font-size: 64px;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+.readiness-sm {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.price {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.count {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.data-xs {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+@font-face {
+  font-family: "Unbounded";
+  src: url("fonts/Unbounded-Variable.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("fonts/Manrope-Variable.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("fonts/JetBrainsMono-Variable.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}

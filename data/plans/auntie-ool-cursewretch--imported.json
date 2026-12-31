@@ -1,0 +1,145 @@
+{
+ "fantasy": "Blight every creature at once, draw a fistful, and watch opponents bleed.",
+ "fantasy_cards": [
+  "Black Sun's Zenith",
+  "Soul Snuffers",
+  "Blowfly Infestation"
+ ],
+ "line": "-1/-1 counter value and drain, finishing with a Blowfly loop.",
+ "summary": "Repeatable -1/-1 counters draw you cards on your own creatures and drain opponents through theirs, while mass counters and proliferate multiply Ool's triggers. The kill is Blowfly Infestation plus Flourishing Defenses or Hapatra, with Grave Venerations draining on each token death. Put each Ool draw trigger beneath the Blowfly, token and Venerations triggers, so opponents die before the draws resolve.",
+ "theme": "counters",
+ "posture": "midrange",
+ "steps": [
+  {
+   "label": "Place -1/-1 counters",
+   "kind": "enabler",
+   "why": "Each counter draws a card on your creature or drains 1 on an opponent's.",
+   "need": "put -1/-1 counters on creatures again and again",
+   "example": "The Scorpion God",
+   "weight": 1.5,
+   "target": 15,
+   "match": {
+    "tags": [
+     "gives-m1-m1-counters"
+    ],
+    "oracle": [
+     "wither",
+     "-1/-1 counter on target",
+     "-1/-1 counters on target",
+     "-1/-1 counter on it",
+     "-1/-1 counter on this creature",
+     "blight"
+    ],
+    "max_mv": 5.0,
+    "lands": true,
+    "cards": [
+     "the scorpion god",
+     "liliana, death wielder",
+     "everlasting torment",
+     "devoted druid",
+     "channeler initiate",
+     "dusk urchins",
+     "necroskitter",
+     "village pillagers",
+     "massacre girl, known killer",
+     "skinrender",
+     "grim poppet",
+     "the reaper, king no more"
+    ]
+   }
+  },
+  {
+   "label": "Wither the whole table",
+   "kind": "payoff",
+   "why": "Counters on many creatures at once trigger Ool once for each of them.",
+   "need": "",
+   "example": "Soul Snuffers",
+   "weight": 1.3,
+   "target": 9,
+   "match": {
+    "tags": [
+     "repeatable-proliferate"
+    ],
+    "oracle": [
+     "-1/-1 counter on each",
+     "-1/-1 counters on each",
+     "proliferate"
+    ],
+    "cards": [
+     "black sun's zenith",
+     "soul snuffers",
+     "carnifex demon",
+     "midnight banshee",
+     "incremental blight",
+     "evolution sage",
+     "vraska, betrayal's sting",
+     "contagion clasp"
+    ]
+   }
+  },
+  {
+   "label": "Drain the table with the Blowfly loop",
+   "kind": "payoff",
+   "why": "Dying tokens keep the counters coming while Venerations drains; Tarfire adds repeatable damage.",
+   "need": "",
+   "example": "Blowfly Infestation",
+   "weight": 1.4,
+   "target": 5,
+   "match": {
+    "tags": [
+     "blood-artist-ability"
+    ],
+    "oracle": [],
+    "cards": [
+     "blowfly infestation",
+     "flourishing defenses",
+     "hapatra, vizier of poisons",
+     "grave venerations",
+     "lasting tarfire"
+    ]
+   }
+  }
+ ],
+ "avoid": [],
+ "dropped_tags": [],
+ "dropped_cards": [],
+ "loosened": [
+  "Place -1/-1 counters: max_mv 4 -> 5"
+ ],
+ "combos": [
+  {
+   "cards": [
+    "Blowfly Infestation",
+    "Flourishing Defenses",
+    "Grave Venerations"
+   ],
+   "how": "Countered creatures dying feed Blowfly onto new Elf tokens, draining each time; stack Ool's draw at the bottom."
+  },
+  {
+   "cards": [
+    "Blowfly Infestation",
+    "Hapatra, Vizier of Poisons",
+    "Grave Venerations"
+   ],
+   "how": "Blowfly kills each new Snake, making another and draining; stack Ool's draw at the bottom."
+  }
+ ],
+ "review": [
+  "Lasting Tarfire puts no -1/-1 counters on any creature, so it doesn't do the 'Wither the whole table' job. Move it to a payoff or finisher step as repeatable damage to opponents.",
+  "Liliana, Death Wielder's counter ability hits only one creature, and Everlasting Torment places no counters unless something else deals damage. Take both out of the mass-wither step, filing Liliana under 'Place -1/-1 counters' and Torment as support.",
+  "Archfiend of Ifnir only withers when you cycle or discard, and the plan supplies neither on a repeatable basis. Drop it from the mass-wither step unless the deck has real discard or cycling outlets.",
+  "Ool's draws are mandatory, so the combo text's 'stop before you deck yourself' can leave opponents alive when your library is small. Instead, put each Ool draw trigger on the stack beneath the Blowfly, token and Grave Venerations triggers, so the drain kills before the draws resolve.",
+  "Step \"Wither the whole table\" matches only 13 playable cards in these colors, for a target of 9: the builder needs at least 18 to choose from. Widen it: prefer oracle tags (they catch every wording of an effect) over exact phrases, match on \"type\" or \"types\" alone when the step is about a card type, and drop tags the step does not need.",
+  "Step \"Drain with the Blowfly loop\" matches only 4 playable cards in these colors, for a target of 4: the builder needs at least 8 to choose from. Widen it: prefer oracle tags (they catch every wording of an effect) over exact phrases, match on \"type\" or \"types\" alone when the step is about a card type, and drop tags the step does not need."
+ ],
+ "counts": [],
+ "counts_missed": [],
+ "commander": "Auntie Ool, Cursewretch",
+ "lessons": [],
+ "drafted": "2026-12-22",
+ "model": "sonnet",
+ "playstyle": null,
+ "playstyle_label": null,
+ "source": "list",
+ "list_sig": "8146f1969060"
+}

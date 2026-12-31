@@ -1,0 +1,116 @@
+{
+ "fantasy": "Goad their blockers away, then crash into open boards with hasty Dragons.",
+ "fantasy_cards": [
+  "Firkraag, Cunning Instigator",
+  "Vengeful Ancestor",
+  "Disrupt Decorum"
+ ],
+ "line": "Goad opens the way for Dragons, which can win alone.",
+ "summary": "Goad isn't built into Ur-Dragon, but it pulls blockers away. Hasty Dragons then finish opponents.",
+ "theme": null,
+ "posture": "big mana",
+ "steps": [
+  {
+   "label": "Goad their creatures",
+   "kind": "enabler",
+   "why": "Their creatures attack each other, leaving them open to your Dragons.",
+   "need": "send their blockers at each other",
+   "example": "Vengeful Ancestor",
+   "weight": 1.5,
+   "target": 13,
+   "match": {
+    "tags": [],
+    "oracle": [
+     "goad target",
+     "goad up to",
+     "goad all",
+     "goad each",
+     "goad that",
+     "goad those",
+     "goad them",
+     "goad it",
+     "is goaded",
+     "are goaded",
+     "creatures your opponents control attack each combat"
+    ]
+   }
+  },
+  {
+   "label": "Give Dragons haste",
+   "kind": "enabler",
+   "why": "Dragons attack right away, so you draw and drop permanents sooner.",
+   "need": "swing the turn our Dragons land",
+   "example": "Temur Ascendancy",
+   "weight": 1.1,
+   "target": 7,
+   "match": {
+    "tags": [],
+    "oracle": [
+     "creatures you control have haste",
+     "creatures you control have trample and haste",
+     "dragons you control have haste",
+     "with flying enters, it gains haste",
+     "equipped creature has haste",
+     "hexproof and haste"
+    ],
+    "max_mv": 4
+   }
+  },
+  {
+   "label": "Overrun open players with Dragons",
+   "kind": "payoff",
+   "why": "Attacking Dragons draw cards and put more threats onto the battlefield.",
+   "need": "",
+   "win": "a sky full of Dragons",
+   "example": "Utvara Hellkite",
+   "weight": 1.3,
+   "target": 15,
+   "match": {
+    "tags": [],
+    "oracle": [],
+    "type": "Dragon"
+   }
+  }
+ ],
+ "avoid": [
+  {
+   "label": "Graveyard-only effects",
+   "why": "Nothing here reliably puts cards like Anger into the graveyard.",
+   "penalty": 1.5,
+   "match": {
+    "tags": [],
+    "oracle": [
+     "as long as this card is in your graveyard"
+    ]
+   }
+  },
+  {
+   "label": "Hard-to-cast Niv-Mizzet",
+   "why": "Six colored pips, so Eminence gives no discount.",
+   "penalty": 1.5,
+   "match": {
+    "tags": [],
+    "oracle": [
+     "whenever you draw a card, niv-mizzet"
+    ]
+   }
+  }
+ ],
+ "dropped_tags": [],
+ "dropped_cards": [],
+ "review": [
+  "The goad matcher catches cards that don't force any attack: \"attacks one of your opponents\" and \"attacking one of your opponents\" mostly reward attacks that already happen, and the synergy-goad and force-attacker tags can include goad payoffs or creatures that only force themselves to attack. Match only cards whose own text goads opponents' creatures or makes them attack each combat if able, preferring repeatable sources over one-shots, since goad wears off by your next turn."
+ ],
+ "counts": [
+  "Dragon cards"
+ ],
+ "counts_missed": [],
+ "combos": [],
+ "commander": "The Ur-Dragon",
+ "lessons": [],
+ "drafted": "2026-12-23",
+ "model": "sonnet",
+ "playstyle": "goad",
+ "playstyle_label": "Goad",
+ "source": "claude"
+}

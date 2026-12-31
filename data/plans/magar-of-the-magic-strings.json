@@ -1,0 +1,144 @@
+{
+ "fantasy": "My 3/3 face-down connects and I cast Breach the Multiverse for free.",
+ "fantasy_cards": [
+  "Breach the Multiverse",
+  "Blasphemous Act",
+  "Decree of Pain"
+ ],
+ "line": "Mill big spells, flip them face-down, connect, and cast free copies.",
+ "summary": "Cheap self-mill engines put expensive instants and sorceries into the graveyard. Magar turns each one into a face-down 3/3, and evasion helps those 3/3s connect. Each hit casts a free copy of a huge spell with no X or kicker, such as Breach the Multiverse or Blasphemous Act, which wins the game.",
+ "theme": null,
+ "steps": [
+  {
+   "label": "Cheap self-mill engines",
+   "kind": "enabler",
+   "why": "Each cheap mill, surveil or loot effect fills the graveyard with the big instants and sorceries Magar needs.",
+   "need": "mill and discard big spells into the graveyard",
+   "example": "Stitcher's Supplier",
+   "weight": 1.5,
+   "target": 11,
+   "match": {
+    "tags": [
+     "mill-self",
+     "repeatable-surveil",
+     "repeatable-loot",
+     "repeatable-rummage",
+     "discard-outlet",
+     "ditch-hand"
+    ],
+    "oracle": [
+     "mill three",
+     "mill four",
+     "mill five",
+     "mills three",
+     "mills four",
+     "then discard a card"
+    ],
+    "max_mv": 3
+   }
+  },
+  {
+   "label": "Evasion for face-downs",
+   "kind": "enabler",
+   "why": "A face-down 3/3 dies to any blocker, so cards that give other creatures evasion let it connect and trigger the free copy.",
+   "need": "give the face-down 3/3s a way to connect",
+   "example": "Rakdos Charm",
+   "weight": 1.0,
+   "target": 6,
+   "match": {
+    "tags": [
+     "gives-menace",
+     "gives-unblockable",
+     "gives-flying",
+     "prevent-blocker",
+     "prevent-mass-blockers",
+     "gives-saboteur"
+    ],
+    "oracle": [
+     "can't be blocked",
+     "creatures can't block",
+     "target creature can't block"
+    ],
+    "type_not": "Land",
+    "max_mv": 4
+   }
+  },
+  {
+   "label": "Cast huge spells for free",
+   "kind": "payoff",
+   "why": "Expensive instants and sorceries are milled, returned by Magar, and copied for free on combat damage, ending the game.",
+   "need": "",
+   "example": "Breach the Multiverse",
+   "weight": 1.5,
+   "target": 12,
+   "match": {
+    "tags": [
+     "sweeper-one-sided",
+     "mass-reanimation",
+     "theft-mass",
+     "burn-player-each",
+     "extra-combat-phase",
+     "wheel-symmetrical",
+     "burst-draw"
+    ],
+    "oracle": [
+     "each opponent",
+     "each player",
+     "all creatures"
+    ],
+    "type_not": "Creature",
+    "min_mv": 5
+   }
+  }
+ ],
+ "avoid": [
+  {
+   "label": "Trample-only support",
+   "why": "Trample doesn't help a 3/3 that dies to a blocker.",
+   "penalty": 1.0,
+   "match": {
+    "tags": [
+     "gives-trample",
+     "gains-trample"
+    ],
+    "oracle": []
+   }
+  },
+  {
+   "label": "Creature reanimation",
+   "why": "Magar only returns instants and sorceries, so creature recursion does nothing.",
+   "penalty": 1.5,
+   "match": {
+    "tags": [
+     "reanimate-creature",
+     "mass-reanimation",
+     "reanimate-from-any"
+    ],
+    "oracle": [],
+    "type": "Creature"
+   }
+  },
+  {
+   "label": "Big creatures",
+   "why": "Creatures at 5+ mana make the deck clunky and don't feed Magar.",
+   "penalty": 1.5,
+   "match": {
+    "tags": [],
+    "oracle": [],
+    "type": "Creature",
+    "min_mv": 5
+   }
+  }
+ ],
+ "dropped_tags": [
+  "sweeper"
+ ],
+ "dropped_cards": [],
+ "commander": "Magar of the Magic Strings",
+ "lessons": [],
+ "drafted": "2026-12-17",
+ "model": "sonnet",
+ "playstyle": null,
+ "playstyle_label": null,
+ "source": "claude"
+}

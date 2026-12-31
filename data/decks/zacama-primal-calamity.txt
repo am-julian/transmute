@@ -1,0 +1,86 @@
+1 Zacama, Primal Calamity (LCC) 296
+1 Arcane Signet (40K) 227
+1 Archdruid's Charm (MKM) 151
+1 Badgermole Cub (TLA) 167
+1 Banefire (M19) 130
+1 Battlefield Forge (BLC) 293
+1 Blasphemous Act (40K) 204
+1 Bountiful Promenade (CLB) 348
+1 Canopy Vista (LTC) 298
+1 Chandra's Ignition (LCC) 220
+1 Cinder Glade (EOC) 154
+1 City of Brass (TMC) 62
+1 Clifftop Retreat (EOC) 155
+1 Command Tower (40K) 270
+1 Crackle with Power (STX) 95
+1 Cultivate (40K) 211
+1 Earthquake (CM2) 95
+1 Electrodominance (OTP) 23
+1 Erode (SOS) 15
+1 Esper Sentinel (MH2) 12
+1 Exotic Orchard (EOC) 159
+1 Fanning the Flames (TPR) 130
+1 Farseek (40K) 214
+1 Fertile Ground (ECC) 106
+1 Finale of Devastation (CMM) 289
+1 Harrow (40K) 216
+1 Heartbeat of Spring (2XM) 171
+1 Horizon Explorer (EOC) 15
+1 Jaya's Immolating Inferno (CMR) 415
+1 Jetmir's Garden (SNC) 250
+1 Jungle Shrine (OTC) 303
+1 Knight of the White Orchid (MOC) 193
+1 Kodama's Reach (SLD) 2294
+1 Leyline of Abundance (M20) 179
+1 Loot, Exuberant Explorer (FDN) 106
+1 Mana Confluence (JOU) 163
+1 Mana Flare (WOT) 46
+1 Mana Reflection (2XM) 175
+1 Mirari's Wake (CMM) 928
+1 Nature's Lore (EOC) 101
+1 Nissa, Who Shakes the World (WAR) 169
+1 Oracle of Mul Daya (EOC) 102
+1 Overgrowth (C18) 157
+1 Overrun (FDN) 230
+1 Overwhelming Stampede (LTC) 254
+1 Path of Ancestry (TDC) 382
+1 Path to Exile (LTC) 175
+1 Rampant Growth (40K) 220
+1 Regal Behemoth (LCC) 251
+1 Return of the Wildspeaker (M3C) 242
+1 Rishkar's Expertise (M3C) 411
+1 Rites of Flourishing (SLD) 2074
+1 Rootbound Crag (WHO) 300
+1 Roxanne, Starfall Savant (OTJ) 228
+1 Sacred Foundry (RVR) 285
+1 Sakura-Tribe Elder (TDC) 266
+1 Settle the Wreckage (XLN) 34
+1 Shatterskull Smashing // Shatterskull, the Hammer Pass (ZNR) 161
+1 Skyshroud Claim (EOC) 107
+1 Sol Ring (SLD) 2063
+1 Solemn Simulacrum (TDC) 325
+1 Spectator Seating (CMM) 427
+1 Spelunking (LCI) 213
+1 Spire Garden (CLB) 361
+1 Spire of Industry (EOC) 183
+1 Stomping Ground (EOE) 283
+1 Sundering Eruption // Volcanic Fissure (MH3) 248
+1 Sunpetal Grove (LTC) 336
+1 Swords to Plowshares (40K) 190★
+1 Sylvan Library (DMR) 179
+1 Temple Garden (RTR) 248
+1 Tempt with Discovery (C19) 183
+1 Three Visits (WHO) 235
+1 Titanic Ultimatum (DDH) 31
+1 Trace of Abundance (ARB) 142
+1 Triumph of the Hordes (TD2) 78
+1 Utopia Sprawl (RVR) 355
+1 War Room (SOC) 422
+1 Wayfarer's Bauble (PLST) M3C-315
+1 Wild Growth (MKC) 195
+1 Wolfwillow Haven (THB) 205
+1 Wood Elves (LTC) 263
+1 Worldsoul's Rage (EOC) 130
+4 Plains
+5 Mountain
+8 Forest

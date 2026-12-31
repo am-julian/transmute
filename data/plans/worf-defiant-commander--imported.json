@@ -1,0 +1,138 @@
+{
+ "fantasy": "Charge all three opponents with a Klingon warband and play three extra cards.",
+ "fantasy_cards": [
+  "Shared Animosity",
+  "Martok, Hero of the Empire",
+  "World at War"
+ ],
+ "line": "Klingon go-wide aggro, finishing with team pumps and extra combats.",
+ "summary": "Deploy a wide warband of Klingons and Warriors, then split attacks across all opponents so Battlefront gives you up to three extra cards to play. Finish with a team-wide boost like Shared Animosity or Warleader's Call, or attack again with World at War or Combat Celebrant.",
+ "theme": null,
+ "posture": "aggro",
+ "steps": [
+  {
+   "label": "Muster the warband",
+   "kind": "enabler",
+   "why": "Klingons and Warriors are the bodies that let you attack every opponent and feed Battlefront.",
+   "need": "field enough Klingons and Warriors to attack everyone",
+   "example": "Martok, Hero of the Empire",
+   "weight": 1.5,
+   "target": 15,
+   "match": {
+    "tags": [],
+    "oracle": [],
+    "type": "Creature",
+    "types": [
+     "Klingon",
+     "Warrior"
+    ],
+    "max_mv": 6
+   }
+  },
+  {
+   "label": "Hasty reinforcements",
+   "kind": "enabler",
+   "why": "Each hasty creature can itself attack another opponent the turn it arrives, raising X.",
+   "need": "add attackers that can swing as soon as they land",
+   "example": "Loyal Apprentice",
+   "weight": 0.8,
+   "target": 4,
+   "match": {
+    "tags": [],
+    "oracle": [],
+    "type": "Creature",
+    "max_mv": 4,
+    "keywords": [
+     "haste"
+    ]
+   }
+  },
+  {
+   "label": "Rally the whole warband",
+   "kind": "enabler",
+   "why": "Giving your team haste lets freshly cast Klingons join the attack on all three opponents.",
+   "need": "let every newly cast Klingon attack at once",
+   "example": "Fervor",
+   "weight": 0.6,
+   "target": 2,
+   "match": {
+    "tags": [],
+    "oracle": [
+     "creatures you control have haste",
+     "creatures you control gain haste",
+     "creature tokens you control have haste",
+     "creature tokens you control gain haste",
+     "klingons you control have haste",
+     "warriors you control have haste",
+     "and gain haste",
+     "and have haste"
+    ],
+    "max_mv": 4
+   }
+  },
+  {
+   "label": "Overrun every opponent",
+   "kind": "payoff",
+   "why": "Team-wide damage boosts and extra combats turn the wide attack into a kill.",
+   "need": "",
+   "example": "Shared Animosity",
+   "weight": 1.3,
+   "target": 7,
+   "match": {
+    "tags": [
+     "anthem",
+     "power-boost-to-all"
+    ],
+    "oracle": [
+     "creatures you control have double strike",
+     "creatures you control gain double strike",
+     "attacking creatures you control get +",
+     "attacking creatures you control have double strike"
+    ],
+    "max_mv": 6,
+    "cards": [
+     "shared animosity",
+     "warleader's call",
+     "world at war",
+     "combat celebrant"
+    ]
+   }
+  }
+ ],
+ "avoid": [
+  {
+   "label": "Symmetrical wipes",
+   "why": "Destroying your own warband undoes the attack plan; prefer one-sided or selective removal.",
+   "penalty": 0.8,
+   "match": {
+    "tags": [],
+    "oracle": [],
+    "type_not": "Creature",
+    "min_mv": 7
+   }
+  }
+ ],
+ "dropped_tags": [
+  "sweeper"
+ ],
+ "dropped_cards": [],
+ "review": [
+  "'Strike the turn they land' matches any creature that merely has haste, which does nothing to let your other fresh Klingons attack. Match cards whose text gives your creatures or creature tokens haste (Reckless Bushwhacker with its surge cost paid qualifies) instead of filtering on the haste keyword.",
+  "Duelist's Heritage gives double strike to only one attacking creature, and Concerted Effort only shares keywords your creatures already have, so neither reliably makes a wide attack lethal. Drop them from the overrun step and limit its tags to effects that boost or give double strike to your whole attacking team, excluding single-target and non-damage keyword grants."
+ ],
+ "counts": [
+  "creatures with haste",
+  "Klingon cards",
+  "Warrior cards"
+ ],
+ "counts_missed": [],
+ "combos": [],
+ "commander": "Worf, Defiant Commander",
+ "lessons": [],
+ "drafted": "2026-12-22",
+ "model": "sonnet",
+ "playstyle": null,
+ "playstyle_label": null,
+ "source": "list",
+ "list_sig": "68b082532852"
+}

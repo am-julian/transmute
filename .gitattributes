@@ -1,0 +1,16 @@
+# Two sim runs that push to one branch keep both sides' results. scripts/daily-sim.sh and pipeline/shift.py define the merge
+# drivers; without them git merges these files as usual.
+data/sims/*.jsonl merge=union
+data/sims/notes/*.md merge=union
+data/sims/playstyles/*.jsonl merge=union
+data/sims/explore/history.json merge=simhistory
+data/sims/playstyles/tests.json merge=simstyles
+# Rewritten from the logs by the next run: either side will do.
+data/sims/*.md merge=ours
+data/sims/rankings.json merge=ours
+data/sims/playstyles/report.md merge=ours
+data/sims/playstyles/results.json merge=ours
+# Whoever pushed first is right about these.
+data/sims/shift.json merge=theirs
+data/sims/recap.json merge=theirs
+data/sims/explore/leaders.json merge=theirs

@@ -1,0 +1,118 @@
+{
+ "fantasy": "Attack with the Borg Queen, take their best creature, and make it Borg.",
+ "fantasy_cards": [
+  "Join the Collective",
+  "Locutus of Borg",
+  "The Best of Both Worlds"
+ ],
+ "line": "Assimilate their creatures, then overwhelm the table with a pumped Borg fleet.",
+ "summary": "Cheap Borg and other artifact creatures hold the board while mana rocks get the Queen out. She and the deck's other assimilation effects take opponents' creatures, and her +2/+2 plus artifact anthems turn that growing fleet into a lethal attack.",
+ "theme": "artifacts",
+ "posture": "big mana",
+ "steps": [
+  {
+   "label": "Deploy the Borg fleet",
+   "kind": "enabler",
+   "why": "Every artifact creature gets +2/+2 from the Queen, so cheap bodies become real attackers that protect the path to her.",
+   "need": "put cheap artifact creatures on board for her to pump",
+   "example": "Command Subadjunct",
+   "weight": 1.3,
+   "target": 18,
+   "match": {
+    "tags": [],
+    "oracle": [],
+    "type": "Artifact Creature",
+    "max_mv": 4
+   }
+  },
+  {
+   "label": "Assimilate their creatures",
+   "kind": "payoff",
+   "why": "This is the reason to play the deck: opponents' creatures join your artifact fleet and get the Queen's bonus.",
+   "need": "",
+   "example": "Join the Collective",
+   "weight": 1.2,
+   "target": 8,
+   "match": {
+    "tags": [
+     "theft-creature",
+     "theft-mass",
+     "reanimate-from-opponent",
+     "reanimate-from-any"
+    ],
+    "oracle": [
+     "assimilate"
+    ],
+    "cards": [
+     "join the collective",
+     "assimilate the wounded",
+     "assimilation assessor",
+     "battle of wolf 359",
+     "the best of both worlds"
+    ]
+   }
+  },
+  {
+   "label": "Overwhelm with a pumped fleet",
+   "kind": "payoff",
+   "why": "Stacking team pumps and flying on the Queen's +2/+2 turns your own and stolen bodies into a finishing attack.",
+   "need": "",
+   "example": "Tempered Steel",
+   "weight": 1.0,
+   "target": 5,
+   "match": {
+    "tags": [],
+    "oracle": [
+     "artifact creatures you control get +",
+     "other creatures you control get +",
+     "attacking creatures you control get +",
+     "borg you control get +",
+     "borgs you control get +"
+    ],
+    "cards": [
+     "tempered steel",
+     "cyberdrive awakener",
+     "akroma's will",
+     "glorious anthem",
+     "chief of the foundry",
+     "master of etherium"
+    ]
+   }
+  }
+ ],
+ "avoid": [
+  {
+   "label": "Cast-only typal payoffs",
+   "why": "Assimilated creatures are put onto the battlefield, not cast, so cards that grow from casting a chosen type do little.",
+   "penalty": 1.5,
+   "match": {
+    "tags": [],
+    "oracle": [],
+    "cards": [
+     "door of destinies",
+     "vanquisher's banner"
+    ]
+   }
+  }
+ ],
+ "dropped_tags": [],
+ "dropped_cards": [],
+ "review": [
+  "Door of Destinies only gets charge counters when you cast a spell of the chosen type, and assimilated creatures are put onto the battlefield rather than cast, so choosing Borg leaves it nearly blank unless the deck casts many Borg spells. Remove it from the overrun step and use static pumps like Tempered Steel.",
+  "The overrun step's broad 'anthem' and 'keyword-anthem' tags can match type-restricted lords that don't affect Borg artifact creatures, and keyword grants that add no power. Limit matches to anthems that pump all your creatures, artifact creatures or Borg.",
+  "Step \"Assimilate their creatures\" matches only 5 playable cards in these colors, for a target of 7: the builder needs at least 14 to choose from. Widen it: prefer oracle tags (they catch every wording of an effect) over exact phrases, match on \"type\" or \"types\" alone when the step is about a card type, and drop tags the step does not need."
+ ],
+ "counts": [
+  "artifacts"
+ ],
+ "counts_missed": [],
+ "combos": [],
+ "commander": "The Borg Queen",
+ "lessons": [],
+ "drafted": "2026-12-22",
+ "model": "sonnet",
+ "playstyle": null,
+ "playstyle_label": null,
+ "source": "list",
+ "list_sig": "09e7656c7660"
+}

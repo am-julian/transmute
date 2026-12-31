@@ -1,0 +1,67 @@
+diff --git a/forge-ai/src/main/java/forge/ai/ability/PumpAllAi.java b/forge-ai/src/main/java/forge/ai/ability/PumpAllAi.java
+index 1aa17ca7..d47e7d47 100644
+--- a/forge-ai/src/main/java/forge/ai/ability/PumpAllAi.java
++++ b/forge-ai/src/main/java/forge/ai/ability/PumpAllAi.java
+@@ -82,6 +82,13 @@ public class PumpAllAi extends PumpAiBase {
+             }
+         }
+ 
++        // Transmute patch: a -X/-X sweeper whose X is paid in life (Toxic Deluge). X isn't chosen yet here, so NumDef
++        // reads as 0 and the spell was never cast: pick the X that kills the most opposing value for the least of ours.
++        if ("-X".equals(sa.getParam("NumDef")) && "Count$xPaid".equals(sa.getSVar("X")) && abCost != null
++                && abCost.toString().toLowerCase().contains("life")) {
++            return lifeXSweeper(ai, sa, source);
++        }
++
+         final int power = AbilityUtils.calculateAmount(source, sa.getParam("NumAtt"), sa);
+         final int defense = AbilityUtils.calculateAmount(source, sa.getParam("NumDef"), sa);
+         final List<String> keywords = sa.hasParam("KW") ? Arrays.asList(sa.getParam("KW").split(" & ")) : new ArrayList<>();
+@@ -709,4 +716,38 @@ public class PumpAllAi extends PumpAiBase {
+         }
+         return false;
+     }
++
++    /** Toxic Deluge and kin: choose X (paid in life) so the sweep pays off, keeping at least 8 life after paying. */
++    private AiAbilityDecision lifeXSweeper(final Player ai, final SpellAbility sa, final Card source) {
++        final String valid = sa.getParamOrDefault("ValidCards", "Creature");
++        final CardCollection all = CardLists.getValidCards(ai.getGame().getCardsIn(ZoneType.Battlefield), valid, ai, source, sa);
++        final int maxX = ai.getLife() - 8;
++        int bestX = -1, bestValue = 0;
++        for (int x = 1; x <= maxX; x++) {
++            final int k = x;
++            int theirs = 0, ours = 0;
++            for (final Card c : all) {
++                if (c.getNetToughness() > k) {
++                    continue; // survives
++                }
++                final int v = ComputerUtilCard.evaluateCreature(c);
++                if (c.getController().equals(ai)) {
++                    ours += v;
++                } else {
++                    theirs += v;
++                }
++            }
++            // each point of life is worth a little: prefer the smallest X that gets the same sweep
++            final int value = theirs - ours - 200 - 5 * x;
++            if (value > bestValue) {
++                bestValue = value;
++                bestX = x;
++            }
++        }
++        if (bestX < 1) {
++            return new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
++        }
++        sa.setXManaCostPaid(bestX);
++        return new AiAbilityDecision(100, AiPlayDecision.WillPlay);
++    }
+ }
+diff --git a/forge-gui/res/cardsfolder/t/toxic_deluge.txt b/forge-gui/res/cardsfolder/t/toxic_deluge.txt
+index 1f35e9de..579e7c07 100644
+--- a/forge-gui/res/cardsfolder/t/toxic_deluge.txt
++++ b/forge-gui/res/cardsfolder/t/toxic_deluge.txt
+@@ -3,5 +3,4 @@ ManaCost:2 B
+ Types:Sorcery
+ A:SP$ PumpAll | Cost$ 2 B PayLife<X> | ValidCards$ Creature | NumAtt$ -X | NumDef$ -X | SpellDescription$ All creatures get -X/-X until end of turn.
+ SVar:X:Count$xPaid
+-AI:RemoveDeck:All
+ Oracle:As an additional cost to cast this spell, pay X life.\nAll creatures get -X/-X until end of turn.

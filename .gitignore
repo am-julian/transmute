@@ -1,0 +1,65 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+!.env.example
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# Scryfall bulk + pipeline caches
+/data/scryfall/
+/data/cache/
+__pycache__/
+/data/collection.json
+# Your own card list. The first run copies the sample here (cardbase.seed_collection); an upload replaces it.
+/data/collection.csv
+/data/archetypes.json
+/data/prefs.json
+/data/feedback.jsonl
+/data/waitlist.jsonl
+/data/ratings.jsonl
+/data/public-ratings.jsonl
+/data/plan-drafts.jsonl
+/data/plan-timings.jsonl
+/data/offsite-sent.json
+/data/validation/
+/data/collections/*
+# ...except the public demo's sample collection (pipeline/demo_collection.py); what guests build from it stays out
+!/data/collections/demo.csv
+/data/decks/demo/
+/data/collection--*.json

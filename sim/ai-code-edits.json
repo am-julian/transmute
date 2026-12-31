@@ -1,0 +1,77 @@
+{
+ "_about": "Small edits to Forge's own AI classes, for when a hint can't do it and a whole replacement class would be too much. sim.py applies them to a copy of the source and compiles it ahead of Forge's; the Forge checkout isn't changed. Each 'old' must appear exactly once.",
+ "edits": [
+  {
+   "file": "forge-ai/src/main/java/forge/ai/ability/AttachAi.java",
+   "why": "An Aura that copies what it enchants goes on whatever we'd want the most copies of",
+   "old": "        if (\"SplinterTwin\".equals(attachSource.getSVar(\"AttachAIPick\"))) {\n            return attachAICopyEnabler(ai, list);\n        }\n",
+   "new": "        if (CopyValue.copiesEnchanted(attachSource)) {\n            return CopyValue.best(ai, list);\n        }\n        if (\"SplinterTwin\".equals(attachSource.getSVar(\"AttachAIPick\"))) {\n            return attachAICopyEnabler(ai, list);\n        }\n"
+  },
+  {
+   "file": "forge-ai/src/main/java/forge/ai/ability/CopyPermanentAi.java",
+   "why": "Pay for a copy that dies to the legend rule when its enters triggers are worth it",
+   "old": "if (!defined.ignoreLegendRule() && payer.isCardInPlay(defined.getName())) {",
+   "new": "if (!defined.ignoreLegendRule() && payer.isCardInPlay(defined.getName()) && !CopyValue.worthLosing(defined)) {"
+  },
+  {
+   "file": "forge-ai/src/main/java/forge/ai/ability/LegendaryRuleAi.java",
+   "why": "Keep the legend wearing the Aura, not the token",
+   "old": "        // Choose a single legendary/planeswalker card to keep\n",
+   "new": "        final Card copying = forge.ai.CopyValue.legendToKeep(options);\n        if (copying != null) {\n            return copying;\n        }\n        // Choose a single legendary/planeswalker card to keep\n"
+  },
+  {
+   "file": "forge-ai/src/main/java/forge/ai/AiController.java",
+   "why": "With an attack ready, spells that don't help it wait for the second main phase",
+   "old": "        List<SpellAbility> planarRolls = Lists.newArrayList();\n",
+   "new": "        if (!mustRespond && game.getStack().isEmpty() && game.getPhaseHandler().is(PhaseType.MAIN1, player)) {\n            saList.removeIf(sa -> CombatFirst.waits(player, sa));\n        }\n\n        List<SpellAbility> planarRolls = Lists.newArrayList();\n"
+  },
+  {
+   "file": "forge-ai/src/main/java/forge/ai/ComputerUtilMana.java",
+   "why": "A big creature that taps for mana attacks first",
+   "old": "        final AiController flatMcAi = ((PlayerControllerAi)ai.getController()).getAi();\n",
+   "new": "        if (CombatFirst.holds(ai, sourceCard)) {\n            return true;\n        }\n\n        final AiController flatMcAi = ((PlayerControllerAi)ai.getController()).getAi();\n"
+  },
+  {
+   "file": "forge-ai/src/main/java/forge/ai/ComputerUtil.java",
+   "why": "Saddle with the creature worth sacrificing, or not at all",
+   "old": "        // Accumulate from \"worst\" creature\n",
+   "new": "        if (SaddleFodder.eatsSaddlers(activate)) {\n            final Card fodder = SaddleFodder.pick(ai, typeList, amount);\n            return fodder == null ? null : new CardCollection(fodder);\n        }\n\n        // Accumulate from \"worst\" creature\n"
+  },
+  {
+   "file": "forge-ai/src/main/java/forge/ai/ability/DrawAi.java",
+   "why": "Crack Clues with spare mana: at the end of the turn before ours, and in our second main phase when nothing in hand is worth casting",
+   "old": "        if (ComputerUtilCost.isSacrificeSelfCost(sa.getPayCosts())) {\n",
+   "new": "        final AiAbilityDecision crack = ClueCrack.decide(ai, sa);\n        if (crack != null) {\n            return crack;\n        }\n\n        if (ComputerUtilCost.isSacrificeSelfCost(sa.getPayCosts())) {\n"
+  },
+  {
+   "file": "forge-ai/src/main/java/forge/ai/AiController.java",
+   "why": "In our second main phase Clues are cracked only after everything in hand was turned down (and, with three or more, before making more with abilities on the battlefield)",
+   "old": "        ComputerUtilAbility.putCastPayoffsFirst(all);\n",
+   "new": "        ComputerUtilAbility.putCastPayoffsFirst(all);\n        ClueCrack.last(player, all);\n"
+  },
+  {
+   "file": "forge-ai/src/main/java/forge/ai/simulation/GameStateEvaluator.java",
+   "why": "Rollouts score a Clue as about the card it becomes, not as a 50-point permanent, so cracking one isn't a loss",
+   "old": "        int value = 50 + 30 * c.getCMC();\n",
+   "new": "        if (forge.ai.ClueCrack.isSpareDraw(c)) {\n            return forge.ai.ClueCrack.VALUE;\n        }\n        int value = 50 + 30 * c.getCMC();\n"
+  },
+  {
+   "file": "forge-ai/src/main/java/forge/ai/SpellAbilityAi.java",
+   "why": "Pay cumulative upkeep while it's cheap; let the permanent go when the upkeep costs this turn's spells or too much of our mana",
+   "old": "        if (payNever) { return false; }\n",
+   "new": "        if (payNever) { return false; }\n        if (sa.hasParam(\"CumulativeUpkeep\") && isMine && cost.isOnlyManaCost()) {\n            return UpkeepCap.pays(payer, sa, cost);\n        }\n"
+  },
+  {
+   "file": "forge-ai/src/main/java/forge/ai/ability/CharmAi.java",
+   "why": "A choose-two sweeper (Austere Command) weighs each pair of modes: opponents' losses minus ours",
+   "old": "        } else {\n            // only randomize if not all possible together\n",
+   "new": "        } else if (ModalSweep.applies(sa, choices, num, min)) {\n            chosenList = ModalSweep.choose(ai, sa, choices, num);\n        } else {\n            // only randomize if not all possible together\n"
+  },
+  {
+   "file": "forge-ai/src/main/java/forge/ai/ability/DestroyAllAi.java",
+   "why": "A mode of that sweeper isn't judged again on its own: the pair was already weighed",
+   "old": "        return doMassRemovalLogic(aiPlayer, sa);\n",
+   "new": "        if (ModalSweep.chosen(sa)) {\n            return new AiAbilityDecision(100, AiPlayDecision.WillPlay);\n        }\n        return doMassRemovalLogic(aiPlayer, sa);\n"
+  }
+ ]
+}

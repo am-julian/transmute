@@ -1,0 +1,28 @@
+# Fly.io config for Transmute. Set `app` to the name you pick; keep ONE machine (the volume is per machine).
+app = "your-app-name"
+primary_region = "iad"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"   # stopped machines bill only the volume
+  auto_start_machines = true
+  min_machines_running = 0
+
+  # The site answers and the data volume is mounted (src/app/api/health/route.ts).
+  [[http_service.checks]]
+    method = "GET"
+    path = "/api/health"
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "30s"
+
+[[mounts]]
+  source = "transmute_data"
+  destination = "/app/data"
+
+[[vm]]
+  # Measured: the pipeline peaks at ~245 MB (card base rebuild), ~170 MB per deck build. 1 GB leaves room for Next.
+  memory = "1536mb"
+  cpu_kind = "shared"
+  cpus = 1

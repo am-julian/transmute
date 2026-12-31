@@ -1,0 +1,133 @@
+{
+ "fantasy": "Chain cheap spells, flood the board with Treasure Sculptures, then swing with a hasty army.",
+ "fantasy_cards": [
+  "Goldspan Dragon",
+  "Skullclamp",
+  "Archmage of Runes"
+ ],
+ "line": "Cheap-spell storm making Sculptures, winning by combat damage.",
+ "summary": "Cast lots of cheap noncreature spells so Vraska makes a Sculpture Treasure creature each time. Draw engines refill the hand so the chain keeps going. Treasure payoffs turn the tokens into mana, cards and attackers, then an overrun or Goldspan Dragon swing ends the game.",
+ "theme": "food-treasure-clues",
+ "steps": [
+  {
+   "label": "Cheap spell chain",
+   "kind": "enabler",
+   "why": "Every cheap noncreature spell cast makes a Sculpture Treasure creature.",
+   "need": "cast many cheap noncreature spells each turn",
+   "example": "Opt",
+   "weight": 1.5,
+   "target": 14,
+   "match": {
+    "tags": [
+     "cantrip",
+     "cost-reducer-instant-sorcery",
+     "cast-trigger-you",
+     "burst-draw"
+    ],
+    "oracle": [],
+    "type_not": "Creature",
+    "max_mv": 3
+   }
+  },
+  {
+   "label": "Refill the hand",
+   "kind": "enabler",
+   "why": "Repeatable draw keeps the hand full so the spell chain never stalls.",
+   "need": "refill our hand with repeatable draw",
+   "example": "Archmage of Runes",
+   "weight": 1.2,
+   "target": 8,
+   "match": {
+    "tags": [
+     "repeatable-pure-draw",
+     "draw-engine",
+     "repeatable-card-advantage",
+     "repeatable-impulsive-draw"
+    ],
+    "oracle": [
+     "whenever you cast an instant or sorcery spell, draw",
+     "whenever you cast a noncreature spell"
+    ],
+    "max_mv": 4
+   }
+  },
+  {
+   "label": "Turn Sculptures into value",
+   "kind": "enabler",
+   "why": "Sacrificing and equipping tokens turns Treasures into cards, mana and big attackers.",
+   "need": "turn Treasure tokens into cards and beaters",
+   "example": "Skullclamp",
+   "weight": 1.0,
+   "target": 7,
+   "match": {
+    "tags": [
+     "synergy-treasure",
+     "synergy-artifact-creature",
+     "synergy-equipment",
+     "repeatable-treasures",
+     "sacrifice-outlet-artifact"
+    ],
+    "oracle": [
+     "whenever you sacrifice a treasure",
+     "artifact creature you control gets"
+    ],
+    "max_mv": 4
+   }
+  },
+  {
+   "label": "Swing with the Sculpture army",
+   "kind": "payoff",
+   "why": "A wide board of vigilant artifact creatures plus a pump or hasty flyer wins by combat.",
+   "need": "",
+   "example": "Goldspan Dragon",
+   "weight": 1.0,
+   "target": 5,
+   "match": {
+    "tags": [
+     "overrun",
+     "power-boost-to-all",
+     "gives-double-strike",
+     "gives-haste",
+     "typal-dragon"
+    ],
+    "oracle": [
+     "treasure"
+    ],
+    "min_mv": 4
+   }
+  }
+ ],
+ "avoid": [
+  {
+   "label": "Nontoken artifact payoffs",
+   "why": "Sculpture tokens do not trigger them.",
+   "penalty": 1.5,
+   "match": {
+    "tags": [],
+    "oracle": [
+     "nontoken artifact"
+    ]
+   }
+  },
+  {
+   "label": "Clunky expensive spells",
+   "why": "The deck needs a low curve to chain spells.",
+   "penalty": 1.0,
+   "match": {
+    "tags": [],
+    "oracle": [],
+    "type_not": "Land",
+    "min_mv": 7
+   }
+  }
+ ],
+ "dropped_tags": [],
+ "dropped_cards": [],
+ "commander": "Vraska, Soul of Stone",
+ "lessons": [],
+ "drafted": "2026-12-17",
+ "model": "sonnet",
+ "playstyle": null,
+ "playstyle_label": null,
+ "source": "claude"
+}

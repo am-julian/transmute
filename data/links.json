@@ -1,0 +1,40 @@
+{
+ "_about": "Card relationships. 'links': an enabler feeds a payoff; each applies to any deck that holds both sides, and `sim.py run --seeded` tests the confirmed ones with seeded opening hands. 'redundant': cards doing the same job (more copies of one effect, not a combo). 'standalone': good on their own rate, so don't read a synergy into them. verdict: who confirmed it ('owner'), or 'proposed'. 'bestow': where an Aura belongs. 'lines': plans of three or more steps; a step is met when any one of its cards (or, to find a card, a tutor for it) was seen.",
+ "links": [
+  {"id": "gitrog-yargle", "enablers": ["Yargle and Multani"], "payoffs": ["The Gitrog, Ravenous Ride"], "why": "saddle, then sacrifice 18 power: draw 18", "verdict": "owner"},
+  {"id": "gitrog-cant-attack", "enablers": ["Lupine Prototype", "Topiary Stomper", "Wayward Swordtooth"], "payoffs": ["The Gitrog, Ravenous Ride"], "why": "big for their cost, and saddling ignores that they can't attack", "verdict": "owner"},
+  {"id": "gitrog-doublers", "enablers": ["Unnatural Growth", "Zopandrel, Hunger Dominus"], "payoffs": ["The Gitrog, Ravenous Ride"], "why": "doubled power doubles the cards drawn", "verdict": "owner"},
+  {"id": "gitrog-jenova", "enablers": ["Jenova, Ancient Calamity"], "payoffs": ["The Gitrog, Ravenous Ride"], "why": "the boosted saddler becomes a Mutant, so sacrificing it draws from both", "verdict": "owner"},
+  {"id": "gitrog-landfall", "enablers": ["The Gitrog, Ravenous Ride"], "payoffs": ["Ob Nixilis, the Fallen", "Retreat to Hagra"], "why": "many lands enter at once", "verdict": "owner"},
+  {"id": "gitrog-sheoldred", "enablers": ["The Gitrog, Ravenous Ride"], "payoffs": ["Sheoldred, the Apocalypse"], "why": "2 life per card drawn", "verdict": "owner"},
+  {"id": "gitrog-skullspore", "enablers": ["The Gitrog, Ravenous Ride"], "payoffs": ["The Skullspore Nexus"], "why": "the sacrificed creature leaves a token with the same power", "verdict": "owner"},
+  {"id": "power-matters", "enablers": ["Yargle and Multani", "Lupine Prototype", "Rotting Regisaur"], "payoffs": ["The Great Henge", "The Skullspore Nexus", "Selvala, Heart of the Wilds"], "why": "greatest power makes them cheaper or makes more mana", "verdict": "owner"},
+  {"id": "gitrog-spinner", "enablers": ["The Gitrog, Ravenous Ride"], "payoffs": ["Spinner of Souls"], "why": "the sacrificed saddler dies, so you find the next creature", "verdict": "proposed"},
+  {"id": "toph-lessons", "enablers": ["Cycle of Renewal", "Shared Roots", "Origin of Metalbending"], "payoffs": ["Toph, Hardheaded Teacher"], "why": "Lessons add an extra counter to the earthbent land: a nice bonus, not the goal", "verdict": "owner"},
+  {"id": "toph-nantuko", "enablers": ["Toph, Hardheaded Teacher"], "payoffs": ["Springheart Nantuko"], "why": "bestow it on an earthbent land: each land that enters can pay {1}{G} for a copy, which is ramp and another landfall", "verdict": "owner"},
+  {"id": "nantuko-landfall", "enablers": ["Springheart Nantuko"], "payoffs": ["Bristly Bill, Spine Sower", "Evolution Sage", "Earthbender Ascension", "Field of the Dead"], "why": "Nantuko sits on a land; each land copy it makes triggers these landfall cards again (it is not bestowed on them)", "verdict": "owner"},
+  {"id": "toph-land-sacrifice", "enablers": ["Toph, Hardheaded Teacher"], "payoffs": ["Crop Rotation", "Cycle of Renewal", "Entish Restoration", "Evolving Wilds", "Terramorphic Expanse", "Urza's Cave"], "why": "a sacrificed earthbent land comes back tapped: ramp, plus extra landfall", "verdict": "owner"},
+  {"id": "counter-multipliers", "enablers": ["Hardened Scales", "Kami of Whispered Hopes", "Ozolith, the Shattered Spire", "The Earth Crystal", "Innkeeper's Talent"], "payoffs": ["Toph, Hardheaded Teacher"], "why": "bigger lands, which is how the deck wins: win with giant lands", "verdict": "owner"},
+  {"id": "toph-counter-draw", "enablers": ["Toph, Hardheaded Teacher"], "payoffs": ["Terrasymbiosis", "Stocking the Pantry"], "why": "every spell puts counters on a creature, which draws cards", "verdict": "owner"},
+  {"id": "toph-badgermole", "enablers": ["Toph, Hardheaded Teacher"], "payoffs": ["Badgermole Cub"], "why": "an earthbent land is a creature tapped for mana, so it makes its own mana and an extra {G}", "verdict": "owner"},
+  {"id": "toph-raggadragga", "enablers": ["Toph, Hardheaded Teacher"], "payoffs": ["Raggadragga, Goreguts Boss"], "why": "ramp and size: earthbent lands get +2/+2 and untap when they attack", "verdict": "owner"},
+  {"id": "toph-land-combat", "enablers": ["Toph, Hardheaded Teacher"], "payoffs": ["Toph, Greatest Earthbender", "Bumi, Unleashed"], "why": "land creatures get double strike and a second combat", "verdict": "owner"},
+  {"id": "ashaya-land-creatures", "enablers": ["Ashaya, Soul of the Wild"], "payoffs": ["Toph, Greatest Earthbender", "Bumi, Unleashed", "Bristly Bill, Spine Sower", "Evolution Sage"], "why": "your nontoken creatures are lands too: double strike, the extra combat, and landfall when each enters", "verdict": "owner"},
+  {"id": "toph-ozolith", "enablers": ["Toph, Hardheaded Teacher"], "payoffs": ["The Ozolith", "The Ooze"], "why": "counters aren't lost when an earthbent land leaves", "verdict": "owner"},
+  {"id": "nantuko-enters", "enablers": ["Springheart Nantuko"], "payoffs": ["Badgermole Cub"], "why": "bestowed on a nonlegendary creature with an enters trigger, every land makes another copy and another trigger", "verdict": "owner"}
+ ],
+ "lines": [
+  {"id": "secret-tunnel", "deck": "Toph, Hardheaded Teacher", "finisher": "Secret Tunnel", "verdict": "owner", "why": "find the unblockable land, make it huge with earthbending, and beat people down", "steps": [{"step": "find it", "any": ["Secret Tunnel"], "tutors": ["The Cave of Two Lovers", "Crop Rotation", "Archdruid's Charm", "Urza's Cave"]}, {"step": "earthbend it", "any": ["Toph, Hardheaded Teacher"]}, {"step": "make it huge", "any": ["Hardened Scales", "Kami of Whispered Hopes", "Ozolith, the Shattered Spire", "The Earth Crystal", "Innkeeper's Talent", "Bristly Bill, Spine Sower", "Court of Garenbrig"]}]}
+ ],
+ "bestow": [
+  {"cards": ["Springheart Nantuko"], "why": "put it on whatever you'd want the most copies of: strong enters triggers, or something that helps for good, like an earthbent land. A legendary creature only if its enters trigger is worth it even though the copy dies", "verdict": "owner"}
+ ],
+ "redundant": [
+  {"cards": ["Spelunking", "Tiller Engine"], "why": "lands come in ready to use, so you can keep casting after drawing a pile of cards", "verdict": "owner"},
+  {"cards": ["Hardened Scales", "Kami of Whispered Hopes", "Ozolith, the Shattered Spire", "The Earth Crystal", "Innkeeper's Talent"], "why": "all make each batch of +1/+1 counters bigger (they also stack)", "verdict": "proposed"}
+ ],
+ "standalone": [
+  {"cards": ["Rotting Regisaur", "Bebop & Rocksteady"], "why": "big bodies for the cost, not discard outlets", "verdict": "owner"},
+  {"cards": ["Reanimate"], "why": "one mana to bring back a big creature; needs no setup", "verdict": "owner"}
+ ]
+}

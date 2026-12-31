@@ -1,0 +1,4 @@
+# Hand fixes on top of Scryfall otags. One row per change. Roles: ramp, wipe, removal, draw, protection.
+card,add_role,remove_role,add_tag
+Arcane Signet,ramp,,
+Path to Exile,removal,ramp,

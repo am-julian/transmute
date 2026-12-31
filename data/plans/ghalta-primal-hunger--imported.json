@@ -1,0 +1,114 @@
+{
+ "fantasy": "Slam a cheap Ghalta, then swing with 24 trampling power.",
+ "fantasy_cards": [
+  "Unnatural Growth",
+  "Gigantosaurus"
+ ],
+ "line": "Big cheap bodies, discounted Ghalta, doubled power, trample kill.",
+ "summary": "Cheap oversized creatures cut Ghalta's cost down toward {G}{G}. Power-based draw keeps threats coming, then Unnatural Growth, Overwhelming Stampede or Thickest in the Thicket make Ghalta and the board big enough to end the game in combat.",
+ "theme": null,
+ "posture": "midrange",
+ "steps": [
+  {
+   "label": "Cheap oversized bodies",
+   "kind": "enabler",
+   "why": "Their total power pays Ghalta's generic cost, and they attack well on their own.",
+   "need": "stack power early to discount Ghalta",
+   "example": "Steel Leaf Champion",
+   "weight": 1.5,
+   "target": 10,
+   "match": {
+    "tags": [],
+    "oracle": [],
+    "type": "Creature",
+    "max_mv": 5,
+    "min_power": 4,
+    "min_ratio": 1.25
+   }
+  },
+  {
+   "label": "Draw off big power",
+   "kind": "enabler",
+   "why": "Big bodies and Ghalta turn into cards, so the pressure survives removal and wipes.",
+   "need": "turn that power into fresh cards",
+   "example": "Return of the Wildspeaker",
+   "weight": 1.2,
+   "target": 8,
+   "match": {
+    "tags": [],
+    "oracle": [
+     "draw cards equal to"
+    ],
+    "lands": true,
+    "cards": [
+     "return of the wildspeaker",
+     "life's legacy",
+     "rishkar's expertise",
+     "garruk's uprising",
+     "elemental bond",
+     "colossal majesty",
+     "garruk's packleader",
+     "soul's majesty",
+     "momentous fall",
+     "greater good",
+     "the great henge",
+     "kiora, behemoth beckoner"
+    ]
+   }
+  },
+  {
+   "label": "Crush with a doubled Ghalta",
+   "kind": "payoff",
+   "why": "Ghalta already tramples, so doubling or mass-pumping power turns one swing into a kill.",
+   "need": "",
+   "example": "Unnatural Growth",
+   "weight": 1.2,
+   "target": 4,
+   "match": {
+    "tags": [
+     "power-doubler",
+     "overrun"
+    ],
+    "oracle": [],
+    "cards": [
+     "unnatural growth",
+     "overwhelming stampede",
+     "thickest in the thicket"
+    ]
+   }
+  }
+ ],
+ "avoid": [
+  {
+   "label": "Costly low-power creatures",
+   "why": "A 3-plus mana creature with 2 or less power barely discounts Ghalta.",
+   "penalty": 0.7,
+   "match": {
+    "tags": [],
+    "oracle": [],
+    "type": "Creature",
+    "min_mv": 3,
+    "max_power": 2
+   }
+  }
+ ],
+ "dropped_tags": [],
+ "dropped_cards": [],
+ "review": [
+  "Step 'Cheap oversized bodies' lists Managorger Hydra (a 3-mana 1/1 until spells grow it), Yeva, Nature's Herald (5 mana for 4 power) and Ripjaw Raptor (4 mana for 4 power), none of which meets the step's own bar of cheap, oversized power. Drop them from this step and keep bodies like Steel Leaf Champion, Gigantosaurus and Pugnacious Hammerskull.",
+  "Step 'Draw off big power' includes Shamanic Revelation, which draws by creature count (power 4 or greater only adds life), and Beast Whisperer, a 4-mana 2/3 that draws on any creature spell. Replace them with power-based draw such as Return of the Wildspeaker or Life's Legacy."
+ ],
+ "counts": [
+  "power"
+ ],
+ "counts_missed": [],
+ "combos": [],
+ "commander": "Ghalta, Primal Hunger",
+ "lessons": [],
+ "drafted": "2026-12-22",
+ "model": "sonnet",
+ "playstyle": null,
+ "playstyle_label": null,
+ "source": "list",
+ "list_sig": "3b67c28eaa2d"
+}

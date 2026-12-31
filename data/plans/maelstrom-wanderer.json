@@ -1,0 +1,106 @@
+{
+ "fantasy": "Cast Maelstrom Wanderer, cascade twice into free bombs, and swing with everything hasty.",
+ "fantasy_cards": [
+  "Etali, Primal Conqueror // Etali, Primal Sickness",
+  "Terror of the Peaks",
+  "Hydroid Krasis"
+ ],
+ "line": "Ramp to eight, double-cascade into bombs, swing with hasty haymakers.",
+ "summary": "Ramp to eight mana and cast Maelstrom Wanderer. Its two cascades hit at random among nonland cards with mana value 7 or less, so the deck is packed with 5-7 mana bombs and keeps cheap spells to the few ramp pieces. Every creature has haste, so the free bombs attack the turn they arrive, and their own triggers (Etali's free spells, huge attackers) end the game.",
+ "theme": null,
+ "steps": [
+  {
+   "label": "Ramp to eight",
+   "kind": "enabler",
+   "why": "Casting an 8-mana commander is the only way to start the double cascade, so the few cheap cards go here.",
+   "need": "reach eight mana to cast Maelstrom Wanderer",
+   "example": "Cultivate",
+   "weight": 1.2,
+   "target": 9,
+   "match": {
+    "tags": [
+     "land-ramp",
+     "multi-land-ramp"
+    ],
+    "oracle": [
+     "search your library for a basic land",
+     "put a land card from your hand onto the battlefield"
+    ],
+    "max_mv": 4
+   }
+  },
+  {
+   "label": "Bombs for the cascade pile",
+   "kind": "payoff",
+   "why": "Most of the deck is 5-7 mana bombs and free-cast engines, so each random cascade hit is a haymaker that attacks at once.",
+   "need": "",
+   "example": "Etali, Primal Conqueror // Etali, Primal Sickness",
+   "weight": 1.5,
+   "target": 14,
+   "match": {
+    "tags": [
+     "free-cast-another",
+     "consult-cast",
+     "impulse-onto-battlefield",
+     "enters-in-company",
+     "cast-trigger-self"
+    ],
+    "oracle": [
+     "without paying its mana cost",
+     "enters the battlefield, each opponent",
+     "whenever you cast a spell"
+    ],
+    "type_not": "Land",
+    "max_mv": 7,
+    "min_mv": 5
+   },
+   "win": "free bombs off cascade"
+  }
+ ],
+ "avoid": [
+  {
+   "label": "Cheap filler spells",
+   "why": "Any 1-3 mana nonland card can be cascaded into instead of a bomb.",
+   "penalty": 1.5,
+   "match": {
+    "tags": [
+     "cantrip",
+     "single-target-instant-sorcery",
+     "combat-trick",
+     "spot-removal"
+    ],
+    "oracle": [],
+    "type_not": "Land",
+    "max_mv": 3
+   }
+  },
+  {
+   "label": "Redundant haste",
+   "why": "The commander already gives all creatures haste.",
+   "penalty": 1.0,
+   "match": {
+    "tags": [
+     "gives-haste"
+    ],
+    "oracle": []
+   }
+  }
+ ],
+ "dropped_tags": [],
+ "dropped_cards": [],
+ "review": [
+  "The win step needs mana the plan doesn't have: ramping to eight and casting Maelstrom Wanderer uses all of it, so a 5-7 mana Overwhelming Stampede from hand can't be cast the same turn. Win with the hasty cascaded bombs and their own triggers (Etali's free spells, big attackers), and treat overrun effects as a bonus or only list cheap ones (max_mv 3-4).",
+  "The plan treats cascade as a guaranteed hit on Etali, but cascade exiles to the first nonland card with MV 7 or less, which is random. Every cheap ramp spell, cost reducer and 1-3 mana card in the deck can be hit instead, so keep the nonland count low and the cheap spells few, with the rest of the deck as 5-7 mana bombs or other strong cascade hits, and don't promise a specific card."
+ ],
+ "counts": [],
+ "counts_missed": [],
+ "combos": [],
+ "commander": "Maelstrom Wanderer",
+ "lessons": [],
+ "drafted": "2026-12-21",
+ "model": "sonnet",
+ "playstyle": null,
+ "playstyle_label": null,
+ "source": "claude",
+ "posture": "big mana"
+}

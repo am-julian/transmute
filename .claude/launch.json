@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "transmute", "runtimeExecutable": "npx", "runtimeArgs": ["next", "dev", "--turbopack", "-H", "127.0.0.1", "-p", "43123"], "port": 43123 }
+  ]
+}

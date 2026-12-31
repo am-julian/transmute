@@ -1,0 +1,16 @@
+diff --git a/forge-game/src/main/java/forge/game/GameAction.java b/forge-game/src/main/java/forge/game/GameAction.java
+index 0165b509..a7eab8c5 100644
+--- a/forge-game/src/main/java/forge/game/GameAction.java
++++ b/forge-game/src/main/java/forge/game/GameAction.java
+@@ -2484,6 +2484,11 @@ public class GameAction {
+     }
+ 
+     private Player determineFirstTurnPlayer(final GameOutcome lastGameOutcome) {
++        // Transmute patch: the simulation harness chooses the seat order, so the first seat goes first and play order
++        // can be balanced across games instead of left to a coin flip.
++        if (Boolean.getBoolean("transmute.firstSeatGoesFirst")) {
++            return game.getPlayers().get(0);
++        }
+         // Only cut/coin toss if it's the first game of the match
+         Player goesFirst = null;
+ 

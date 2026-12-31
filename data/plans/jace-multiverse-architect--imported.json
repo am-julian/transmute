@@ -1,0 +1,152 @@
+{
+ "fantasy": "Trade a lowly 1/1 Spirit token for The Ur-Sphinx, completely free.",
+ "fantasy_cards": [
+  "The Ur-Sphinx",
+  "Lingering Souls"
+ ],
+ "line": "Polymorph cheap tokens into giants, with a go-wide token backup.",
+ "summary": "Make disposable creature tokens, then use Jace's −3 or another polymorph to turn them into huge creatures. The library's creature and planeswalker cards are all haymakers, so every hit can take over the game. Jace's +1 digs for token makers and puts stranded bombs back into the library.",
+ "theme": "tokens",
+ "posture": "cheat",
+ "steps": [
+  {
+   "label": "Make disposable bodies",
+   "kind": "enabler",
+   "why": "Tokens give Jace's −3 something to exile without adding weak creature cards to the library.",
+   "need": "make creature tokens to trade up into giants",
+   "example": "Lingering Souls",
+   "weight": 1.5,
+   "target": 13,
+   "match": {
+    "tags": [
+     "repeatable-creature-tokens",
+     "multiple-bodies"
+    ],
+    "oracle": [
+     "amass"
+    ],
+    "type_not": "Creature",
+    "max_mv": 4,
+    "lands": true,
+    "cards": [
+     "lingering souls",
+     "dreadhorde invasion",
+     "skrelv's hive",
+     "staff of the storyteller",
+     "secure the wastes",
+     "grand crescendo",
+     "martial coup",
+     "white sun's twilight",
+     "occult epiphany",
+     "shark typhoon",
+     "windcrag siege",
+     "kher keep"
+    ]
+   }
+  },
+  {
+   "label": "Polymorph them into giants",
+   "kind": "enabler",
+   "why": "Backs up Jace's −3 and can upgrade several tokens into several bombs at once.",
+   "need": "turn those tokens into giants, with or without Jace",
+   "example": "Proteus Staff",
+   "weight": 1.2,
+   "target": 4,
+   "match": {
+    "tags": [
+     "polymorph"
+    ],
+    "oracle": [],
+    "type_not": "Creature",
+    "max_mv": 6,
+    "cards": [
+     "mass polymorph",
+     "synthetic destiny",
+     "proteus staff"
+    ]
+   }
+  },
+  {
+   "label": "Crush them with free giants",
+   "kind": "payoff",
+   "why": "Every creature or planeswalker the reveal finds should be big enough to win the game.",
+   "need": "",
+   "example": "Archfiend of Despair",
+   "weight": 1.3,
+   "target": 15,
+   "match": {
+    "tags": [],
+    "oracle": [],
+    "type": "Creature",
+    "min_mv": 6,
+    "cards": [
+     "the ur-sphinx",
+     "archfiend of despair",
+     "archon of cruelty",
+     "serra's emissary",
+     "akroma, angel of fury",
+     "avacyn, angel of horror",
+     "omnath, locus of the void",
+     "memnarch, the warden",
+     "darksteel angel",
+     "nissa, leyline tamer",
+     "niv-mizzet, ghost counsel",
+     "ob nixilis, the ascended"
+    ]
+   }
+  }
+ ],
+ "avoid": [
+  {
+   "label": "Small creature cards",
+   "why": "Any cheap creature in the library can be revealed in place of a bomb, including ramp, removal or draw creatures.",
+   "penalty": 2.0,
+   "match": {
+    "tags": [],
+    "oracle": [],
+    "type": "Creature",
+    "max_mv": 5
+   }
+  },
+  {
+   "label": "Weak planeswalker hits",
+   "why": "The reveal stops at any planeswalker, so only game-winning ones like Elspeth belong.",
+   "penalty": 2.0,
+   "match": {
+    "tags": [],
+    "oracle": [],
+    "type": "Planeswalker",
+    "type_not": "Elspeth"
+   }
+  },
+  {
+   "label": "Discard-fed token makers",
+   "why": "Nothing here reliably supplies discards, and Jace's +1 bottoms cards instead of discarding them.",
+   "penalty": 2.0,
+   "match": {
+    "tags": [],
+    "oracle": [
+     "whenever you discard a card, you may exile that card"
+    ],
+    "type": "Artifact"
+   }
+  }
+ ],
+ "dropped_tags": [],
+ "dropped_cards": [],
+ "review": [
+  "Jace's −3 stops at the first creature or planeswalker card, so any cheap planeswalker in the library can replace a bomb. Count planeswalkers as polymorph hits and run only game-winning ones (Elspeth, Sun's Champion is fine), including when filling ramp, removal and draw.",
+  "Currency Converter only makes a token from a card you discarded and it exiled, and Jace's +1 puts cards on the library bottom rather than discarding them. Cut it from the fodder step, since nothing in this plan supplies discards."
+ ],
+ "counts": [],
+ "counts_missed": [],
+ "combos": [],
+ "commander": "Jace, Multiverse Architect",
+ "lessons": [],
+ "drafted": "2026-12-22",
+ "model": "sonnet",
+ "playstyle": null,
+ "playstyle_label": null,
+ "source": "list",
+ "list_sig": "16afce32eff6"
+}

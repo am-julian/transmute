@@ -1,0 +1,128 @@
+{
+ "fantasy": "Stretch one hero's trigger into three, then bring down Galactus.",
+ "fantasy_cards": [
+  "Galactus, Devourer of Worlds",
+  "Annie Joins Up",
+  "Power Pack"
+ ],
+ "line": "Legendary hero triggers and big spells, closing with Galactus or Nova Flame.",
+ "summary": "Build a board of legendary heroes, then cast noncreature spells before combat so Mister Fantastic keeps drawing. Copy or double your best triggers for extra value. Close with huge attackers like Galactus and The Thing, or a large Nova Flame.",
+ "theme": null,
+ "posture": "midrange",
+ "steps": [
+  {
+   "label": "Field heroes with triggers",
+   "kind": "enabler",
+   "why": "Their triggered abilities are what Mister Fantastic copies twice and Annie Joins Up doubles.",
+   "need": "field legendary heroes with triggers worth copying",
+   "example": "Omnath, Locus of Creation",
+   "weight": 1.2,
+   "target": 15,
+   "match": {
+    "tags": [
+     "triggered-ability"
+    ],
+    "oracle": [],
+    "type": "Legendary Creature",
+    "max_mv": 5,
+    "cards": [
+     "council of reeds",
+     "lockjaw, slobbering teleporter",
+     "valeria richards, precocious",
+     "alicia masters, skilled sculptor",
+     "medusa, inhuman queen",
+     "black bolt, inhuman king",
+     "crystal, inhuman princess",
+     "dragon man, reformed robot",
+     "namor, atlantean king",
+     "power pack",
+     "willie lumpkin, postman",
+     "h.e.r.b.i.e., lovable robot"
+    ]
+   }
+  },
+  {
+   "label": "Cast spells and multiply triggers",
+   "kind": "enabler",
+   "why": "Noncreature spells cast before combat draw cards, while copiers and doublers stretch every trigger and big spell further.",
+   "need": "cast noncreature spells before combat and multiply our effects",
+   "example": "Annie Joins Up",
+   "weight": 1.4,
+   "target": 14,
+   "match": {
+    "tags": [
+     "trigger-doubler",
+     "copy-ability",
+     "copy-spell",
+     "cast-trigger-you",
+     "flicker-creature",
+     "burst-draw"
+    ],
+    "oracle": [],
+    "type_not": "Creature",
+    "max_mv": 4,
+    "cards": [
+     "annie joins up",
+     "whirlwind of thought",
+     "cosmic crucible",
+     "monologue tax",
+     "path of discovery",
+     "mind's dilation",
+     "galvanic iteration",
+     "expressive iteration",
+     "first family",
+     "fantastic elasticity",
+     "deep analysis",
+     "recurring insight"
+    ]
+   }
+  },
+  {
+   "label": "Finish with cosmic firepower",
+   "kind": "payoff",
+   "why": "Huge attackers and direct damage turn the card and trigger advantage into dead opponents.",
+   "need": "",
+   "example": "Galactus, Devourer of Worlds",
+   "weight": 1.0,
+   "target": 6,
+   "match": {
+    "tags": [
+     "overrun",
+     "burn-player-each",
+     "damage-multiplier",
+     "gives-double-strike"
+    ],
+    "oracle": [],
+    "min_mv": 4,
+    "cards": [
+     "galactus, devourer of worlds",
+     "nova flame",
+     "the thing",
+     "human torch",
+     "flame on!",
+     "seize the day"
+    ]
+   }
+  }
+ ],
+ "avoid": [],
+ "dropped_tags": [],
+ "dropped_cards": [],
+ "review": [
+  "The win step lists cards that don't end the game by themselves: Genesis Ultimatum is card advantage, Mind's Dilation only gets you spells when opponents cast them, and Taunt from the Rampart goads and stops blocks but gives your team no damage. Keep the win step to real closers, meaning big attackers or direct damage that can finish the table, and count these as support.",
+  "Seize the Day untaps only one target creature, so its extra combat doesn't make the whole team swing again if the others attacked and lack vigilance. Don't count it as a team overrun; use an effect that untaps all your attackers, or treat it as a single big attacker's finisher plus one more Mister Fantastic draw trigger.",
+  "Step \"Field heroes with triggers\" matches only 12 playable cards in these colors, for a target of 15: the builder needs at least 30 to choose from. Widen it: prefer oracle tags (they catch every wording of an effect) over exact phrases, match on \"type\" or \"types\" alone when the step is about a card type, and drop tags the step does not need.",
+  "Step \"Overrun them with cosmic power\" matches only 6 playable cards in these colors, for a target of 7: the builder needs at least 14 to choose from. Widen it: prefer oracle tags (they catch every wording of an effect) over exact phrases, match on \"type\" or \"types\" alone when the step is about a card type, and drop tags the step does not need."
+ ],
+ "counts": [],
+ "counts_missed": [],
+ "combos": [],
+ "commander": "Mister Fantastic",
+ "lessons": [],
+ "drafted": "2026-12-22",
+ "model": "sonnet",
+ "playstyle": null,
+ "playstyle_label": null,
+ "source": "list",
+ "list_sig": "b555fb05b620"
+}

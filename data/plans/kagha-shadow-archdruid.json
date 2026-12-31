@@ -1,0 +1,155 @@
+{
+ "fantasy": "Attack with Kagha, mill a bomb, and cast it straight from my graveyard.",
+ "fantasy_cards": [
+  "Massacre Wurm",
+  "Icetill Explorer"
+ ],
+ "line": "Self-mill value, with bombs from the graveyard and a drain finish.",
+ "summary": "Attack, mill, and cast powerful permanents from your graveyard. Drain opponents to close the game.",
+ "theme": "reanimation",
+ "posture": "midrange",
+ "steps": [
+  {
+   "label": "Keep Kagha attacking",
+   "kind": "enabler",
+   "why": "Every safe attack mills two and opens your graveyard.",
+   "need": "get Kagha attacking early and safely",
+   "example": "Lightning Greaves",
+   "weight": 0.9,
+   "target": 7,
+   "match": {
+    "tags": [
+     "gives-haste",
+     "protects-creature",
+     "gives-hexproof",
+     "gives-indestructible"
+    ],
+    "oracle": [],
+    "types": [
+     "Creature",
+     "Artifact",
+     "Enchantment"
+    ],
+    "max_mv": 3
+   }
+  },
+  {
+   "label": "Mill deeper",
+   "kind": "enabler",
+   "why": "More cards milled on your turn means better choices to cast.",
+   "need": "mill more cards on our own turn",
+   "example": "Icetill Explorer",
+   "weight": 1.5,
+   "target": 15,
+   "match": {
+    "tags": [
+     "mill-self",
+     "mulch",
+     "repeatable-mulch",
+     "repeatable-surveil"
+    ],
+    "oracle": [],
+    "types": [
+     "Creature",
+     "Artifact",
+     "Enchantment"
+    ],
+    "max_mv": 4
+   }
+  },
+  {
+   "label": "Cast milled bombs",
+   "kind": "payoff",
+   "why": "Kagha casts permanents, so creatures with big effects replace spells.",
+   "need": "",
+   "example": "Massacre Wurm",
+   "weight": 1.2,
+   "target": 10,
+   "match": {
+    "tags": [
+     "titan-trigger"
+    ],
+    "oracle": [
+     "when this creature enters, destroy",
+     "when this creature enters, you may destroy",
+     "when this creature enters, creatures your opponents",
+     "when this creature enters, exile",
+     "when this creature enters, each opponent",
+     "when this creature enters, return",
+     "whenever this creature enters or attacks"
+    ],
+    "type": "Creature",
+    "max_mv": 8,
+    "min_mv": 4
+   }
+  },
+  {
+   "label": "Drain the table",
+   "kind": "payoff",
+   "why": "A full graveyard and dying creatures become life loss for every opponent.",
+   "need": "",
+   "win": "graveyard-fueled drain",
+   "example": "Jarad, Golgari Lich Lord",
+   "weight": 1.1,
+   "target": 4,
+   "match": {
+    "tags": [],
+    "oracle": [
+     "each opponent loses life equal to",
+     "each opponent loses x life",
+     "each opponent loses 5 life",
+     "put into a graveyard from anywhere other than the battlefield, or a creature card leaves your graveyard"
+    ],
+    "types": [
+     "Creature",
+     "Artifact",
+     "Enchantment"
+    ]
+   }
+  }
+ ],
+ "avoid": [
+  {
+   "label": "Instants and sorceries",
+   "why": "Kagha can't cast them from the graveyard, so milled copies are wasted.",
+   "penalty": 0.8,
+   "match": {
+    "tags": [],
+    "oracle": [],
+    "types": [
+     "Instant",
+     "Sorcery"
+    ]
+   }
+  },
+  {
+   "label": "Graveyard exile",
+   "why": "Emptying graveyards can remove your own milled cards and drain fuel.",
+   "penalty": 1.0,
+   "match": {
+    "tags": [],
+    "oracle": [
+     "exile all graveyards",
+     "exile all cards from all graveyards",
+     "would be put into a graveyard from anywhere, exile it instead"
+    ]
+   }
+  }
+ ],
+ "dropped_tags": [],
+ "dropped_cards": [],
+ "review": [
+  "The drain step's phrases mostly don't drain: they match cost reducers, token makers and creatures that only grow, such as Lord of Extinction, which can't end the game alone. Match cards that actually finish with the graveyard or creature deaths (Jarad, Syr Konrad, the Grim), with oracle text tied to opponents losing life or taking damage.",
+  "The plan has no payload step, yet Kagha can only play lands or cast permanent spells from the milled cards, so milled instants and sorceries are dead to her. Add a step for high-impact permanents worth casting from the graveyard (permanent creatures with strong enters effects, like Gray Merchant of Asphodel), and keep the deck permanent-heavy, including its removal and mill."
+ ],
+ "counts": [],
+ "counts_missed": [],
+ "combos": [],
+ "commander": "Kagha, Shadow Archdruid",
+ "lessons": [],
+ "drafted": "2026-12-23",
+ "model": "sonnet",
+ "playstyle": null,
+ "playstyle_label": null,
+ "source": "claude"
+}

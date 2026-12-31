@@ -1,0 +1,136 @@
+{
+ "fantasy": "Sit Amalia at 19 power, gain life once, and wipe every other creature.",
+ "fantasy_cards": [
+  "Soul Warden",
+  "Sorin's Thirst"
+ ],
+ "line": "Lifegain explores Amalia to exactly 20 power, then wipes.",
+ "summary": "Cheap, repeatable lifegain makes Amalia explore again and again, and every nonland flip adds a +1/+1 counter. Top-of-library control decides whether each explore flips a land or a nonland, and counter tools fix any overshoot. Once she sits at 19 (or at 20 with a land on top), one lifegain spell you choose to cast triggers the explore and destroys every other creature.",
+ "theme": "lifegain",
+ "steps": [
+  {
+   "label": "Cheap repeatable lifegain",
+   "kind": "enabler",
+   "why": "Each separate lifegain event is one explore, so cheap Soul Warden-style triggers fuel the counters.",
+   "need": "trigger Amalia's explore with cheap, repeatable lifegain",
+   "example": "Soul Warden",
+   "weight": 1.5,
+   "target": 12,
+   "match": {
+    "tags": [
+     "soul-warden-ability",
+     "repeatable-lifegain",
+     "pridemate"
+    ],
+    "oracle": [],
+    "max_mv": 4
+   }
+  },
+  {
+   "label": "Control the top card",
+   "kind": "enabler",
+   "why": "Explore adds a counter only on a nonland, so setting the top card decides whether she grows.",
+   "need": "set up lands or nonlands on top before exploring",
+   "example": "Sensei's Divining Top",
+   "weight": 1.0,
+   "target": 7,
+   "match": {
+    "tags": [
+     "repeatable-scry",
+     "scry",
+     "repeatable-surveil",
+     "surveil",
+     "restock-to-top",
+     "tutor-to-top"
+    ],
+    "oracle": [],
+    "max_mv": 4
+   }
+  },
+  {
+   "label": "Fine-tune the counters",
+   "kind": "enabler",
+   "why": "Single counter adds and removal let her land on 19 or 20 and reset if she overshoots.",
+   "need": "land on exactly 19 or 20 power, and reset overshoots",
+   "example": "Heartless Act",
+   "weight": 0.8,
+   "target": 4,
+   "match": {
+    "tags": [
+     "remove-counters-other",
+     "move-counters"
+    ],
+    "oracle": [
+     "remove up to three counters",
+     "remove a +1/+1 counter"
+    ],
+    "max_mv": 4
+   }
+  },
+  {
+   "label": "Final lifegain wipes the board",
+   "kind": "payoff",
+   "why": "A lifegain spell you cast on demand at 19 power makes her explore to exactly 20 and destroys every other creature.",
+   "need": "",
+   "example": "Sorin's Thirst",
+   "weight": 1.2,
+   "target": 4,
+   "match": {
+    "tags": [
+     "lifegain",
+     "life-for-cards"
+    ],
+    "oracle": [
+     "you gain"
+    ],
+    "max_mv": 4
+   }
+  }
+ ],
+ "avoid": [
+  {
+   "label": "Counter doubling and proliferate",
+   "why": "They overshoot 20 power, and the wipe never works above exactly 20.",
+   "penalty": 1.5,
+   "match": {
+    "tags": [
+     "repeatable-proliferate",
+     "trigger-doubler"
+    ],
+    "oracle": [
+     "proliferate",
+     "twice that many",
+     "double the number of"
+    ]
+   }
+  },
+  {
+   "label": "Lifelink granters",
+   "why": "They give one uncontrolled gain per damage event and push her past 20 after the wipe.",
+   "penalty": 1.0,
+   "match": {
+    "tags": [
+     "gives-lifelink",
+     "gains-lifelink"
+    ],
+    "oracle": []
+   }
+  }
+ ],
+ "dropped_tags": [],
+ "dropped_cards": [],
+ "review": [
+  "The plan treats every lifegain trigger as a +1/+1 counter, but explore only adds a counter on a nonland reveal, and a land goes to hand with no counter. The wipe checks power only after the explore and only when power is exactly 20, so a land flip at 19 or a nonland flip at 20 (making 21) fails. Add top-of-library manipulation or card-selection tools, and aim to sit at 19 or 20 with a controllable final lifegain trigger.",
+  "The 'Stack counters to exactly 20' step matches any proliferate or extra-counter card, and power above 20 permanently ruins the wipe since the plan has no way to shed counters. Proliferate and doubling effects like Hardened Scales overshoot easily, so favor single, controllable counter additions and include counter removal or a way to reset, rather than doubling effects.",
+  "Proliferate and added counters never trigger the wipe on their own, because the 'exactly 20' check happens only while the lifegain trigger resolves. The plan must say to reach 19 or 20 first and then gain life once more at the right moment, and the first step should favor lifegain you can sequence on demand rather than only incidental triggers.",
+  "The first step's matcher is loose: 'gives-lifelink' and generic 'you gain 1 life' text pull in cards that give only one gain per damage event or need creature ETBs. Soul Warden-style triggers also dry up once the wipe resolves. Restrict it to cheap, repeatable, controllable lifegain such as Soul Warden effects, Ajani's Pridemate-style payoffs, or activated lifegain outlets.",
+  "The payoff step is mostly redundant because the wipe is the real win, and its 'min_mv 3' matcher excludes cheap evasion or lifelink pieces. Amalia will also keep exploring from lifelink damage after reaching 20, pushing her past 20 for later turns. Replace this step with protection against removal in response to the pump, or simply treat the swing as a follow-up that needs haste or evasion only if she was just cast."
+ ],
+ "commander": "Amalia Benavides Aguirre",
+ "lessons": [],
+ "drafted": "2026-12-19",
+ "model": "sonnet",
+ "playstyle": null,
+ "playstyle_label": null,
+ "source": "claude"
+}

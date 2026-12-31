@@ -1,0 +1,47 @@
+# Forge precons in the simulated-games field (python3 pipeline/sim.py pick-field --since 2022 --count 18)
+# + 24 added by: python3 pipeline/sim.py pick-field --years 2022-2026 --add 24 --drawn
+# + 2 added by: python3 pipeline/sim.py pick-field --years 2025 --add 2 --drawn (2025: the year the field covered least)
+Counter Intelligence [EOC] [2025].dck
+Death Toll [DSC] [2024].dck
+Reign of Dragons [FDC] [2026].dck
+Calling All Angels [FDC] [2026].dck
+Wretched Ranks [FDC] [2026].dck
+Goblin Storm [SLD] [2026].dck
+Virtue and Valor [WOC] [2023].dck
+Quick Draw [OTC] [2024].dck
+Eldrazi Unbound [CMM] [2023].dck
+Enduring Enchantments [CMM] [2023].dck
+Angels They're Just Like Us, but Cooler and with Wings [SLD] [2023].dck
+Grave Danger [SCD] [2022].dck
+Jump Scare! [DSC] [2024].dck
+Upgrades Unleashed [NEC] [2022].dck
+Squirreled Away [BLC] [2024].dck
+Prismari Artistry [SOC] [2026].dck
+Lorehold Spirit [SOC] [2026].dck
+Necron Dynasties [40K] [2022].dck
+Riders of Rohan [LTC] [2023].dck
+Tyranid Swarm [40K] [2022].dck
+Sliver Swarm [CMM] [2023].dck
+Food and Fellowship [LTC] [2023].dck
+World Shaper [EOC] [2025].dck
+Party Time [CLB] [2022].dck
+Most Wanted [OTC] [2024].dck
+Odds and Ends [SLD] [2026].dck
+Cavalry Charge [MOC] [2023].dck
+Wakanda Forever [MSC] [2026].dck
+Mutant Menace [PIP] [2024].dck
+Animated Army [BLC] [2024].dck
+Keen Engineering [FDC] [2026].dck
+Cabaretti Cacophony [NCC] [2022].dck
+Scrappy Survivors [PIP] [2024].dck
+Landing Party [TRC] [2026].dck
+Mardu Surge [TDC] [2025].dck
+Rebellion Rising [ONC] [2023].dck
+Call for Backup [MOC] [2023].dck
+Family Matters [BLC] [2024].dck
+Blast from the Past [WHO] [2023].dck
+Paradox Power [WHO] [2023].dck
+Turtle Power! [TMC] [2026].dck
+Revenant Recon [MKC] [2024].dck
+Revival Trance [FIC] [2025].dck
+Sultai Arisen [TDC] [2025].dck

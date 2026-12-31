@@ -1,0 +1,107 @@
+{
+ "fantasy": "Poison every opponent to three, then play their own exiled library cards each end step.",
+ "fantasy_cards": [
+  "Bloated Contaminator",
+  "Grateful Apparition",
+  "Venerated Rotpriest"
+ ],
+ "line": "Cheap toxic poison into corrupted card theft, finishing with proliferate.",
+ "summary": "Cheap toxic and infect creatures, plus Ixhel's own evasive toxic 2 hits, get every opponent to three poison fast. That turns on corrupted, so Ixhel steals a card from each opponent every end step. Proliferate and sturdy toxic bodies then push the table from three to ten poison without relying on a late overrun.",
+ "theme": "counters",
+ "steps": [
+  {
+   "label": "First three poison",
+   "kind": "enabler",
+   "why": "Cheap poison sources get opponents to three counters so corrupted turns on quickly.",
+   "need": "get opponents to three poison counters fast",
+   "example": "Venerated Rotpriest",
+   "weight": 1.4,
+   "target": 9,
+   "match": {
+    "tags": [
+     "poison-opponents",
+     "poisonous"
+    ],
+    "oracle": [
+     "toxic",
+     "infect",
+     "poison counter"
+    ],
+    "type": "Creature",
+    "max_mv": 2
+   }
+  },
+  {
+   "label": "Proliferate the poison",
+   "kind": "enabler",
+   "why": "Repeatable proliferate keeps adding poison each turn, keeping corrupted on and pushing toward ten.",
+   "need": "keep adding poison counters every turn cheaply",
+   "example": "Grateful Apparition",
+   "weight": 1.2,
+   "target": 8,
+   "match": {
+    "tags": [
+     "repeatable-proliferate",
+     "pseudo-proliferate"
+    ],
+    "oracle": [
+     "proliferate"
+    ],
+    "max_mv": 4
+   }
+  },
+  {
+   "label": "Poison out the table",
+   "kind": "payoff",
+   "why": "Sturdy toxic or infect attackers and extra poison finish the table from three to ten counters.",
+   "need": "",
+   "example": "Bloated Contaminator",
+   "weight": 1.1,
+   "target": 7,
+   "match": {
+    "tags": [
+     "poison-opponents"
+    ],
+    "oracle": [
+     "toxic",
+     "infect",
+     "gets a poison counter",
+     "poison counters"
+    ],
+    "max_mv": 5,
+    "min_mv": 3
+   }
+  }
+ ],
+ "avoid": [
+  {
+   "label": "Late overruns",
+   "why": "Six-mana mass pumps are too slow for a cheap evasive poison plan.",
+   "penalty": 1.0,
+   "match": {
+    "tags": [
+     "overrun"
+    ],
+    "oracle": [],
+    "min_mv": 5
+   }
+  }
+ ],
+ "dropped_tags": [],
+ "dropped_cards": [],
+ "review": [
+  "The 'Finish with poison' step matches generic text ('proliferate', 'poison counter', 'infect' at MV 4+) and has an empty need, so it pulls in proliferate enablers and poison sources rather than cards that end the game. Give it a real need such as 'turn on infect or toxic and finish the table from 3 to 10 poison', and match actual finishers like mass-infect or evasion effects, not engines.",
+  "The plan frames the win as a mass-infect overrun (Triumph of the Hordes is a 6-mana sorcery), but that ignores what Ixhel already does. Ixhel's evasive toxic, vigilance and corrupted card advantage mean the deck should win by poisoning with its own evasive attackers and the stolen cards, and the cheap-creature plan shouldn't depend on a late 5+ mana overrun. Replace or supplement it with cheaper, repeatable ways to reach ten poison, such as proliferate or extra toxic."
+ ],
+ "counts": [],
+ "counts_missed": [],
+ "combos": [],
+ "commander": "Ixhel, Scion of Atraxa",
+ "lessons": [],
+ "drafted": "2026-12-21",
+ "model": "sonnet",
+ "playstyle": null,
+ "playstyle_label": null,
+ "source": "claude",
+ "posture": "aggro"
+}

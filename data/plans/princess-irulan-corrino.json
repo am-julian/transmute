@@ -1,0 +1,127 @@
+{
+ "fantasy": "Tap Irulan with Sheoldred out and watch an opponent lose six life.",
+ "fantasy_cards": [
+  "Sheoldred, the Apocalypse",
+  "Scrawling Crawler"
+ ],
+ "line": "Drain opponents' draws, with cheap flyers as backup.",
+ "summary": "Make opponents draw, then drain them for it. Cheap flyers block early and chip in.",
+ "theme": null,
+ "posture": "midrange",
+ "steps": [
+  {
+   "label": "Cheap flyers",
+   "kind": "enabler",
+   "why": "Blocks early so Irulan and your drains survive, then chips in.",
+   "need": "block early and pressure from the air",
+   "example": "Faerie Mastermind",
+   "weight": 0.7,
+   "target": 5,
+   "match": {
+    "tags": [],
+    "oracle": [],
+    "type": "Creature",
+    "max_mv": 3,
+    "keywords": [
+     "flying"
+    ]
+   }
+  },
+  {
+   "label": "A few shared draws",
+   "kind": "enabler",
+   "why": "Gives opponents more draws for your drains to punish.",
+   "need": "make everyone draw, but only a little",
+   "example": "Howling Mine",
+   "weight": 1.0,
+   "target": 3,
+   "match": {
+    "tags": [],
+    "oracle": [
+     "that player draws an additional card",
+     "each player draws",
+     "each player may draw",
+     "each player discards their hand"
+    ],
+    "max_mv": 4
+   }
+  },
+  {
+   "label": "Untap Irulan",
+   "kind": "enabler",
+   "why": "Tap again on other turns for fresh second-draw triggers.",
+   "need": "tap Irulan again and again",
+   "example": "Drumbellower",
+   "weight": 1.0,
+   "target": 4,
+   "match": {
+    "tags": [
+     "untapper-creature",
+     "extra-untap",
+     "untapper-permanent"
+    ],
+    "oracle": [
+     "during each other player's untap step"
+    ],
+    "types": [
+     "Creature",
+     "Artifact",
+     "Enchantment"
+    ],
+    "max_mv": 4
+   }
+  },
+  {
+   "label": "Drain the table",
+   "kind": "payoff",
+   "why": "Turns draws and triggers into life loss that ends the game.",
+   "need": "",
+   "win": "draws that drain them",
+   "example": "Sheoldred, the Apocalypse",
+   "weight": 1.5,
+   "target": 8,
+   "match": {
+    "tags": [],
+    "oracle": [
+     "whenever an opponent draws",
+     "whenever a player draws",
+     "each opponent loses",
+     "damage to each opponent",
+     "whenever an opponent discards or draws"
+    ]
+   }
+  }
+ ],
+ "avoid": [
+  {
+   "label": "Draw stoppers",
+   "why": "They switch off Irulan's second-draw drain.",
+   "penalty": 2.0,
+   "match": {
+    "tags": [],
+    "oracle": [
+     "can't draw more than one card",
+     "would draw a card except the first one"
+    ]
+   }
+  }
+ ],
+ "dropped_tags": [],
+ "dropped_cards": [],
+ "review": [
+  "The draw-hate tag pulls in Narset, Parter of Veils, Spirit of the Labyrinth and Notion Thief, which stop opponents' second draw and so switch off Irulan's drain and your Howling Mine effects. Drop that tag and match only cards that drain or damage on an opponent's draw (Sheoldred, Scrawling Crawler, Underworld Dreams).",
+  "The payoff matcher also catches cards that only give you value, such as Consecrated Sphinx, Smothering Tithe and second-draw creatures that don't drain. Require life loss or damage to opponents in the card's own text.",
+  "'Our second card' is a step Irulan already covers, since her tap gives you two cards, and broad draw-engine, curiosity and rhystic tags match draws that are conditional or only one per turn. Remove the step and leave refill to the normal card-draw count.",
+  "Your second-card trigger and each opponent's happen only once per turn, so one-shot or same-turn untaps add little beyond extra cards. Narrow the untap step to repeatable untaps on other players' turns (Drumbellower), not any 'untap target creature' or 'untap all' text, and leave protection to the builder."
+ ],
+ "counts": [],
+ "counts_missed": [],
+ "combos": [],
+ "commander": "Princess Irulan Corrino",
+ "lessons": [],
+ "drafted": "2026-12-23",
+ "model": "sonnet",
+ "playstyle": null,
+ "playstyle_label": null,
+ "source": "claude"
+}

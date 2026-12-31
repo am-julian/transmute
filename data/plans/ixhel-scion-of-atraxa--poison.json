@@ -1,0 +1,103 @@
+{
+ "fantasy": "Corrupt all three opponents, then play their cards while poison finishes them.",
+ "fantasy_cards": [
+  "Infectious Inquiry",
+  "Vraska, Betrayal's Sting"
+ ],
+ "line": "Poison the whole table, with stolen cards as fuel.",
+ "summary": "Poison all three opponents, play their exiled cards, and proliferate toward ten. Mass infect or double strike closes.",
+ "theme": "counters",
+ "posture": "midrange",
+ "steps": [
+  {
+   "label": "Spread poison",
+   "kind": "enabler",
+   "why": "Poisoning all three opponents lets Ixhel take a card from each.",
+   "need": "poison every opponent early",
+   "example": null,
+   "weight": 1.5,
+   "target": 15,
+   "match": {
+    "tags": [
+     "poison-opponents"
+    ],
+    "oracle": [
+     "toxic 1",
+     "toxic 2",
+     "toxic 3",
+     "toxic 4",
+     "infect (this creature deals damage",
+     "gets a poison counter",
+     "gets two poison counters"
+    ],
+    "max_mv": 4
+   }
+  },
+  {
+   "label": "Proliferate",
+   "kind": "enabler",
+   "why": "Pushes seeded opponents to three poison, then toward ten.",
+   "need": "grow that poison every turn",
+   "example": "Evolution Sage",
+   "weight": 1.2,
+   "target": 11,
+   "match": {
+    "tags": [
+     "repeatable-proliferate"
+    ],
+    "oracle": [
+     "proliferate"
+    ],
+    "max_mv": 4,
+    "lands": true
+   }
+  },
+  {
+   "label": "Finish with poison",
+   "kind": "payoff",
+   "why": "Mass infect, double strike or a huge poison burst gets opponents to ten.",
+   "need": "",
+   "win": "a lethal poison strike",
+   "example": "Triumph of the Hordes",
+   "weight": 1.0,
+   "target": 6,
+   "match": {
+    "tags": [
+     "gives-double-strike"
+    ],
+    "oracle": [
+     "and infect",
+     "gains infect",
+     "gain infect",
+     "has infect",
+     "have infect",
+     "equal to the difference",
+     "gets three poison counters",
+     "proliferate x times",
+     "counters on a permanent or player"
+    ]
+   }
+  }
+ ],
+ "avoid": [],
+ "dropped_tags": [],
+ "dropped_cards": [
+  "Prologue to Phyresis"
+ ],
+ "review": [
+  "The 'Finish with poison' phrases 'proliferate twice' and 'proliferate, then proliferate' catch engines and value cards that don't end the game, since two more counters only win if someone is already at eight or more. Drop them and keep real closers such as mass infect, Vraska, Betrayal's Sting and large or X-scaled proliferate.",
+  "The 'Spread poison' bare 'infect' match also catches cards that don't poison anyone, including anti-infect cards like Melira, Sylvok Outcast and team-infect finishers like Triumph of the Hordes. Match creatures that themselves have infect or toxic, plus effects that directly give opponents poison.",
+  "Proliferate can't give a player their first counter, and one small toxic attacker usually seeds only one of three opponents per combat. Within 'Spread poison', favor cards that poison each opponent at once (Infectious Inquiry, Prologue to Phyresis) and evasive toxic or infect creatures, so all three reach the threshold.",
+  "Step \"Finish with poison\" matches only 5 playable cards in these colors, for a target of 5: the builder needs at least 10 to choose from. Widen it: prefer oracle tags (they catch every wording of an effect) over exact phrases, match on \"type\" or \"types\" alone when the step is about a card type, and drop tags the step does not need."
+ ],
+ "counts": [],
+ "counts_missed": [],
+ "combos": [],
+ "commander": "Ixhel, Scion of Atraxa",
+ "lessons": [],
+ "drafted": "2026-12-23",
+ "model": "sonnet",
+ "playstyle": "poison",
+ "playstyle_label": "Poison",
+ "source": "claude"
+}

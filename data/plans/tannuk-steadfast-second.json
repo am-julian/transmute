@@ -1,0 +1,95 @@
+{
+ "fantasy": "Warp in Portal to Phyrexia for three mana and gut every opponent's board.",
+ "fantasy_cards": [
+  "Portal to Phyrexia",
+  "Etali, Primal Storm"
+ ],
+ "line": "Warp giant haymakers early, with hard-cast bombs as backup.",
+ "summary": "Warp huge creatures and artifacts for three mana. Power-based burn and extra combats finish the table.",
+ "theme": null,
+ "posture": "cheat",
+ "steps": [
+  {
+   "label": "Keep or copy bombs",
+   "kind": "enabler",
+   "why": "Blinking, ending the turn, bouncing or copying gets more from each warped bomb.",
+   "need": "keep or copy our warped bombs",
+   "example": "Sundial of the Infinite",
+   "weight": 1.0,
+   "target": 8,
+   "match": {
+    "tags": [
+     "copy-creature"
+    ],
+    "oracle": [
+     "end the turn",
+     "then return that card to the battlefield",
+     "return another permanent you control"
+    ],
+    "max_mv": 5
+   }
+  },
+  {
+   "label": "Warp haymakers",
+   "kind": "payoff",
+   "why": "A fixed {2}{R} warp is strongest on the biggest artifacts and creatures.",
+   "need": "",
+   "example": "Portal to Phyrexia",
+   "weight": 1.5,
+   "target": 15,
+   "match": {
+    "tags": [],
+    "oracle": [],
+    "types": [
+     "Artifact",
+     "Creature"
+    ],
+    "min_mv": 6
+   }
+  },
+  {
+   "label": "Burn and attack again",
+   "kind": "payoff",
+   "why": "Lasting permanents turn each haymaker's power and attack triggers into the kill.",
+   "need": "",
+   "win": "power burn and extra combats",
+   "example": "Warstorm Surge",
+   "weight": 1.2,
+   "target": 7,
+   "match": {
+    "tags": [
+     "extra-combat-phase"
+    ],
+    "oracle": [
+     "damage equal to its power to any target",
+     "damage equal to that creature's power to any target",
+     "damage equal to its power to each opponent",
+     "damage equal to that creature's power to each opponent"
+    ],
+    "types": [
+     "Creature",
+     "Enchantment",
+     "Artifact"
+    ]
+   }
+  }
+ ],
+ "avoid": [],
+ "dropped_tags": [],
+ "dropped_cards": [],
+ "review": [
+  "The finisher matcher misses Warstorm Surge, whose text says \"damage equal to its power\", not \"that creature's power\", even though it is a lasting way to turn every warped haymaker into burn. Add that wording and prefer permanents that stay, since a warped Terror of the Peaks is exiled at the next end step unless you save it or hard-cast it.",
+  "The tags \"gives-double-strike\" and \"damage-multiplier\" let small setup cards fill the finisher step without ending the game by themselves. Limit the step to power-based burn and extra-combat cards that close with the haymakers' own bodies and attack triggers.",
+  "Step \"Keep warped bombs\" matches only 3 playable cards in these colors, for a target of 4: the builder needs at least 8 to choose from. Widen it: prefer oracle tags (they catch every wording of an effect) over exact phrases, match on \"type\" or \"types\" alone when the step is about a card type, and drop tags the step does not need."
+ ],
+ "counts": [],
+ "counts_missed": [],
+ "combos": [],
+ "commander": "Tannuk, Steadfast Second",
+ "lessons": [],
+ "drafted": "2026-12-23",
+ "model": "sonnet",
+ "playstyle": null,
+ "playstyle_label": null,
+ "source": "claude"
+}

@@ -1,0 +1,6 @@
+{
+ "_about": "Hints added to Forge's card files so its AI plays a card the way its deck needs (sim.py setup applies them). Each sets SVar lines (replacing one of the same name) and changes no rules. By default the AI only sacrifices creatures it values at almost nothing, so it declines cards that want a big one.",
+ "patches": [
+  {"card": "The Gitrog, Ravenous Ride", "file": "t/the_gitrog_ravenous_ride.txt", "svars": {"TrigDraw": "AB$ Draw | Cost$ Sac<1/Creature.SaddledThisTurn/creature that saddled it this turn> | NumCards$ Sacrificed$CardPower | SubAbility$ DBChangeZone | AILogic$ Always", "AIPreference": "SacCost$Creature"}, "why": "It saddled, connected, then declined the sacrifice nearly every time (95 triggers, Dec 22 batch). The AI counts the cards before paying, sees 0 and says no: Always skips that check, and AIPreference allows any saddler, since SaddleFodder already chose one worth sacrificing"}
+ ]
+}

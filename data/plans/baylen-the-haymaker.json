@@ -1,0 +1,103 @@
+{
+ "fantasy": "Tap four tokens to pump Baylen, then swing with a vigilant, pumped token army.",
+ "fantasy_cards": [
+  "Intangible Virtue",
+  "Rally the Peasants",
+  "Rhys the Redeemed"
+ ],
+ "line": "Repeatable tokens fuel Baylen, then vigilance and a cheap overrun finish.",
+ "summary": "Cheap, repeatable token makers fill the board. Baylen taps them for mana, cards and counters. Vigilance on the tokens lets them attack and still be tapped after combat. Baylen taps four tokens for three counters and trample, then a cheap mass pump on the untapped attackers ends the game.",
+ "theme": "tokens",
+ "steps": [
+  {
+   "label": "Make a steady stream of tokens",
+   "kind": "enabler",
+   "why": "Every Baylen ability is paid by tapping untapped tokens, so repeatable token makers are its fuel, and summoning sickness doesn't matter for the tap cost.",
+   "need": "make a steady stream of tokens to tap",
+   "example": "Rhys the Redeemed",
+   "weight": 1.5,
+   "target": 15,
+   "match": {
+    "tags": [
+     "repeatable-creature-tokens"
+    ],
+    "oracle": [],
+    "max_mv": 4
+   }
+  },
+  {
+   "label": "Attack with tokens, then still tap them",
+   "kind": "enabler",
+   "why": "Vigilance or untap effects let tokens attack and then be tapped for Baylen's abilities after combat. They can also be tapped for the counters before combat and still have attackers left.",
+   "need": "let tokens attack and still pay Baylen",
+   "example": "Intangible Virtue",
+   "weight": 1.0,
+   "target": 5,
+   "match": {
+    "tags": [
+     "gives-vigilance",
+     "untapper-creature",
+     "extra-untap"
+    ],
+    "oracle": [
+     "creature tokens you control get +1/+1 and have vigilance",
+     "untap all creatures you control"
+    ],
+    "type_not": "Land",
+    "max_mv": 4
+   }
+  },
+  {
+   "label": "Pump Baylen, then overrun the wide board",
+   "kind": "payoff",
+   "why": "Baylen taps four tokens for three counters and trample, then a cheap mass pump on the untapped, vigilant tokens turns the wide board into lethal damage.",
+   "need": "",
+   "example": "Rally the Peasants",
+   "weight": 1.0,
+   "target": 4,
+   "match": {
+    "tags": [
+     "overrun"
+    ],
+    "oracle": [
+     "creatures you control get +",
+     "attacking creatures get +"
+    ],
+    "type_not": "Land",
+    "max_mv": 4
+   }
+  }
+ ],
+ "avoid": [
+  {
+   "label": "Expensive non-token fatties",
+   "why": "The plan is cheap tokens, and big creatures that don't make tokens are clunky and give Baylen nothing to tap.",
+   "penalty": 0.8,
+   "match": {
+    "tags": [],
+    "oracle": [],
+    "type": "Creature",
+    "min_mv": 6
+   }
+  }
+ ],
+ "dropped_tags": [],
+ "dropped_cards": [],
+ "review": [
+  "The flood step's example Hordeling Outburst is a one-shot instant, not a repeatable token source, so it doesn't fit the 'repeatable-creature-tokens' tag. Baylen taps 2-4 tokens per activation, so match repeatable makers in R/G/W (Trostani Discordant, Rhys the Redeemed, Goblin Rabblemaster-style or end-step token makers) instead.",
+  "The plan never resolves the conflict between tapping tokens for Baylen and attacking with them, so the overrun payoff has too few untapped attackers. Add vigilance or untap effects (e.g. an anthem that grants vigilance, or Intangible Virtue's vigilance as the stated reason for it), or sequence the tapping after combat, and make the payoff step say this.",
+  "The 'Buff the token army' step is weak and mislabeled: Baylen already grows itself with counters and trample, and Intangible Virtue only pumps creature tokens, not Baylen. Drop the Baylen-growth framing and either keep only vigilance/anthem effects that make tokens attackers or replace the step with something that serves the engine, such as repeatable token generation or untappers.",
+  "The payoff step has an empty need and lists the 5-mana Overwhelming Stampede, which is a late, expensive finisher in a plan that wants cheap tokens early. State the win explicitly (tap-pumped Baylen plus an overrun on untapped tokens) and include cheaper mass-pump options at 3-4 mana, rather than relying on a 5-drop."
+ ],
+ "counts": [],
+ "counts_missed": [],
+ "combos": [],
+ "commander": "Baylen, the Haymaker",
+ "lessons": [],
+ "drafted": "2026-12-21",
+ "model": "sonnet",
+ "playstyle": null,
+ "playstyle_label": null,
+ "source": "claude",
+ "posture": "midrange"
+}

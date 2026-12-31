@@ -1,0 +1,9 @@
+node_modules
+.next
+.git
+.claude
+.env*
+*.tsbuildinfo
+data/scryfall
+data/validation
+__pycache__

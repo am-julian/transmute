@@ -1,0 +1,567 @@
+commander,chance_at_or_above_median_precon_pct,games,wins_pct,status
+"Arabella, Abandoned Doll",100,60,52,counts
+"Kambal, Profiteering Mayor",100,15,87,counts
+Saskia the Unyielding,100,60,62,counts
+"Atraxa, Grand Unifier",100,15,73,counts
+Ellivere of the Wild Court,100,15,80,counts
+"Odric, Lunarch Marshal",100,15,73,counts
+"Sigarda, Font of Blessings",100,21,57,counts
+"Animar, Soul of Elements",100,15,73,counts
+"Zacama, Primal Calamity",100,60,47,counts
+"Otharri, Suns' Glory",100,15,73,counts
+"Sheoldred, the Apocalypse",100,15,67,counts
+"Dihada, Binder of Wills",99,15,67,counts
+"Dina, Soul Steeper",99,33,48,counts
+"Gargos, Vicious Watcher",99,15,67,counts
+"Lathiel, the Bounteous Dawn",99,25,52,counts
+Edgar Markov,99,31,48,counts
+"Jetmir, Nexus of Revels",99,21,57,counts
+"Sephara, Sky's Blade",99,15,60,counts
+"Winota, Joiner of Forces",99,25,52,counts
+"Atraxa, Praetors' Voice",99,48,42,counts
+"Gishath, Sun's Avatar",99,22,55,counts
+"Karlach, Fury of Avernus",99,15,67,counts
+"Omnath, Locus of Rage",99,121,31,counts
+"Brago, King Eternal",99,32,44,counts
+"Nicol Bolas, the Ravager // Nicol Bolas, the Arisen",99,54,39,counts
+"Sephiroth, Fabled SOLDIER // Sephiroth, One-Winged Angel",99,65,35,counts
+"Bilbo, Birthday Celebrant",99,61,36,counts
+"Greensleeves, Maro-Sorcerer",99,28,46,counts
+"Ghalta, Primal Hunger",98,79,33,counts
+"Giada, Font of Hope",98,15,60,counts
+"Sythis, Harvest's Hand",98,24,50,counts
+"Anim Pakal, Thousandth Moon",98,55,40,counts
+"Morophon, the Boundless",98,22,50,counts
+Hakbal of the Surging Soul,98,44,39,counts
+"Tannuk, Memorial Ensign",98,237,30,counts
+Amalia Benavides Aguirre,98,15,60,counts
+"Balan, Wandering Knight",98,15,60,counts
+"Ojer Axonil, Deepest Might // Temple of Power",98,15,60,counts
+"Rakdos, Lord of Riots",98,15,60,counts
+"Strefan, Maurer Progenitor",98,26,46,counts
+Cosmic Spider-Man,98,15,60,counts
+"Heliod, Sun-Crowned",98,45,40,counts
+"Yuna, Grand Summoner",98,55,36,counts
+Maelstrom Wanderer,98,74,35,counts
+"Jean-Luc Picard, Luminary",98,48,38,counts
+"Ruric Thar, the Unbowed",98,59,37,counts
+"Alexios, Deimos of Kosmos",98,15,60,counts
+"Atarka, World Render",98,48,38,counts
+"Garnet, Princess of Alexandria",98,21,52,counts
+Inquisitor Greyfax,98,17,59,counts
+Kwia Vigorbloom,98,17,53,counts
+"Marisi, Breaker of the Coil",98,41,41,counts
+"Bruse Tarl, Boorish Herder",97,21,48,counts
+"Doran, Besieged by Time",97,41,39,counts
+"Lathliss, Dragon Queen",97,47,36,counts
+"Obuun, Mul Daya Ancestor",97,53,36,counts
+"Oloro, Ageless Ascetic",97,15,60,counts
+"Eshki, Temur's Roar",97,15,60,counts
+The Scarab God,97,53,40,counts
+"Toxrill, the Corrosive",97,15,60,counts
+Zurgo Helmsmasher,97,72,33,counts
+Disa the Restless,97,108,32,counts
+Heroes in a Half Shell,97,28,43,counts
+Ureni of the Unwritten,97,35,43,counts
+"Firkraag, Cunning Instigator",97,26,42,counts
+"Leonardo, the Balance",97,23,48,counts
+Tymna the Weaver,97,15,60,counts
+"Magda, Brazen Outlaw",97,60,40,counts
+"Millicent, Restless Revenant",97,32,41,counts
+"Satya, Aetherflux Genius",97,48,38,counts
+"T'Challa, the Black Panther",97,39,38,counts
+Teysa Karlov,97,25,44,counts
+"Braids, Arisen Nightmare",97,28,43,counts
+Karlov of the Ghost Council,97,21,48,counts
+Mr. Foxglove,97,22,50,counts
+"Betor, Kin to All",96,15,60,counts
+"Lightning, Army of One",96,61,34,counts
+"Miirym, Sentinel Wyrm",96,15,53,counts
+"Nelly Borca, Impulsive Accuser",96,36,39,counts
+"Blech, Loafing Pest",96,15,53,counts
+"Najeela, the Blade-Blossom",96,50,36,counts
+"Jace, Multiverse Architect",96,60,37,counts
+"Omnath, Locus of the Roil",96,35,40,counts
+"Arna Kennerüd, Skycaptain",96,63,37,counts
+"Helga, Skittish Seer",96,34,38,counts
+"Jinnie Fay, Jetmir's Second",96,78,32,counts
+"Treebeard, Gracious Host",96,15,53,counts
+Hope Estheim,96,17,53,counts
+"Isperia, Supreme Judge",96,32,41,counts
+"Astarion, the Decadent",96,15,53,counts
+"Azusa, Lost but Seeking",96,168,29,counts
+"Teval, the Balanced Scale",96,38,37,counts
+"Alela, Artful Provocateur",96,38,37,counts
+"Glarb, Calamity's Augur",95,158,28,counts
+"Jodah, the Unifier",95,20,45,counts
+"Nethroi, Apex of Death",95,60,33,counts
+"Temmet, Naktamun's Will",95,15,53,counts
+"Brudiclad, Telchor Engineer",95,94,31,counts
+"Ob Nixilis, Captive Kingpin",95,45,38,counts
+"Elesh Norn, Mother of Machines",95,47,36,counts
+Kaalia of the Vast,95,95,31,counts
+"Ojer Kaslem, Deepest Growth // Temple of Cultivation",95,15,60,counts
+"Y'shtola, Night's Blessed",95,15,53,counts
+"Zimone, Paradox Sculptor",95,15,53,counts
+"Zur, Eternal Schemer",95,150,31,counts
+"Urza, Chief Artificer",95,28,39,counts
+Hylda of the Icy Crown,95,34,38,counts
+"Niv-Mizzet, Parun",95,25,40,counts
+"Toph, Earthbending Master",95,54,35,counts
+"Xyris, the Writhing Storm",95,15,53,counts
+"Myrel, Shield of Argive",95,15,53,counts
+"Breena, the Demagogue",95,48,35,counts
+"Killian, Decisive Mentor",95,54,33,counts
+"Goreclaw, Terror of Qal Sisma",95,31,42,counts
+"Pako, Arcane Retriever",95,36,36,counts
+"Vren, the Relentless",95,25,44,counts
+"Zhulodok, Void Gorger",95,36,39,counts
+Nalia de'Arnise,94,84,31,counts
+"Narset, Enlightened Master",94,50,36,counts
+Tiamat,94,35,37,counts
+"Lumra, Bellow of the Woods",94,18,44,counts
+"Raggadragga, Goreguts Boss",94,44,36,counts
+Slimefoot and Squee,94,31,39,counts
+"Voja, Jaws of the Conclave",94,18,50,counts
+"Kastral, the Windcrested",94,15,53,counts
+"Kykar, Wind's Fury",94,88,31,counts
+"Pantlaza, Sun-Favored",94,42,36,counts
+"Raph & Mikey, Troublemakers",94,15,53,counts
+Beorn the Fierce,94,91,31,counts
+Gwen Stacy // Ghost-Spider,94,49,33,counts
+"Imodane, the Pyrohammer",94,15,53,counts
+Zurgo Stormrender,94,28,39,counts
+"Katara, the Fearless",94,39,38,counts
+"Kardur, Doomscourge",94,120,31,counts
+Kynaios and Tiro of Meletis,94,25,40,counts
+"Tifa, Martial Artist",94,15,53,counts
+"Bright-Palm, Soul Awakener",94,56,32,counts
+"Aragorn, Hornburg Hero",94,27,41,counts
+"Imoti, Celebrant of Bounty",94,26,42,counts
+Laughing Jasper Flint,94,15,53,counts
+"Sisay, Weatherlight Captain",94,147,29,counts
+"Thorin, King of Durin's Folk",94,39,38,counts
+Sliver Hivelord,94,35,34,counts
+The Ur-Dragon,94,35,37,counts
+Zimone and Dina,94,107,31,counts
+"Be'lakor, the Dark Master",94,132,29,counts
+"Mirko, Obsessive Theorist",94,15,53,counts
+"Omnath, Locus of Creation",94,78,32,counts
+Shalai and Hallar,94,35,37,counts
+Sefris of the Hidden Ways,93,24,42,counts
+"Jodah, Archmage Eternal",93,191,28,counts
+"Winter, Cynical Opportunist",93,19,47,counts
+"Betor, Ancestor's Voice",93,37,38,counts
+"Chatterfang, Squirrel General",93,86,30,counts
+"Etali, Primal Conqueror // Etali, Primal Sickness",93,15,53,counts
+"Kasla, the Broken Halo",93,39,36,counts
+"Neyali, Suns' Vanguard",93,275,26,counts
+The First Sliver,93,42,36,counts
+"Captain America, Team Leader",93,28,39,counts
+Marneus Calgar,93,72,32,counts
+"Okaun, Eye of Chaos",93,188,28,counts
+"Queza, Augur of Agonies",93,170,28,counts
+"Trostani, Selesnya's Voice",93,25,40,counts
+"Jin Sakai, Ghost of Tsushima",93,91,32,counts
+"Kyler, Sigardian Emissary",93,24,42,counts
+Sidar Jabari of Zhalfir,93,15,53,counts
+"Tivit, Seller of Secrets",93,80,31,counts
+Commander Spock,92,86,31,counts
+"Varina, Lich Queen",92,157,29,counts
+"Zimone, Mystery Unraveler",92,147,29,counts
+"Arcades, the Strategist",92,17,47,counts
+Ms. Bumbleflower,92,35,34,counts
+"Rendmaw, Creaking Nest",92,104,33,counts
+"Valgavoth, Harrower of Souls",92,138,28,counts
+Zo-Zu the Punisher,92,21,43,counts
+"Atla Palani, Nest Tender",92,162,29,counts
+"Ezuri, Claw of Progress",92,338,26,counts
+"Kuja, Genome Sorcerer // Trance Kuja, Fate Defied",92,50,34,counts
+"Elenda, the Dusk Rose",92,131,29,counts
+"Lathril, Blade of the Elves",92,287,28,counts
+"Grolnok, the Omnivore",92,37,35,counts
+Shroofus Sproutsire,92,49,35,counts
+"Solphim, Mayhem Dominus",92,129,29,counts
+"Hashaton, Scarab's Fist",92,341,26,counts
+"Ganax, Astral Hunter",91,209,27,counts
+"Syr Konrad, the Grim",91,138,29,counts
+"Valduk, Keeper of the Flame",91,22,41,counts
+"Minsc & Boo, Timeless Heroes",91,75,31,counts
+"Nekusar, the Mindrazer",91,28,36,counts
+"Aloy, Savior of Meridian",91,237,27,counts
+"Loot, Exuberant Explorer",91,49,33,counts
+"Licia, Sanguine Tribune",90,39,33,counts
+"Esika, God of the Tree // The Prismatic Bridge",88,111,30,too close to call
+"Kiora, Sovereign of the Deep",88,115,29,too close to call
+"Ashling, the Limitless",86,250,26,too close to call
+"Skullbriar, the Walking Grave",68,401,25,given up
+"Coram, the Undertaker",67,320,24,too close to call
+"Narset, Enlightened Exile",66,52,29,too close to call
+Meren of Clan Nel Toth,55,281,23,too close to call
+"Ishai, Ojutai Dragonspeaker",53,222,23,too close to call
+"Light-Paws, Emperor's Voice",48,351,23,too close to call
+"Mr. House, President and CEO",48,368,23,too close to call
+Honest Rutstein,48,237,24,too close to call
+"Clavileño, First of the Blessed",46,236,23,too close to call
+"Sidisi, Brood Tyrant",46,195,24,too close to call
+Tuvasa the Sunlit,44,157,23,too close to call
+"Davros, Dalek Creator",44,169,23,too close to call
+"Indominus Rex, Alpha",42,137,23,too close to call
+Reaper King,42,151,23,too close to call
+Tony Stark // The Invincible Iron Man,42,152,23,too close to call
+"Silverquill, the Disputant",42,192,22,too close to call
+The Borg Queen,40,150,22,too close to call
+"Syr Gwyn, Hero of Ashvale",40,114,23,too close to call
+"Karn, Legacy Reforged",40,109,22,too close to call
+"Shilgengar, Sire of Famine",40,119,23,too close to call
+"Éowyn, Shieldmaiden",40,135,21,too close to call
+The Gitrog Monster,39,118,22,too close to call
+"Stangg, Echo Warrior",39,139,22,too close to call
+Commodore Guff,39,120,22,too close to call
+"Rev, Tithe Extractor",39,103,21,too close to call
+"Emmara, Soul of the Accord",38,96,23,too close to call
+"Chishiro, the Shattered Blade",38,101,22,too close to call
+"Codie, Vociferous Codex",38,107,22,too close to call
+"Kotori, Pilot Prodigy",37,89,22,too close to call
+"Aesi, Tyrant of Gyre Strait",36,78,24,too close to call
+"Bristly Bill, Spine Sower",36,108,21,too close to call
+"Vrondiss, Rage of Ancients",36,40,22,too close to call
+"Massacre Girl, Known Killer",36,82,22,too close to call
+"Ovika, Enigma Goliath",36,86,22,too close to call
+"Karumonix, the Rat King",36,91,21,too close to call
+High Perfect Morcant,36,90,22,too close to call
+The Swarmlord,35,80,21,too close to call
+"The Gitrog, Ravenous Ride",35,92,22,too close to call
+"Szarel, Genesis Shepherd",35,102,22,too close to call
+"Flubs, the Fool",34,81,26,too close to call
+Jared Carthalion,34,72,22,too close to call
+"Nissa, Leyline Tamer",34,87,22,too close to call
+"Yuriko, the Tiger's Shadow",33,66,23,too close to call
+The Lord of Pain,33,69,22,too close to call
+"Feather, the Redeemed",33,72,21,too close to call
+"Ghired, Conclave Exile",33,80,21,too close to call
+"Worf, Defiant Commander",32,62,23,too close to call
+"Ashaya, Soul of the Wild",32,66,21,too close to call
+"Cloud, Midgar Mercenary",32,60,25,too close to call
+"Mendicant Core, Guidelight",31,69,22,too close to call
+"Arahbo, Roar of the World",30,66,21,too close to call
+"Yidris, Maelstrom Wielder",30,52,21,too close to call
+"Aragorn, the Uniter",30,51,20,looks weaker
+"Brimaz, Blight of Oreskos",30,49,20,looks weaker
+Smaug the Magnificent,29,51,22,looks weaker
+Gisa and Geralf,29,52,21,looks weaker
+"Kagha, Shadow Archdruid",29,103,22,looks weaker
+"Tinybones, Bauble Burglar",29,53,21,looks weaker
+"Cloud, Planet's Champion",29,52,19,looks weaker
+"Judith, Carnage Connoisseur",29,45,22,looks weaker
+Edward Kenway,29,44,20,looks weaker
+"Vraska, Soul of Stone",29,52,21,looks weaker
+"Indoraptor, the Perfect Hybrid",28,56,20,looks weaker
+"Shelob, Child of Ungoliant",28,55,20,looks weaker
+"Pramikon, Sky Rampart",28,60,20,looks weaker
+"Kathril, Aspect Warper",28,43,21,looks weaker
+"Chainer, Nightmare Adept",28,48,21,looks weaker
+Ranar the Ever-Watchful,28,45,20,looks weaker
+"Kamiz, Obscura Oculus",28,46,20,looks weaker
+"Gluntch, the Bestower",28,45,20,looks weaker
+"Graaz, Unstoppable Juggernaut",28,51,20,looks weaker
+"Isshin, Two Heavens as One",28,45,20,looks weaker
+"Selvala, Heart of the Wilds",28,46,22,looks weaker
+"Omnath, Locus of the Void",27,46,20,looks weaker
+"Rin and Seri, Inseparable",27,44,20,looks weaker
+"Don Andres, the Renegade",27,44,20,looks weaker
+"Olivia, Opulent Outlaw",27,21,19,looks weaker
+"Deadpool, Trading Card",27,39,21,looks weaker
+The Infamous Cruelclaw,26,36,19,looks weaker
+"Galadriel, Light of Valinor",26,38,21,looks weaker
+"Sam, Loyal Attendant",26,18,17,looks weaker
+Sliver Overlord,26,48,19,looks weaker
+"Smaug, Wicked Worm",26,56,20,looks weaker
+The Wandering Minstrel,26,51,20,looks weaker
+Vivi Ornitier,26,36,19,looks weaker
+"Tovolar, Dire Overlord // Tovolar, the Midnight Scourge",26,41,17,looks weaker
+"Shiko and Narset, Unified",26,44,20,looks weaker
+Felix Five-Boots,26,45,20,looks weaker
+Tifa Lockhart,26,36,19,looks weaker
+"Braids, Conjurer Adept",26,43,21,looks weaker
+"Aang, at the Crossroads // Aang, Destined Savior",26,41,20,looks weaker
+Bruvac the Grandiloquent,26,38,18,looks weaker
+"Maralen, Fae Ascendant",25,37,19,looks weaker
+"Talion, the Kindly Lord",25,45,20,looks weaker
+Bruenor Battlehammer,25,48,19,looks weaker
+"Faldorn, Dread Wolf Herald",25,60,23,looks weaker
+"Aminatou, the Fateshifter",25,43,19,looks weaker
+"Athreos, God of Passage",25,31,19,looks weaker
+Rhys the Redeemed,25,33,18,looks weaker
+"Urtet, Remnant of Memnarch",25,39,21,looks weaker
+"Zaxara, the Exemplary",25,36,19,looks weaker
+Fire Lord Azula,25,33,18,looks weaker
+"Yarok, the Desecrated",25,36,19,looks weaker
+"Ekthi, Contaminator Priest",25,37,19,looks weaker
+"Minn, Wily Illusionist",24,32,19,looks weaker
+"Marchesa, the Black Rose",24,37,19,looks weaker
+"Karador, Ghost Chieftain",24,30,20,looks weaker
+"Marwyn, the Nurturer",24,25,20,looks weaker
+"Veyran, Voice of Duality",24,32,19,looks weaker
+"Koma, Cosmos Serpent",23,29,17,looks weaker
+"Yuma, Proud Protector",23,28,18,looks weaker
+"Zinnia, Valley's Voice",23,30,17,looks weaker
+"Captain Howler, Sea Scourge",23,62,19,looks weaker
+Norin the Wary,23,48,19,looks weaker
+"Prosper, Tome-Bound",23,50,20,looks weaker
+Yurlok of Scorch Thrash,23,30,20,looks weaker
+"Ziatora, the Incinerator",23,29,17,looks weaker
+Captain N'ghathrod,23,60,27,looks weaker
+Mister Fantastic,23,25,16,looks weaker
+"Golbez, Crystal Collector",22,29,17,looks weaker
+Goro-Goro and Satoru,22,22,18,looks weaker
+"Galadriel, Elven-Queen",22,25,16,looks weaker
+The Wise Mothman,22,38,18,looks weaker
+"Vihaan, Goldwaker",22,28,18,looks weaker
+"Thantis, the Warweaver",22,22,18,looks weaker
+Imotekh the Stormlord,22,24,17,looks weaker
+"Iroh, Grand Lotus",22,23,17,looks weaker
+"Ultron, Artificial Malevolence",22,32,16,looks weaker
+Firesong and Sunspeaker,22,35,17,looks weaker
+"Lady Octopus, Inspired Inventor",22,31,19,looks weaker
+"Liberty Prime, Recharged",22,24,17,looks weaker
+"Sokka, Tenacious Tactician",22,24,17,looks weaker
+"Ixhel, Scion of Atraxa",22,53,19,looks weaker
+"Yoshimaru, Ever Faithful",22,22,18,looks weaker
+Hazel of the Rootbloom,21,23,17,looks weaker
+"Aragorn, King of Gondor",21,20,15,looks weaker
+"Charix, the Raging Isle",21,24,17,looks weaker
+Dr. Eggman,21,22,14,looks weaker
+"Urza, Lord Protector",21,38,18,looks weaker
+Zedruu the Greathearted,21,24,17,looks weaker
+"Homer, the Hermit",21,24,17,looks weaker
+"Rocco, Street Chef",21,36,19,looks weaker
+"Terra, Herald of Hope",21,24,17,looks weaker
+"Yennett, Cryptic Sovereign",21,20,15,looks weaker
+"Baeloth Barrityl, Entertainer",21,18,17,looks weaker
+"Bria, Riptide Rogue",21,16,19,looks weaker
+"Jolene, the Plunder Queen",21,21,14,looks weaker
+Lord Windgrace,21,23,17,looks weaker
+Ratadrabik of Urborg,21,19,16,looks weaker
+"Kaust, Eyes of the Glade",21,20,15,looks weaker
+"Kelsien, the Plague",21,20,15,looks weaker
+"Myrkul, Lord of Bones",21,28,18,looks weaker
+"Captain America, First Avenger",21,28,18,looks weaker
+"Kilo, Apogee Mind",21,19,16,looks weaker
+"Rocco, Cabaretti Caterer",21,23,13,looks weaker
+"Liberator, Urza's Battlethopter",21,60,25,looks weaker
+"Ognis, the Dragon's Lash",21,21,14,looks weaker
+"Wolverine, Best There Is",21,22,18,looks weaker
+"Ghyrson Starn, Kelermorph",20,25,16,looks weaker
+Abaddon the Despoiler,20,23,13,looks weaker
+"Hinata, Dawn-Crowned",20,23,13,looks weaker
+"Nahiri, Forged in Fury",20,24,17,looks weaker
+"Baylen, the Haymaker",20,18,17,looks weaker
+"Hazezon, Shaper of Sand",20,15,13,looks weaker
+"Celes, Rune Knight",20,18,11,looks weaker
+Go-Shintai of Life's Origin,20,19,16,looks weaker
+"Juri, Master of the Revue",20,16,12,looks weaker
+"Ragost, Deft Gastronaut",20,19,16,looks weaker
+"Bello, Bard of the Brambles",20,16,12,looks weaker
+"Tegwyll, Duke of Splendor",20,15,13,looks weaker
+Admiral Beckett Brass,20,21,14,looks weaker
+"Eluge, the Shoreless Sea",20,15,13,looks weaker
+Ghoulcaller Gisa,20,15,13,looks weaker
+"Quintorius, History Chaser",20,15,13,looks weaker
+"Raffine, Scheming Seer",20,21,14,looks weaker
+"Stella Lee, Wild Card",20,15,13,looks weaker
+"Drana, Liberator of Malakir",20,69,20,looks weaker
+"Roxanne, Starfall Savant",19,15,13,looks weaker
+"Tannuk, Steadfast Second",19,20,15,looks weaker
+"Tidus, Yuna's Guardian",19,16,12,looks weaker
+"Azlask, the Swelling Scourge",19,15,13,looks weaker
+Fire Lord Zuko,19,18,17,looks weaker
+"Krenko, Mob Boss",19,24,17,looks weaker
+Miles Morales // Ultimate Spider-Man,19,17,12,looks weaker
+"Omo, Queen of Vesuva",19,16,12,looks weaker
+Zack Fair,19,93,23,looks weaker
+"Finneas, Ace Archer",19,15,13,looks weaker
+"Jon Irenicus, Shattered One",19,16,12,looks weaker
+Mizzix of the Izmagnus,19,19,16,looks weaker
+Sliver Gravemother,19,43,19,looks weaker
+"Anikthea, Hand of Erebos",19,16,12,looks weaker
+"Anzrag, the Quake-Mole",19,25,16,looks weaker
+"Galea, Kindler of Hope",19,23,17,looks weaker
+"Baba Lysaga, Night Witch",19,15,13,looks weaker
+Marrow-Gnawer,19,16,12,looks weaker
+"Xenagos, God of Revels",19,17,12,looks weaker
+"Bumi, Unleashed",19,16,12,looks weaker
+Smaug the Impenetrable,19,15,13,looks weaker
+"Szarekh, the Silent King",19,15,13,looks weaker
+"Anowon, the Ruin Thief",19,25,16,looks weaker
+"Burakos, Party Leader",19,16,12,looks weaker
+Tom Bombadil,19,15,13,looks weaker
+"Wyleth, Soul of Steel",19,15,13,looks weaker
+"Rograkh, Son of Rohgahh",19,18,11,looks weaker
+"Dina, Essence Brewer",18,16,12,looks weaker
+"Lynde, Cheerful Tormentor",18,15,13,looks weaker
+"Saruman, the White Hand",18,16,12,looks weaker
+"Gev, Scaled Scorch",18,26,15,looks weaker
+"Orvar, the All-Form",18,15,13,looks weaker
+"Alela, Cunning Conqueror",18,15,13,looks weaker
+"Krark, the Thumbless",18,15,13,looks weaker
+"Wilhelt, the Rotcleaver",18,15,13,looks weaker
+"Anti-Venom, Horrifying Healer",18,15,13,looks weaker
+"Muldrotha, the Gravetide",18,21,14,looks weaker
+The Jolly Balloon Man,18,15,13,looks weaker
+"Doctor Doom, King of Latveria",18,16,12,looks weaker
+"Kratos, God of War",18,16,12,looks weaker
+"Rootha, Mastering the Moment",18,15,13,looks weaker
+"Tatyova, Benthic Druid",18,23,17,looks weaker
+"Breya, Etherium Shaper",18,16,12,looks weaker
+Bruce Banner // The Incredible Hulk,18,15,13,looks weaker
+"Ayula, Queen Among Bears",18,15,13,looks weaker
+"Vishgraz, the Doomhive",18,15,13,looks weaker
+Elesh Norn // The Argent Etchings,18,20,10,looks weaker
+"Elas il-Kor, Sadistic Pilgrim",18,17,12,looks weaker
+"Phenax, God of Deception",18,31,16,looks weaker
+Magar of the Magic Strings,17,15,13,looks weaker
+"Kibo, Uktabi Prince",17,16,12,looks weaker
+"Yawgmoth, Thran Physician",17,15,13,looks weaker
+Asmoranomardicadaistinaculdacar,17,16,12,looks weaker
+"Derevi, Empyrial Tactician",17,17,12,looks weaker
+"Thranduil, the Elvenking",17,30,17,looks weaker
+"Kudo, King Among Bears",17,15,13,looks weaker
+"Aminatou, Veil Piercer",17,46,17,looks weaker
+"Gavi, Nest Warden",17,17,12,looks weaker
+"Kefka, Court Mage // Kefka, Ruler of Ruin",17,21,14,looks weaker
+"Saheeli, Radiant Creator",17,15,13,looks weaker
+"Choco, Seeker of Paradise",17,15,13,looks weaker
+"The Reaper, King No More",17,15,13,looks weaker
+"Omnath, Locus of All",17,15,7,looks weaker
+The Thirteenth Doctor,16,15,13,looks weaker
+"Thrasios, Triton Hero",16,15,13,looks weaker
+"Henzie ""Toolbox"" Torre",16,15,13,looks weaker
+"Marvo, Deep Operative",16,23,13,looks weaker
+Nine-Fingers Keene,16,17,12,looks weaker
+"Cloud, Ex-SOLDIER",16,15,13,looks weaker
+"Storm, Force of Nature",16,15,13,looks weaker
+The Beamtown Bullies,16,22,14,looks weaker
+"Chulane, Teller of Tales",16,19,16,looks weaker
+Eriette of the Charmed Apple,16,17,18,looks weaker
+"Terra, Magical Adept // Esper Terra",16,15,13,looks weaker
+"Urza, Lord High Artificer",16,27,15,looks weaker
+Dr. Madison Li,16,17,12,looks weaker
+Child of Alara,15,15,13,looks weaker
+"Sai, Master Thopterist",15,25,12,looks weaker
+"Caesar, Legion's Emperor",15,15,13,looks weaker
+"Auntie Ool, Cursewretch",15,15,13,looks weaker
+Lord of the Nazgûl,15,28,14,looks weaker
+"Tetsuo, Imperial Champion",15,17,12,looks weaker
+"Sméagol, Helpful Guide",14,34,15,looks weaker
+Anje Falkenrath,14,15,7,looks weaker
+"Abby, Merciless Soldier + Joel, Resolute Survivor",14,62,18,looks weaker
+"Black Panther, Wakandan King",14,28,14,looks weaker
+Gandalf the White,14,15,7,looks weaker
+"Lonis, Cryptozoologist",14,15,7,looks weaker
+"Kellan, the Kid",14,24,12,looks weaker
+"Gyome, Master Chef",14,15,7,looks weaker
+"Kona, Rescue Beastie",13,15,7,looks weaker
+"Yusri, Fortune's Flame",13,15,7,looks weaker
+"Whtz, the Bibliophile",13,15,7,looks weaker
+"Arixmethes, Slumbering Isle",13,15,7,looks weaker
+Thalia and The Gitrog Monster,13,15,7,looks weaker
+The Goose Mother,13,18,11,looks weaker
+"Gonti, Night Minister",13,15,7,looks weaker
+Marina Vendrell,12,15,7,looks weaker
+"K'rrik, Son of Yawgmoth",12,15,7,looks weaker
+"Selvala, Explorer Returned",12,48,23,looks weaker
+"Volo, Guide to Monsters",12,15,7,looks weaker
+"Kozilek, the Great Distortion",11,15,13,looks weaker
+Magus Lucea Kane,11,15,7,looks weaker
+"Slimefoot, the Stowaway",11,15,7,looks weaker
+"Niko, Light of Hope",11,15,7,looks weaker
+Norman Osborn // Green Goblin,11,15,7,looks weaker
+"Toph, the First Metalbender",11,15,7,looks weaker
+"Witherbloom, the Balancer",11,15,7,looks weaker
+"Ramos, Dragon Engine",11,15,7,looks weaker
+"Toggo, Goblin Weaponsmith",11,15,7,looks weaker
+"Gonti, Canny Acquisitor",11,15,7,looks weaker
+"Liesa, Shroud of Dusk",11,15,7,looks weaker
+"Tayam, Luminous Enigma",11,15,7,looks weaker
+"Kess, Dissident Mage",10,15,7,looks weaker
+"Kumena, Tyrant of Orazca",10,15,7,looks weaker
+The Unbeatable Squirrel Girl,10,15,7,looks weaker
+"Prossh, Skyraider of Kher",10,15,7,looks weaker
+"Slicer, Hired Muscle // Slicer, High-Speed Antagonist",10,15,7,looks weaker
+"Kratos, Stoic Father",10,15,7,looks weaker
+"Ob Nixilis, the Fallen",10,16,19,looks weaker
+Satoru Umezawa,10,15,7,looks weaker
+"Phylath, World Sculptor",10,15,7,looks weaker
+"Ragavan, Nimble Pilferer",10,30,20,looks weaker
+Sen Triplets,10,15,7,looks weaker
+"Avatar Aang // Aang, Master of Elements",10,15,7,given up
+Rashmi and Ragavan,10,15,7,given up
+"Inalla, Archmage Ritualist",10,15,7,given up
+"Sauron, Lord of the Rings",10,15,7,given up
+"Ardenn, Intrepid Archaeologist",10,15,7,given up
+"Jorn, God of Winter // Kaldring, the Rimestaff",10,15,7,given up
+"Sauron, the Dark Lord",10,15,7,given up
+"Runo Stromkirk // Krothuss, Lord of the Deep",9,15,7,given up
+Sonic the Hedgehog,9,15,7,given up
+"Talrand, Sky Summoner",9,17,18,given up
+"Malcolm, Keen-Eyed Navigator",9,15,7,given up
+"Zada, Hedron Grinder",9,15,7,given up
+The Necrobloom,9,15,7,given up
+The Tenth Doctor,9,15,7,given up
+"Ayara, First of Locthwain",9,15,7,given up
+"Korvold, Fae-Cursed King",9,28,18,given up
+The Mycotyrant,9,15,7,given up
+"Vnwxt, Verbose Host",9,15,7,given up
+Ezio Auditore da Firenze,9,15,0,given up
+"Shirei, Shizo's Caretaker",9,15,7,given up
+The Great Goblin,9,15,7,given up
+"Kenrith, the Returned King",9,15,7,given up
+"Vazi, Keen Negotiator",8,15,0,given up
+"Alania, Divergent Storm",8,15,7,given up
+"Wick, the Whorled Mind",8,15,7,given up
+"Ulalek, Fused Atrocity",8,15,0,given up
+"Prismari, the Inspiration",8,15,0,given up
+"Admiral Brass, Unsinkable",8,15,7,given up
+"Greasefang, Okiba Boss",8,15,7,given up
+"Morska, Undersea Sleuth",8,60,22,given up
+"Rowan, Scion of War",8,15,7,given up
+"Brenard, Ginger Sculptor",7,15,7,given up
+"Frodo, Adventurous Hobbit",7,15,0,given up
+"Kinnan, Bonder Prodigy",7,15,7,given up
+The Locust God,7,15,7,given up
+"Umbris, Fear Manifest",7,15,0,given up
+Queen Marchesa,7,15,7,given up
+Zur the Enchanter,6,15,0,given up
+"Ghave, Guru of Spores",6,60,20,given up
+"Obeka, Splitter of Seconds",6,15,0,given up
+"Osgir, the Reconstructor",6,15,0,given up
+"Wayta, Trainer Prodigy",6,15,0,given up
+"Kadena, Slinking Sorcerer",6,15,0,given up
+"Mishra, Eminent One",6,15,0,given up
+"Otrimi, the Ever-Playful",6,15,0,given up
+The Mindskinner,5,15,0,given up
+Felothar the Steadfast,5,15,0,given up
+"Obeka, Brute Chronologist",5,15,0,given up
+"Kotis, the Fangkeeper",5,15,0,given up
+"Zimone, Infinite Analyst",5,15,0,given up
+"Jhoira, Weatherlight Captain",5,15,7,given up
+"Fynn, the Fangbearer",5,15,0,given up
+Shadow the Hedgehog,5,15,0,given up
+"Kalamax, the Stormsire",5,15,0,given up
+"Ivy, Gleeful Spellthief",5,15,0,given up
+"Ygra, Eater of All",5,15,0,given up
+"Adrix and Nev, Twincasters",4,15,0,given up
+"Dogmeat, Ever Loyal",4,15,0,given up
+"Tam, the Possibility",4,15,0,given up
+"Omnath, Locus of Mana",4,15,0,given up
+Vial Smasher the Fierce,4,15,0,given up
+"Zndrsplt, Eye of Wisdom",4,15,0,given up
+"Hapatra, Vizier of Poisons",4,15,0,given up
+"Klauth, Unrivaled Ancient",4,15,0,given up
+"Anhelo, the Painter",3,15,0,given up
+"Elsha, Threefold Master",3,15,0,given up
+"Tatsunari, Toad Rider",3,15,0,given up
+The Mimeoplasm,1,60,15,given up
+"Kwain, Itinerant Meddler",1,60,12,given up
+"Lotho, Corrupt Shirriff",0,60,12,given up

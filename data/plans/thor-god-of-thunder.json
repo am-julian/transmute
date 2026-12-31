@@ -1,0 +1,124 @@
+{
+ "fantasy": "Chain cheap spells while Thor zaps everything, then cast Comet Storm for a huge X.",
+ "fantasy_cards": [
+  "Comet Storm",
+  "Jeska's Will",
+  "Fable of the Mirror-Breaker // Reflection of Kiki-Jiki"
+ ],
+ "line": "Spellslinger Thor burn, with sacrifice-and-recast replays as backup.",
+ "summary": "Cheap noncreature spells each trigger Thor to deal damage equal to their mana value, and they stock the graveyard with instants and sorceries for his enter trigger to replay. Impulse-draw engines keep the spell chain supplied, and ways to re-enter Thor let him replay graveyard spells again. X burn spells finish the game, since Thor deals damage equal to the spell's mana value, counting X, while it is on the stack.",
+ "theme": null,
+ "steps": [
+  {
+   "label": "Cheap spell chain",
+   "kind": "enabler",
+   "why": "Each cheap noncreature spell triggers Thor for damage and stocks the graveyard with instants and sorceries for his enter trigger to replay.",
+   "need": "cast cheap noncreature spells and fill the graveyard with them",
+   "example": "Lightning Bolt",
+   "weight": 1.5,
+   "target": 15,
+   "match": {
+    "tags": [
+     "burn-any",
+     "cantrip",
+     "single-target-instant-sorcery",
+     "synergy-noncreature"
+    ],
+    "oracle": [],
+    "type_not": "Creature",
+    "max_mv": 3
+   }
+  },
+  {
+   "label": "Refill the hand",
+   "kind": "enabler",
+   "why": "Repeatable impulse draw keeps spells flowing so the chain and the X finisher stay supplied.",
+   "need": "refill the hand with repeatable impulse draw",
+   "example": "Fable of the Mirror-Breaker // Reflection of Kiki-Jiki",
+   "weight": 1.0,
+   "target": 8,
+   "match": {
+    "tags": [
+     "repeatable-impulsive-draw",
+     "repeatable-impulse",
+     "repeatable-card-advantage",
+     "repeatable-rummage",
+     "long-term-impulsive-draw"
+    ],
+    "oracle": [
+     "exile the top card of your library",
+     "exile the top two cards of your library"
+    ],
+    "max_mv": 4
+   }
+  },
+  {
+   "label": "Re-enter Thor",
+   "kind": "enabler",
+   "why": "Sacrificing or bouncing Thor and recasting him, or doubling his trigger, replays graveyard spells again and again.",
+   "need": "make Thor enter again to replay graveyard spells",
+   "example": "Goblin Bombardment",
+   "weight": 0.8,
+   "target": 4,
+   "match": {
+    "tags": [
+     "repeatable-sacrifice-outlet",
+     "free-sacrifice-outlet"
+    ],
+    "oracle": [
+     "if a permanent entering the battlefield causes a triggered ability",
+     "return target creature you control to its owner's hand",
+     "exile target creature you control, then return"
+    ],
+    "max_mv": 4
+   }
+  },
+  {
+   "label": "Comet Storm finish",
+   "kind": "payoff",
+   "why": "X burn spells make Thor deal damage equal to X plus the spell's other mana value, and the spell then hits again, ending the game.",
+   "need": "",
+   "example": "Comet Storm",
+   "weight": 1.2,
+   "target": 5,
+   "match": {
+    "tags": [],
+    "oracle": [
+     "{x}{r}",
+     "{x}{r}{r}",
+     "x damage",
+     "{x}{x}"
+    ],
+    "type_not": "Creature"
+   }
+  }
+ ],
+ "avoid": [
+  {
+   "label": "Expensive creatures",
+   "why": "Creatures do not trigger Thor, and big ones clog a hand built around cheap spells.",
+   "penalty": 1.0,
+   "match": {
+    "tags": [],
+    "oracle": [],
+    "type": "Creature",
+    "min_mv": 5
+   }
+  }
+ ],
+ "dropped_tags": [],
+ "dropped_cards": [],
+ "review": [
+  "The payoff step uses min_mv 5, but an X spell like its own example Comet Storm ({X}{R}{R}) has mana value 3 outside the stack, so the matcher filters out the example and nearly every X burn spell. Drop min_mv and match cards with {X} in their cost (or oracle 'X damage'), since Thor counts X only while the spell is on the stack.",
+  "The plan fills the graveyard with Equipment for Thor to replay, but Equipment is a permanent and almost never reaches the graveyard, so the Equipment step gives Thor's enter trigger little to replay. Shift this step toward instants and sorceries as replay targets, and keep only a few cheap Equipment as noncreature triggers.",
+  "Thor's replay trigger fires only when Thor enters, yet the summary treats it as a recurring engine. Add a step for blinking or recasting Thor (flicker effects, or sacrifice or bounce plus recast), or stop counting on repeated replays.",
+  "A deck that casts many cheap noncreature spells each turn runs out of cards, and nothing in the plan refills the hand. Add a repeatable card-advantage or impulse-draw step (for example red 'exile top cards, you may play them' effects) so the spell chain and the X finisher both stay supplied."
+ ],
+ "commander": "Thor, God of Thunder",
+ "lessons": [],
+ "drafted": "2026-12-17",
+ "model": "sonnet",
+ "playstyle": null,
+ "playstyle_label": null,
+ "source": "claude"
+}

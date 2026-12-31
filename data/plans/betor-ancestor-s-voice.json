@@ -1,0 +1,152 @@
+{
+ "fantasy": "Mill Sheoldred, pay seven life, and get her back at end step.",
+ "fantasy_cards": [
+  "Sheoldred, Whispering One",
+  "Doom Whisperer",
+  "Bolas's Citadel"
+ ],
+ "line": "Mill bombs, pay life, reanimate. Backup: huge lifelink attacks.",
+ "summary": "Mill big creatures, pay life to return them, then gain life to grow your team and overwhelm the table.",
+ "theme": "reanimation",
+ "posture": "cheat",
+ "steps": [
+  {
+   "label": "Mill creatures",
+   "kind": "enabler",
+   "why": "Betor needs bombs in the graveyard before life payments matter.",
+   "need": "mill lots of big creatures into our graveyard",
+   "example": "Millikin",
+   "weight": 1.5,
+   "target": 13,
+   "match": {
+    "tags": [
+     "mill-self",
+     "mulch",
+     "tutor-to-graveyard"
+    ],
+    "oracle": [],
+    "max_mv": 4
+   }
+  },
+  {
+   "label": "Pay big life",
+   "kind": "enabler",
+   "why": "Life paid this turn sets how big a creature returns. Pay before your end step.",
+   "need": "pay lots of life on our own turn",
+   "example": "Doom Whisperer",
+   "weight": 1.4,
+   "target": 10,
+   "match": {
+    "tags": [],
+    "oracle": [
+     "pay 2 life:",
+     "pay 2 life, sacrifice",
+     "pay 3 life:",
+     "pay 4 life",
+     "pay x life",
+     "pay any amount of life",
+     "pay life equal to",
+     "you lose x life",
+     "lose half your life",
+     "skip your draw step"
+    ],
+    "max_mv": 6,
+    "lands": true
+   }
+  },
+  {
+   "label": "Gain big life",
+   "kind": "enabler",
+   "why": "Big lifegain becomes big +1/+1 counters and refills life you paid.",
+   "need": "gain big chunks of life back",
+   "example": "Whip of Erebos",
+   "weight": 1.1,
+   "target": 9,
+   "match": {
+    "tags": [
+     "gives-lifelink"
+    ],
+    "oracle": [
+     "creatures you control have lifelink",
+     "you gain life equal to the life lost",
+     "you gain that much life"
+    ],
+    "max_mv": 5
+   }
+  },
+  {
+   "label": "Return game-ending bombs",
+   "kind": "payoff",
+   "why": "Returned bombs take over. Griselbrand is left out as banned; check the current list.",
+   "need": "",
+   "win": "reanimated bombs that take over",
+   "example": "Sheoldred, Whispering One",
+   "weight": 1.3,
+   "target": 12,
+   "match": {
+    "tags": [
+     "sweeper-one-sided",
+     "repeatable-removal",
+     "repeatable-reanimate",
+     "mass-reanimation"
+    ],
+    "oracle": [],
+    "type": "Creature",
+    "max_mv": 7,
+    "min_mv": 5
+   }
+  }
+ ],
+ "avoid": [
+  {
+   "label": "Clunky utility",
+   "why": "Mystic Forge and Rogue's Passage hurt how the deck functions.",
+   "penalty": 2.0,
+   "match": {
+    "tags": [],
+    "oracle": [
+     "colorless spells from the top of your library",
+     "target creature can't be blocked this turn"
+    ],
+    "lands": true
+   }
+  },
+  {
+   "label": "Off-color fetches",
+   "why": "Fetches naming blue or red lands weaken the mana.",
+   "penalty": 2.0,
+   "match": {
+    "tags": [],
+    "oracle": [
+     "for an island or",
+     "for a plains or island",
+     "for a mountain or",
+     "for a swamp or mountain",
+     "for a forest or island"
+    ],
+    "type": "Land",
+    "lands": true
+   }
+  }
+ ],
+ "dropped_tags": [],
+ "dropped_cards": [],
+ "review": [
+  "Griselbrand is banned in Commander, so the fantasy and the 'pay 7 life:' matcher can't rely on it. Build the line on legal payers such as Doom Whisperer (repeated activations), Bolas's Citadel or Necropotence, paid on your own turn before the end step, since Betor only counts that turn's life loss.",
+  "The bomb step allows mana value 8, but Betor only returns a creature if you lost at least that much life this turn, which is steep with 1- and 2-life payments. Cap the step at 7, favor 5-7 drop targets like Sheoldred, and treat anything bigger as a rare exception.",
+  "'Gain it back' matches any drain-life or lifegain card, so 1-point drains like Zulaport Cutthroat fill a step that asks for big life gain. Limit it to sources that gain large amounts, such as lifelink on big creatures (Whip of Erebos) or drains that scale.",
+  "The bomb matcher's draw-engine, drain-life and opponent-loses-life tags admit creatures that don't end the game, such as minor drainers or card-draw bodies. Narrow it to creatures that take over once returned (one-sided sweeper, repeatable removal or reanimation, large life loss), like Sheoldred, Whispering One."
+ ],
+ "counts": [
+  "mana value"
+ ],
+ "counts_missed": [],
+ "combos": [],
+ "commander": "Betor, Ancestor's Voice",
+ "lessons": [],
+ "drafted": "2026-12-23",
+ "model": "sonnet",
+ "playstyle": null,
+ "playstyle_label": null,
+ "source": "claude"
+}

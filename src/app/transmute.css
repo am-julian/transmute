@@ -1,0 +1,415 @@
+/* Generated from brand/tokens.css and brand/components.css by hand-copy; edit those, then re-copy. */
+/* Transmute — generated from tokens.json */
+:root, [data-theme="daylight"] {
+  --background: #f6f5fb; /* Page ground. Vellum in daylight lab; Midnight in the reveal theme. */
+  --surface: #ffffff; /* Cards, panels, deck-list rows, the reveal card. Surface White in daylight; Slate in midnight. */
+  --surface-alt: #ecebf5; /* Mist in daylight: table stripes, chips, progress tracks, secondary button hover. Midnight value #2A2F43 is a derived step above Slate. */
+  --ink: #14161f; /* All primary text and headings. Midnight on background/surface/surface-alt (16.6:1, 15.3:1); Silver on Midnight/Slate (15.0:1, 13.0:1). */
+  --ink-muted: #5a5d70; /* Secondary text: quiet lines, metadata, captions. 6.0:1 on background, 5.5:1 on surface-alt in daylight; 7.6:1 on Midnight, 6.6:1 on Slate. Derived — not in the brief. */
+  --hairline: #dcdae8; /* Decorative dividers between rows and sections only. Never the only edge of a control — use border-strong. */
+  --border-strong: #827f9c; /* Control borders (quiet button, chips, inputs): 3.2:1+ on background and surface-alt in daylight; 3.7:1 on Slate. */
+  --action: #5b4bd6; /* Buttons, links, selected states. Deep Violet in daylight (5.7:1 on Vellum, 6.1:1 on white); Arcane Violet in midnight (5.4:1 on Midnight, 4.6:1 on Slate). */
+  --on-action: #ffffff; /* Text on an action fill: white on Deep Violet (6.1:1); Midnight on Arcane Violet (5.4:1). */
+  --focus: #5b4bd6; /* 2px focus ring with a 2px offset. Deep Violet in daylight; Arcane Violet in midnight, because Deep Violet on Midnight is only 2.9:1. */
+  --violet-deep: #5b4bd6; /* Deep Violet — the text-safe violet: text, links and buttons on pale grounds. Never on Midnight (2.9:1). */
+  --violet-arcane: #8b7cf0; /* Arcane Violet — fills, rings, glows; text only on Midnight/Slate. Never text on pale backgrounds (3.1:1 on Vellum). */
+  --violet-tint: #e9e6fb; /* Quiet violet fill behind selected chips and the active nav item. Daylight: violet-deep text on it (5.0:1). Midnight: ink text on it. */
+  --mint: #7fd1b9; /* Alchemist Mint — readiness and completion fills, highlights, progress-complete. Never text on pale grounds (1.8:1 on white); fine as text on Midnight (10.1:1). */
+  --mint-deep: #1f8a6e; /* Deep Mint — completion icons, ring strokes, and mint text at 24px+ or bold 19px+ on surface (4.3:1 on white, 3.9:1 on Vellum). FLAG: below 4.5:1 for body-size text — see mint-deep-text. */
+  --mint-deep-text: #18735b; /* Proposed AA-safe mint for small text (flex: mint hue): 5.8:1 on white, 5.3:1 on Vellum, 4.9:1 on Mist, 5.1:1 on mint-tint. Midnight uses Alchemist Mint (10.1:1). */
+  --mint-tint: #e3f5ef; /* Quiet completion fill behind 'owned' chips and the done toast icon. Daylight: mint-deep-text on it (5.1:1). Midnight: ink on it. */
+  --on-mint: #14161f; /* Text on a mint fill: Midnight (10.1:1). */
+  --glow: rgba(139, 124, 240, 0.28); /* The violet glow — the only gradient in the brand, reserved for the reveal moment. Never on buttons, cards at rest, or marketing chrome. */
+  --vellum: #f6f5fb; /* Palette constant · Background Vellum. */
+  --white: #ffffff; /* Palette constant · Surface White. */
+  --mist: #ecebf5; /* Palette constant · Surface-alt Mist. */
+  --midnight: #14161f; /* Palette constant · Ink Midnight / Background Midnight. The wordmark ink on light grounds. */
+  --slate: #1f2333; /* Palette constant · Surface Slate (midnight theme). */
+  --silver: #e8eaf2; /* Palette constant · Ink Silver. The wordmark ink on Midnight. */
+  --glow-reveal: 0 0 0 1px rgba(139, 124, 240, 0.22), 0 24px 80px rgba(139, 124, 240, 0.28); /* The reveal glow on the card as it crosses into midnight. Nowhere else. */
+  --lift: 0 1px 2px rgba(20, 22, 31, 0.06), 0 8px 24px rgba(20, 22, 31, 0.06); /* Toasts and menus that float above content. Cards at rest are flat. */
+}
+[data-theme="midnight"] {
+  --background: #14161f;
+  --surface: #1f2333;
+  --surface-alt: #2a2f43;
+  --ink: #e8eaf2;
+  --ink-muted: #a3a8bd;
+  --hairline: #33384d;
+  --border-strong: #757a99;
+  --action: #8b7cf0;
+  --on-action: #14161f;
+  --focus: #8b7cf0;
+  --violet-tint: #2e2a55;
+  --mint-deep-text: #7fd1b9;
+  --mint-tint: #1e3a34;
+  --glow: rgba(139, 124, 240, 0.40);
+  --glow-reveal: 0 0 0 1px rgba(139, 124, 240, 0.35), 0 0 96px rgba(139, 124, 240, 0.42);
+  --lift: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+:root {
+  --space-1: 4px; /* Icon-to-label gaps, chip inner gaps. */
+  --space-2: 8px; /* Tight stacks: eyebrow to title. */
+  --space-3: 12px; /* Row padding (vertical), chip padding. */
+  --space-4: 16px; /* Default gap; button horizontal padding is space-5. */
+  --space-5: 20px; /* Button horizontal padding. */
+  --space-6: 24px; /* Card inner gaps; row horizontal padding. */
+  --space-8: 32px; /* Reveal card padding (sparse). */
+  --space-12: 48px; /* Section spacing inside a page; reveal card padding at hero size. */
+  --space-16: 64px; /* Board margins, hero spacing. */
+  --space-24: 96px; /* Space between major page bands. */
+  --radius-sm: 6px; /* Chips, inputs, small tags. */
+  --radius-md: 10px; /* Buttons, rows, toasts. */
+  --radius-lg: 16px; /* Panels and secondary cards. */
+  --radius-xl: 24px; /* The reveal card. */
+  --radius-pill: 999px; /* Collection chips and progress bars. */
+  --duration-ui: 160ms; /* Hover, press, focus, chip toggle. */
+  --duration-details: 320ms; /* Detail rows fading in after the reveal; 60ms stagger. */
+  --duration-reveal: 720ms; /* Daylight-to-midnight surface cross-fade on 'Show the transmutation'. */
+  --duration-resolve: 900ms; /* Percentage resolving and the glow blooming, starting with the cross-fade. */
+  --ease-calm: cubic-bezier(0.2, 0, 0, 1); /* Every transition. Decelerates, never overshoots — no bounce. */
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1); /* Elements leaving: toasts, collapsing details. */
+  --font-display: "Unbounded", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --text-wordmark: 700 40px/44px var(--font-display); /* The wordmark only. Prefer the outlined SVG in assets/Logos. */
+  --text-display: 700 56px/60px var(--font-display); /* Homepage hero headline. One per page. */
+  --text-h1: 700 36px/44px var(--font-display); /* Page titles. */
+  --text-h2: 500 26px/34px var(--font-display); /* Section titles and the commander name on the reveal card. */
+  --text-h3: 500 18px/26px var(--font-display); /* Card and panel titles. Never smaller than 18px — Unbounded is never body text. */
+  --text-body-lg: 400 18px/28px var(--font-body); /* Tagline support, the reveal card's quiet line, onboarding. */
+  --text-body: 400 16px/24px var(--font-body); /* Default reading text, deck lists, long sessions. */
+  --text-body-strong: 600 16px/24px var(--font-body); /* Card names inside lists, emphasis, button labels. */
+  --text-body-sm: 400 14px/20px var(--font-body); /* Metadata, captions, helper text. */
+  --text-eyebrow: 600 12px/16px var(--font-body); /* Uppercase labels above titles. The only all-caps style. */
+  --text-readiness-xl: 500 120px/1 var(--font-mono); /* The revealed percentage on the reveal card and midnight screen. */
+  --text-readiness-lg: 500 64px/1 var(--font-mono); /* Deck detail headers, homepage card at narrow widths. */
+  --text-readiness-sm: 500 20px/24px var(--font-mono); /* Inline in deck-list rows and chips. */
+  --text-price: 500 16px/24px var(--font-mono); /* Every price and price line. */
+  --text-count: 500 14px/20px var(--font-mono); /* Card counts, quantities, dates in lists. */
+  --text-data-xs: 500 12px/16px var(--font-mono); /* Timestamps and tiny figures in chips. */
+}
+.wordmark {
+  font-family: var(--font-display);
+  font-size: 40px;
+  line-height: 44px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.display {
+  font-family: var(--font-display);
+  font-size: 56px;
+  line-height: 60px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.h1 {
+  font-family: var(--font-display);
+  font-size: 36px;
+  line-height: 44px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.h2 {
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 34px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.h3 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.body-lg {
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body-strong {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.body-sm {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+.readiness-xl {
+  font-family: var(--font-mono);
+  font-size: 120px;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+.readiness-lg {
+  font-family: var(--font-mono);
+  font-size: 64px;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+.readiness-sm {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.price {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.count {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.data-xs {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+@font-face {
+  font-family: "Unbounded";
+  src: url("/fonts/Unbounded-Variable.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/Manrope-Variable.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/JetBrainsMono-Variable.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Transmute — component styles. Every value comes from tokens.css; nothing here re-declares a token. */
+.tm-mono { font-family: var(--font-mono); font-weight: 500; font-variant-numeric: tabular-nums; }
+.tm-stage { display: flex; gap: var(--space-6); align-items: flex-start; flex-wrap: wrap; padding: var(--space-6); }
+.tm-label { font-family: var(--font-body); font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-muted); margin: 0 0 var(--space-3); }
+.tm-midnight { background: var(--background); color: var(--ink); }
+
+/* Buttons */
+.tm-btn { font-family: var(--font-body); font-size: 16px; line-height: 24px; font-weight: 600; height: 44px; padding: 0 var(--space-5); border-radius: var(--radius-md); border: 1px solid transparent; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; white-space: pre; transition: background-color var(--duration-ui) var(--ease-calm), border-color var(--duration-ui) var(--ease-calm), color var(--duration-ui) var(--ease-calm); }
+.tm-btn-primary { background: var(--action); color: var(--on-action); }
+.tm-btn-primary:hover { filter: brightness(0.94); }
+.tm-btn-quiet { background: transparent; color: var(--ink); border-color: var(--border-strong); }
+.tm-btn-quiet:hover { background: var(--surface-alt); }
+.tm-btn-sm { height: 36px; padding: 0 var(--space-4); font-size: 14px; }
+.tm-btn:focus-visible, .tm-chip:focus-visible, .tm-row:focus-visible, a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.tm-link { color: var(--action); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Readiness percentage */
+.tm-pct { font-family: var(--font-mono); font-weight: 500; font-variant-numeric: tabular-nums; color: var(--ink); line-height: 1; }
+.tm-pct-sm { font-size: 20px; line-height: 24px; }
+.tm-pct sup, .tm-pct .tm-pct-unit { font-size: 0.42em; letter-spacing: 0; vertical-align: 0.95em; margin-left: 0.04em; color: var(--ink-muted); }
+
+/* The estimated bracket. In a list: 1 to 5 in a row, the deck's own filled in. As a main figure: a slim meter. */
+.tm-scale { display: grid; grid-template-columns: repeat(5, 1fr); border: 1px solid var(--border-strong); border-radius: var(--radius-md); overflow: hidden; }
+.tm-scale > i { display: grid; place-items: center; font-family: var(--font-mono); font-style: normal; font-weight: 500; line-height: 1; color: var(--ink-muted); }
+.tm-scale > i[data-on] { background: var(--action); color: var(--on-action); font-weight: 700; }
+.tm-scale > i[data-on]:has(+ i[data-on]) { box-shadow: 1px 0 0 var(--action); } /* no hairline between the two at odd widths */
+.tm-meter { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; }
+.tm-meter > i { height: 6px; border-radius: var(--radius-pill); background: var(--border-strong); opacity: 0.35; }
+.tm-meter > i[data-on] { background: var(--action); opacity: 1; }
+.tm-bracket-title { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); font-size: 14px; line-height: 24px; color: var(--ink-muted); margin: 0 0 var(--space-2); }
+.tm-bracket-title b { font-size: 16px; font-weight: 600; color: var(--ink); }
+.tm-scale-ends { display: flex; justify-content: space-between; font-size: 12px; line-height: 16px; color: var(--ink-muted); margin: var(--space-2) 0 0; }
+.tm-bracket-names { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--ink); margin: var(--space-4) 0 0; }
+.tm-bracket-mini { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px var(--space-2); font-size: 14px; line-height: 20px; color: var(--ink-muted); }
+.tm-bracket-mini .tm-scale { display: inline-grid; grid-template-columns: repeat(5, 18px); border-radius: var(--radius-sm); border-color: var(--hairline); }
+.tm-bracket-mini .tm-scale > i { height: 18px; font-size: 12px; }
+
+/* The reveal card */
+.tm-reveal { width: 100%; max-width: 720px; container-type: inline-size; box-sizing: border-box; background: var(--surface); color: var(--ink); border: 1px solid var(--hairline); border-radius: var(--radius-xl); padding: var(--space-8); transition: background-color var(--duration-reveal) var(--ease-calm), color var(--duration-reveal) var(--ease-calm), border-color var(--duration-reveal) var(--ease-calm), box-shadow var(--duration-resolve) var(--ease-calm); }
+.tm-reveal-grid { display: grid; gap: var(--space-6); text-align: left; }
+@container (min-width: 560px) { .tm-reveal-grid { grid-template-columns: 260px minmax(0, 1fr); gap: var(--space-8); align-items: start; } }
+@media (max-width: 639px) { .tm-reveal { padding: var(--space-6) var(--space-5); } }
+/* The commander upright in front, two cards of the deck tilted behind it. */
+.tm-fan { position: relative; width: min(100%, 260px); margin: 0 auto; padding: 14px 0; display: grid; justify-items: center; }
+.tm-fan > * { grid-area: 1 / 1; width: 62%; aspect-ratio: 488 / 680; border-radius: 4.75% / 3.4%; }
+.tm-fan[data-cards="1"] > * { width: 72%; }
+.tm-fan-card { object-fit: cover; border: 1px solid var(--hairline); transform-origin: 50% 100%; }
+.tm-fan-card:nth-of-type(1) { transform: translate(-22%, 2%) rotate(-10deg); }
+.tm-fan-card:nth-of-type(2) { transform: translate(22%, 2%) rotate(10deg); }
+.tm-fan > .tm-fan-front { position: relative; z-index: 1; border-radius: 4.75% / 3.4%; }
+.tm-fan[data-cards="2"] .tm-fan-card { transform: translate(18%, 2%) rotate(10deg); }
+/* Over a playstyle's list: a panel at the side, a sheet on phones. Specific enough to beat the centred dialog's place. */
+.tm-panel[data-slot="dialog-content"] { background: var(--surface); color: var(--ink); }
+@media (min-width: 640px) { .tm-panel[data-slot="dialog-content"] { inset: 0 0 0 auto; translate: none; width: 480px; max-width: 480px; max-height: none; border-radius: var(--radius-xl) 0 0 var(--radius-xl); } }
+.tm-reveal[data-panel], .tm-panel .tm-transmuting { max-width: none; padding: 0; border: 0; border-radius: 0; box-shadow: none; animation: none; }
+.tm-reveal * { transition: color var(--duration-reveal) var(--ease-calm), background-color var(--duration-reveal) var(--ease-calm), border-color var(--duration-reveal) var(--ease-calm); }
+.tm-reveal[data-theme="midnight"]:not([data-panel]) { box-shadow: var(--glow-reveal); border-color: transparent; }
+.tm-eyebrow { font-family: var(--font-body); font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--action); margin: 0; }
+.tm-commander { font-family: var(--font-display); font-weight: 500; font-size: 26px; line-height: 34px; margin: var(--space-2) 0 0; color: var(--ink); }
+.tm-reveal-line { font-size: 16px; line-height: 24px; color: var(--ink-muted); margin: var(--space-3) 0 0; }
+.tm-reveal-fact { border-top: 1px solid var(--hairline); margin-top: var(--space-6); padding-top: var(--space-6); }
+.tm-detail { font-size: 16px; line-height: 24px; margin: 0; color: var(--ink); }
+.tm-detail-muted { font-size: 14px; line-height: 20px; margin: 0; color: var(--ink-muted); }
+.tm-catalyst { background: var(--violet-tint); border-radius: var(--radius-md); padding: var(--space-3) var(--space-4); font-size: 14px; line-height: 20px; margin: 0; color: var(--ink); }
+.tm-catalyst b { color: var(--violet-deep); font-weight: 600; }
+[data-theme="midnight"] .tm-catalyst b { color: var(--ink); }
+.tm-actions { display: flex; gap: var(--space-3); flex-wrap: wrap; }
+
+/* Progress */
+.tm-bar { height: 8px; border-radius: var(--radius-pill); background: var(--surface-alt); overflow: hidden; width: 240px; }
+.tm-bar > i { display: block; height: 100%; border-radius: var(--radius-pill); background: var(--violet-arcane); }
+.tm-bar.done > i { background: var(--mint); }
+
+/* Deck-list row */
+.tm-row { display: grid; grid-template-columns: 44px 1fr 96px 120px 80px; align-items: center; gap: var(--space-4); padding: var(--space-3) var(--space-6); background: var(--surface); border-bottom: 1px solid var(--hairline); color: var(--ink); text-decoration: none; }
+.tm-row:hover { background: var(--surface-alt); }
+.tm-row-name { font-weight: 600; font-size: 16px; line-height: 24px; margin: 0; }
+.tm-row-meta { font-size: 14px; line-height: 20px; color: var(--ink-muted); margin: 0; }
+.tm-row .tm-pct { justify-self: end; }
+.tm-row-count { font-size: 14px; line-height: 20px; color: var(--ink-muted); justify-self: end; white-space: nowrap; }
+.tm-row-count .tm-mono { color: var(--ink); }
+.tm-row-price { font-family: var(--font-mono); font-weight: 500; font-size: 16px; justify-self: end; }
+
+/* Collection chip */
+.tm-chip { font-family: inherit; display: inline-flex; align-items: center; gap: var(--space-2); height: 32px; padding: 0 var(--space-3); border-radius: var(--radius-pill); border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink); font-size: 14px; font-weight: 600; cursor: pointer; }
+.tm-chip .tm-mono { font-size: 12px; color: var(--ink-muted); }
+.tm-chip:hover { border-color: var(--ink-muted); }
+.tm-chip[aria-pressed="true"] { background: var(--violet-tint); border-color: var(--action); color: var(--violet-deep); }
+[data-theme="midnight"] .tm-chip[aria-pressed="true"] { color: var(--ink); }
+.tm-chip-owned { background: var(--mint-tint); border-color: var(--mint-deep); color: var(--mint-deep-text); }
+.tm-chip-dot { width: 8px; height: 8px; border-radius: var(--radius-pill); background: var(--mint-deep); }
+
+/* Price line */
+.tm-price { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); font-size: 16px; line-height: 24px; padding: var(--space-3) 0; border-top: 1px solid var(--hairline); }
+.tm-price .tm-mono { font-size: 16px; }
+.tm-price-total { font-weight: 600; }
+
+/* Empty state */
+.tm-empty { text-align: center; padding: var(--space-16) var(--space-8); background: var(--surface); border: 1px dashed var(--border-strong); border-radius: var(--radius-lg); }
+.tm-empty h3 { font-family: var(--font-display); font-weight: 500; font-size: 26px; line-height: 34px; margin: var(--space-6) 0 var(--space-2); }
+.tm-empty p { color: var(--ink-muted); margin: 0 auto var(--space-6); max-width: 380px; }
+
+/* Toast */
+.tm-toast { display: inline-flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); background: var(--surface); color: var(--ink); border: 1px solid var(--hairline); border-radius: var(--radius-md); box-shadow: var(--lift); font-size: 14px; line-height: 20px; }
+.tm-toast-icon { width: 24px; height: 24px; border-radius: var(--radius-pill); background: var(--mint); display: grid; place-items: center; flex: none; }
+.tm-toast b { font-weight: 600; }
+.tm-toast .tm-link { margin-left: var(--space-2); }
+
+@media (prefers-reduced-motion: reduce) { .tm-reveal, .tm-reveal * { transition: none !important; } }
+
+/* Card content — real card information shown beside Transmute's own UI.
+   Pips and thumbnails here are neutral PLACEHOLDERS: production renders the official mana symbols and
+   card images (e.g. from Scryfall, under the Wizards of the Coast Fan Content Policy), unaltered. */
+.tm-cardname { display: inline-flex; align-items: center; gap: var(--space-2); }
+.tm-cost { display: inline-flex; gap: 2px; vertical-align: -2px; margin-left: var(--space-1); }
+.tm-pip { width: 16px; height: 16px; border-radius: var(--radius-pill); background: var(--surface-alt); border: 1px solid var(--border-strong); box-sizing: border-box; display: inline-grid; place-items: center; font-family: var(--font-mono); font-style: normal; font-weight: 500; font-size: 9px; line-height: 1; color: var(--ink); }
+.tm-thumb { flex: none; width: 30px; height: 42px; border-radius: var(--radius-sm); background: var(--surface-alt); border: 1px solid var(--hairline); box-sizing: border-box; padding: 3px; display: flex; flex-direction: column; }
+.tm-thumb i { display: block; height: 55%; border-radius: 2px; background: var(--hairline); }
+.tm-row-card { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
+.tm-row-name { display: flex; align-items: center; flex-wrap: wrap; }
+.tm-reveal .tm-actions { gap: var(--space-2); }
+.tm-reveal .tm-actions .tm-btn-sm { padding: 0 var(--space-3); }
+
+/* Eval mode: scores stay hidden on the home page while decks are rated blind. */
+[data-eval="on"] .tm-strength, [data-eval="on"] .tm-bracket { display: none; }
+
+/* Phones: smaller buttons so a deck's actions fit two or three to a row, still 40px tall for thumbs. */
+@media (max-width: 639px) {
+  .tm-btn { height: 40px; padding: 0 var(--space-3); font-size: 14px; }
+  .tm-btn-sm { height: 36px; }
+}
+
+/* Card art that didn't load: a card-shaped frame with the name, sized to its container (a 30px thumb shows the frame only). */
+.tm-card-fallback { display: flex; align-items: flex-start; overflow: hidden; container-type: inline-size; background: linear-gradient(160deg, var(--surface-alt), var(--violet-tint)); }
+.tm-card-fallback-name { display: none; padding: 8% 9%; font-size: 12px; line-height: 1.25; font-weight: 600; color: var(--ink); text-align: left; overflow-wrap: anywhere; }
+@container (min-width: 72px) { .tm-card-fallback-name { display: block; } }
+.tm-pip-fallback { display: inline-grid; place-items: center; border-radius: 9999px; background: var(--surface-alt); border: 1px solid var(--border-strong); font-family: var(--font-mono, monospace); font-size: 9px; font-weight: 700; color: var(--ink); line-height: 1; }
+
+/* ---- Transmuting: the wait as part of the magic (src/components/transmuting.tsx) ----
+   One violet glow, calm easing, no bounce. The circle draws itself, then turns slowly while the work goes on. */
+.tm-transmuting { box-sizing: border-box; background: var(--surface); color: var(--ink); border-radius: var(--radius-xl); padding: var(--space-8); box-shadow: var(--glow-reveal); animation: tm-breathe 3.2s var(--ease-calm) infinite alternate, tm-fade-in var(--duration-details) var(--ease-calm) both; }
+.tm-sigil { overflow: visible; }
+.tm-sigil-line { fill: none; stroke: var(--violet-arcane); stroke-width: 1.5; stroke-linejoin: round; }
+.tm-sigil-faint { stroke: var(--border-strong); stroke-width: 1; }
+.tm-sigil-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: tm-draw 1.6s var(--ease-calm) forwards; }
+.tm-sigil-d1 { animation-delay: 0.35s; }
+.tm-sigil-d2 { animation-delay: 0.7s; }
+.tm-sigil-d3 { animation-delay: 1.05s; stroke: var(--mint); stroke-width: 1; }
+.tm-sigil-outer { transform-origin: 100px 100px; animation: tm-turn 24s linear infinite; }
+.tm-sigil-inner { transform-origin: 100px 100px; animation: tm-turn 40s linear infinite reverse; }
+.tm-sigil-spark { fill: var(--mint); filter: drop-shadow(0 0 6px var(--mint)); }
+.tm-sigil-heart { fill: var(--violet-arcane); transform-origin: 100px 100px; animation: tm-pulse 1.6s var(--ease-calm) infinite alternate; }
+.tm-sigil-core { transform-origin: 100px 100px; animation: tm-pulse 3.2s var(--ease-calm) infinite alternate; }
+/* The 18px version is a spinner: no drawing-in, the triangles always visible, a faster turn. */
+.tm-sigil-mini .tm-sigil-draw { stroke-dashoffset: 0; animation: none; }
+.tm-sigil-mini .tm-sigil-line { stroke-width: 10; }
+.tm-sigil-mini .tm-sigil-faint, .tm-sigil-mini .tm-sigil-core, .tm-sigil-mini .tm-sigil-d3 { display: none; }
+.tm-sigil-mini .tm-sigil-inner { animation-duration: 3s; }
+.tm-sigil-mini .tm-sigil-outer { animation-duration: 2s; }
+
+.tm-stages { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); font-size: 14px; line-height: 20px; }
+.tm-stages li { display: flex; align-items: center; gap: var(--space-3); color: var(--ink-muted); transition: color var(--duration-details) var(--ease-calm); }
+.tm-stages li[data-state="now"] { color: var(--ink); font-weight: 600; }
+.tm-stages li[data-state="done"] { color: var(--ink); }
+.tm-stage-dot { width: 8px; height: 8px; flex: none; border-radius: var(--radius-pill); border: 1px solid var(--border-strong); transition: background-color var(--duration-details) var(--ease-calm), border-color var(--duration-details) var(--ease-calm), box-shadow var(--duration-details) var(--ease-calm); }
+.tm-stages li[data-state="now"] .tm-stage-dot { background: var(--violet-arcane); border-color: var(--violet-arcane); box-shadow: 0 0 0 4px rgba(139, 124, 240, 0.22); animation: tm-pulse 1.2s var(--ease-calm) infinite alternate; }
+.tm-stages li[data-state="done"] .tm-stage-dot { background: var(--mint); border-color: var(--mint); }
+/* A card face down, for a page that isn't there: our own back, drawn here. */
+.tm-facedown { width: 200px; aspect-ratio: 488 / 680; display: grid; place-items: center; background: radial-gradient(circle at 50% 50%, var(--surface), var(--background)); border: 1px solid var(--border-strong); outline: 1px solid var(--hairline); outline-offset: -10px; border-radius: var(--radius-lg); box-shadow: var(--glow-reveal); transform: rotate(-4deg); }
+
+
+/* Skeletons: a page shape while the deck opens, with a slow sheen. */
+.tm-skel { background: var(--surface-alt); border-radius: var(--radius-sm); position: relative; overflow: hidden; }
+.tm-skel::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgba(139, 124, 240, 0.10), transparent); animation: tm-sheen 1.8s var(--ease-calm) infinite; }
+
+@keyframes tm-draw { to { stroke-dashoffset: 0; } }
+@keyframes tm-turn { to { transform: rotate(360deg); } }
+@keyframes tm-pulse { from { opacity: 0.55; transform: scale(0.94); } to { opacity: 1; transform: scale(1.04); } }
+@keyframes tm-breathe { from { box-shadow: 0 0 0 1px rgba(139, 124, 240, 0.30), 0 0 64px rgba(139, 124, 240, 0.28); } to { box-shadow: 0 0 0 1px rgba(139, 124, 240, 0.40), 0 0 112px rgba(139, 124, 240, 0.48); } }
+@keyframes tm-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes tm-rise-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes tm-sheen { to { transform: translateX(100%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .tm-transmuting, .tm-sigil *, .tm-stages *, .tm-skel::after { animation: none !important; transition: none !important; }
+  .tm-sigil-draw { stroke-dashoffset: 0; }
+}
+
+/* Inputs: a visible focus ring everywhere (brand a11y rule 4), whatever utility classes say. */
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--focus) !important; outline-offset: 2px; }

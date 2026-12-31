@@ -1,0 +1,80 @@
+{
+ "fantasy": "Tap four flyers, pay one white mana, and land Sephara on turn four.",
+ "fantasy_cards": [
+  "Healer's Hawk",
+  "Angel of Invention"
+ ],
+ "line": "Cheap flyers cast Sephara early, then indestructible flyers swing.",
+ "summary": "Fill the board with cheap flyers and flying tokens, then tap four of them to cast Sephara for {W} instead of seven mana. Sephara makes every other flyer indestructible, so sweepers and combat leave your air force standing. Anthem effects turn that board into lethal evasive damage. If Sephara is cast from the command zone again, it costs {W} plus {2} for each previous cast, so the deck keeps extra flyers and token makers to rebuild after a wipe and to pay the tax.",
+ "theme": "tokens",
+ "steps": [
+  {
+   "label": "Cheap flying crew",
+   "kind": "enabler",
+   "why": "These creatures already have flying, so each one can be tapped toward Sephara's alternate cost.",
+   "need": "get four cheap flying creatures on the board",
+   "example": "Healer's Hawk",
+   "weight": 1.5,
+   "target": 14,
+   "match": {
+    "tags": [],
+    "oracle": [
+     "flying"
+    ],
+    "type": "Creature",
+    "max_mv": 3
+   }
+  },
+  {
+   "label": "Flying token makers",
+   "kind": "enabler",
+   "why": "They make several flying bodies at once to finish the crew and to rebuild after a wipe or a commander-tax recast.",
+   "need": "make extra flyers to rebuild and pay the tax",
+   "example": null,
+   "weight": 1.2,
+   "target": 8,
+   "match": {
+    "tags": [],
+    "oracle": [
+     "creature tokens with flying",
+     "creature token with flying"
+    ],
+    "max_mv": 4
+   }
+  },
+  {
+   "label": "Swing with indestructible flyers",
+   "kind": "payoff",
+   "why": "Anthems make the wide, evasive, indestructible air force lethal in one or two swings.",
+   "need": "",
+   "example": "Angel of Invention",
+   "weight": 1.0,
+   "target": 5,
+   "match": {
+    "tags": [
+     "power-boost-to-all",
+     "anthem"
+    ],
+    "oracle": [
+     "creatures you control with flying get"
+    ]
+   }
+  }
+ ],
+ "avoid": [],
+ "dropped_tags": [],
+ "dropped_cards": [
+  "Lingering Souls"
+ ],
+ "review": [
+  "The 'Cheap flying crew' step matches the tag gives-flying, which pulls in Auras, Equipment and anthems that grant flying instead of creatures that already have it. Drop that tag and match creatures with flying in their own rules text, so every hit can be one of the four creatures tapped for Sephara.",
+  "The summary says the alternate cost is repeatable at {W} after a wipe, but commander tax still applies on top of an alternative cost. Each recast costs {W} plus {2} per previous cast from the command zone, so plan for that extra mana or add more ways to rebuild the flyers."
+ ],
+ "commander": "Sephara, Sky's Blade",
+ "lessons": [],
+ "drafted": "2026-12-19",
+ "model": "sonnet",
+ "playstyle": null,
+ "playstyle_label": null,
+ "source": "claude"
+}

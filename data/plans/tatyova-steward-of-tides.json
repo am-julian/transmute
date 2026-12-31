@@ -1,0 +1,113 @@
+{
+ "fantasy": "Play my seventh land, watch every land drop become a hasty 3/3 flyer, then overrun.",
+ "fantasy_cards": [
+  "Overwhelming Stampede",
+  "Crucible of Worlds",
+  "Oracle of Mul Daya"
+ ],
+ "line": "Ramp to seven lands, animate flying lands each drop, pump them to win.",
+ "summary": "Ramp lands onto the battlefield until Tatyova sees seven lands. Then extra land drops and land recursion turn every land entering into another hasty 3/3 flying land. A mass pump or overrun makes that air force lethal.",
+ "theme": "landfall",
+ "steps": [
+  {
+   "label": "Ramp lands to seven",
+   "kind": "enabler",
+   "why": "Puts lands onto the battlefield fast so Tatyova's seven-land condition is met and each entry counts.",
+   "need": "put lands onto the battlefield to reach seven",
+   "example": "Nature's Lore",
+   "weight": 1.5,
+   "target": 9,
+   "match": {
+    "tags": [
+     "land-ramp",
+     "tutor-land-to-battlefield",
+     "multi-land-ramp"
+    ],
+    "oracle": [],
+    "max_mv": 4
+   }
+  },
+  {
+   "label": "Extra land entries each turn",
+   "kind": "enabler",
+   "why": "Each extra land drop, fetch or recursion from the graveyard triggers Tatyova again for another 3/3 flyer.",
+   "need": "make lands enter more than once per turn",
+   "example": "Crucible of Worlds",
+   "weight": 1.3,
+   "target": 8,
+   "match": {
+    "tags": [
+     "extra-land",
+     "play-additional-land",
+     "regrowth-land",
+     "fetchland",
+     "impulse-land",
+     "sneak-land"
+    ],
+    "oracle": [
+     "play an additional land",
+     "play lands from your graveyard",
+     "put a land card from your hand onto the battlefield"
+    ],
+    "max_mv": 4,
+    "lands": true
+   }
+  },
+  {
+   "label": "Overrun with flying lands",
+   "kind": "payoff",
+   "why": "A team pump makes a swarm of hasty 3/3 flying lands deal lethal damage in one swing.",
+   "need": "",
+   "example": "Overwhelming Stampede",
+   "weight": 1.2,
+   "target": 4,
+   "match": {
+    "tags": [
+     "overrun",
+     "power-boost-to-all"
+    ],
+    "oracle": [
+     "creatures you control get +",
+     "creatures you control gain trample"
+    ],
+    "type_not": "Land"
+   }
+  }
+ ],
+ "avoid": [
+  {
+   "label": "Rogue's Passage",
+   "why": "Flying lands don't need unblockable, and the colorless land hurts mana.",
+   "penalty": 1.5,
+   "match": {
+    "tags": [
+     "gives-unblockable"
+    ],
+    "oracle": [
+     "can't be blocked"
+    ],
+    "lands": true
+   }
+  },
+  {
+   "label": "Haste enablers",
+   "why": "Tatyova's animated lands already have haste.",
+   "penalty": 1.5,
+   "match": {
+    "tags": [
+     "gives-haste"
+    ],
+    "oracle": []
+   }
+  }
+ ],
+ "dropped_tags": [],
+ "dropped_cards": [],
+ "commander": "Tatyova, Steward of Tides",
+ "lessons": [],
+ "drafted": "2026-12-17",
+ "model": "sonnet",
+ "playstyle": null,
+ "playstyle_label": null,
+ "source": "claude"
+}

@@ -1,0 +1,79 @@
+1 Anim Pakal, Thousandth Moon (LCI) 223
+1 Agate Instigator (PLST) BLC-21
+1 Aggravated Assault (WOT) 39
+1 Akroma's Will (M3C) 165
+1 Arcane Signet (40K) 227
+1 Aurelia, the Warleader (MAR) 86
+1 Battlefield Forge (BLC) 293
+1 Captain Lannery Storm (OTC) 158
+1 Caretaker's Talent (BLB) 6
+1 Chaos Warp (TDC) 208
+1 City of Brass (TMC) 62
+1 Clifftop Retreat (EOC) 155
+1 Combat Celebrant (LTC) 212
+1 Command Tower (40K) 270
+1 Exotic Orchard (EOC) 159
+1 Fellwar Stone (SLD) 7062
+1 General Kreat, the Boltbringer (J25) 48
+1 Generous Plunderer (BIG) 11
+1 Get Lost (LCI) 14
+1 Glaring Fleshraker (MH3) 7
+1 Grateful Apparition (CMM) 824
+1 Great Train Heist (OTJ) 125
+1 Guide of Souls (MH3) 29
+1 Idol of Oblivion (TDC) 319
+1 Impact Tremors (MOC) 285
+1 Inti, Seneschal of the Sun (LCI) 156
+1 Karlach, Fury of Avernus (CLB) 186
+1 Karn's Bastion (EOC) 163
+1 Knight of the White Orchid (MOC) 193
+1 Laelia, the Blade Reforged (MH3) 281
+1 Lazotep Quarry (PLST) M3C-131
+1 Legion Warboss (TDC) 220
+1 Loran of the Third Path (BRO) 12
+1 Loyal Apprentice (TDC) 222
+1 Mana Confluence (JOU) 163
+1 Metallic Mimic (MSC) 203
+1 Ocelot Pride (MH3) 38
+1 Ornithopter (DMR) 233
+1 Ornithopter of Paradise (DRC) 133
+1 Parting Gust (BLB) 24
+1 Path of Ancestry (TDC) 382
+1 Path to Exile (LTC) 175
+1 Professional Face-Breaker (SNC) 116
+1 PuPu UFO (FIN) 266
+1 Ragavan, Nimble Pilferer (MH2) 138
+1 Reckless Fireweaver (KLD) 126
+1 Redoubled Stormsinger (SOC) 251
+1 Relentless Assault (MB2) 132
+1 Requisition Raid (OTJ) 26
+1 Resplendent Angel (LCI) 334
+1 Rograkh, Son of Rohgahh (CMR) 197
+1 Rosie Cotton of South Lane (LTR) 27
+1 Rugged Prairie (EOC) 174
+1 Sacred Foundry (RVR) 285
+1 Securitron Squadron (PIP) 23
+1 Selfless Spirit (TDC) 129
+1 Skullclamp (MOC) 379
+1 Skyknight Vanguard (M20) 218
+1 Smuggler's Copter (NEC) 160
+1 Sol Ring (SLD) 2063
+1 Spectator Seating (CMM) 427
+1 Spire of Industry (EOC) 183
+1 Squee, Dubious Monarch (DMU) 146
+1 Starry-Eyed Skyrider (TDM) 25
+1 Sundown Pass (WHO) 310
+1 Sunpearl Kirin (TDM) 29
+1 Swords to Plowshares (40K) 190★
+1 Talon Gates of Madara (SDS) 28
+1 Terror of the Peaks (OTJ) 149
+1 The Aetherspark (DFT) 231
+1 The Jolly Balloon Man (DSK) 219
+1 Thought Vessel (LTC) 287
+1 Unbreakable Formation (RVR) 32
+1 Warleader's Call (MKM) 242
+1 Weftstalker Ardent (EOE) 169
+1 Welcoming Vampire (TDC) 140
+1 Zariel, Archduke of Avernus (AFR) 172
+11 Plains
+12 Mountain

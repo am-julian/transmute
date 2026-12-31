@@ -1,0 +1,112 @@
+{
+ "fantasy": "Ramp on turn two, then fetch and drop lands to flood the board with 5/5s.",
+ "fantasy_cards": [
+  "Burgeoning",
+  "Icetill Explorer",
+  "Craterhoof Behemoth"
+ ],
+ "line": "Turbo ramp into landfall tokens, finishing with a mass-pump overrun.",
+ "summary": "Ramp lands out early so every land drop makes a 5/5 Elemental. Fetchlands and extra land drops multiply triggers each turn, and each dying Elemental pings for 3. Once the board is wide, an overrun like Craterhoof Behemoth ends the game.",
+ "theme": "landfall",
+ "steps": [
+  {
+   "label": "Turbo ramp",
+   "kind": "enabler",
+   "why": "Puts lands onto the battlefield early, each one triggering Omnath and getting him cast sooner.",
+   "need": "ramp lands onto the battlefield early",
+   "example": "Rampant Growth",
+   "weight": 1.5,
+   "target": 13,
+   "match": {
+    "tags": [
+     "land-ramp",
+     "multi-land-ramp",
+     "tutor-land-to-battlefield"
+    ],
+    "oracle": [],
+    "max_mv": 3
+   }
+  },
+  {
+   "label": "More landfall triggers",
+   "kind": "enabler",
+   "why": "Fetchlands and extra land drops make several lands enter each turn, so each turn makes more 5/5s.",
+   "need": "make extra lands enter every turn",
+   "example": "Icetill Explorer",
+   "weight": 1.2,
+   "target": 10,
+   "match": {
+    "tags": [
+     "fetchland",
+     "play-additional-land",
+     "extra-land",
+     "sneak-land",
+     "reanimate-land",
+     "regrowth-land"
+    ],
+    "oracle": [
+     "you may play an additional land",
+     "play lands from your graveyard",
+     "put a land card from your hand onto the battlefield"
+    ],
+    "max_mv": 4,
+    "lands": true
+   }
+  },
+  {
+   "label": "Overrun the table",
+   "kind": "payoff",
+   "why": "A wide board of 5/5 Elementals becomes a lethal swing with one mass pump.",
+   "need": "",
+   "example": "Craterhoof Behemoth",
+   "weight": 1.0,
+   "target": 4,
+   "match": {
+    "tags": [
+     "overrun",
+     "power-boost-to-all",
+     "gives-trample"
+    ],
+    "oracle": [
+     "creatures you control get +",
+     "creatures you control gain trample"
+    ]
+   }
+  }
+ ],
+ "avoid": [
+  {
+   "label": "Non-flying dragon support",
+   "why": "Elemental tokens don't fly, so flying-dependent support does not work.",
+   "penalty": 1.0,
+   "match": {
+    "tags": [
+     "typal-dragon"
+    ],
+    "oracle": []
+   }
+  },
+  {
+   "label": "Haste and equipment gear",
+   "why": "Omnath makes its own value; protection gear slows the deck.",
+   "penalty": 0.7,
+   "match": {
+    "tags": [
+     "gives-haste"
+    ],
+    "oracle": []
+   }
+  }
+ ],
+ "dropped_tags": [
+  "equipment"
+ ],
+ "dropped_cards": [],
+ "commander": "Omnath, Locus of Rage",
+ "lessons": [],
+ "drafted": "2026-12-17",
+ "model": "sonnet",
+ "playstyle": null,
+ "playstyle_label": null,
+ "source": "claude"
+}

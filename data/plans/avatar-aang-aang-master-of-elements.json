@@ -1,0 +1,95 @@
+{
+ "fantasy": "Bend all four elements, flip Aang, then cast Expropriate for four mana.",
+ "fantasy_cards": [
+  "Expropriate",
+  "Time Stretch"
+ ],
+ "line": "Four-bend flip, discounted extra-turn bombs, then flip back for the drain.",
+ "summary": "Bend all four elements in one turn so Aang flips and draws cards. While flipped, every spell costs five less, so 6+ mana game-enders like extra-turn spells and alternate wins are nearly free. Then flip Aang back at an upkeep (yours, or the extra turn's) to gain 4, draw 4, add four +1/+1 counters and deal 4 to each opponent.",
+ "theme": null,
+ "steps": [
+  {
+   "label": "Earthbend and firebend sources",
+   "kind": "enabler",
+   "why": "Supplies the earthbend and firebend triggers Aang needs to complete all four bends in one turn, drawing cards along the way.",
+   "need": "earthbend and firebend on the same turn",
+   "example": "Earthbender Ascension",
+   "weight": 1.5,
+   "target": 7,
+   "match": {
+    "tags": [
+     "earthbend",
+     "firebend-like"
+    ],
+    "oracle": [
+     "earthbend",
+     "firebend"
+    ],
+    "max_mv": 4
+   }
+  },
+  {
+   "label": "Waterbend and airbend sources",
+   "kind": "enabler",
+   "why": "Supplies the waterbend and airbend triggers, the other two types needed to flip Aang on the bend turn.",
+   "need": "waterbend and airbend to finish all four bends",
+   "example": "Waterbending Lesson",
+   "weight": 1.4,
+   "target": 7,
+   "match": {
+    "tags": [],
+    "oracle": [
+     "waterbend",
+     "airbend"
+    ],
+    "max_mv": 4
+   }
+  },
+  {
+   "label": "Cast discounted bombs, flip back, drain",
+   "kind": "payoff",
+   "why": "While flipped, spells cost five less, so 6+ mana extra-turn and alternate-win spells are nearly free. The extra turn gives an upkeep to flip Aang back for 4 damage, 4 cards and a big flier.",
+   "need": "",
+   "example": "Expropriate",
+   "weight": 1.2,
+   "target": 6,
+   "match": {
+    "tags": [
+     "alternate-win-condition",
+     "extra-turn"
+    ],
+    "oracle": [],
+    "min_mv": 6
+   }
+  }
+ ],
+ "avoid": [
+  {
+   "label": "Extra combat and overrun",
+   "why": "They don't use the discount and don't fit a plan that wins through discounted bombs and the upkeep drain.",
+   "penalty": 1.0,
+   "match": {
+    "tags": [
+     "extra-combat-phase",
+     "overrun"
+    ],
+    "oracle": []
+   }
+  }
+ ],
+ "dropped_tags": [],
+ "dropped_cards": [],
+ "review": [
+  "The plan puts the back face's payoff on the wrong trigger. The 4 damage, 4 cards, 4 life and four +1/+1 counters come only when Aang transforms back at an upkeep (optional, any player's), not when he flips, so the flip itself gives only the cost reduction and a plain flier. Rewrite the plan as: flip on the bend turn, cast bombs while flipped, then flip back at upkeep for the drain and the big flier.",
+  "The 'Cast a bomb' matcher is too loose for a WUBRG-less discount. It includes extra-combat-phase and overrun cards, which don't use the discount and conflict with a plan that wins through discounted bombs and the upkeep drain, and min_mv 4 admits cards that save very little. Match alternate-win, extra-turn and other expensive game-ending spells with a high min_mv (about 6+), where the reduction of five generic plus matching colored pips makes them nearly free.",
+  "Approach of the Second Sun is a poor example for a one-turn finish. Its first cast only puts it seventh from the top and gains 7 life, and the second cast must also come from your hand, so it takes extra draws and another turn's mana. Use a bomb that wins or ends the game on a single cast as the example, and keep Approach only as a slower option.",
+  "The 'Bend fuel' step doesn't ensure all four bend types. Its tags cover only earthbend and firebend-like, waterbend and airbend appear only in a free-text oracle match, and the example (Earthbender Ascension) covers just one type. Aang's own firebending triggers only when he attacks, so split the step into per-type sources or require at least one cheap waterbend and one airbend enabler."
+ ],
+ "commander": "Avatar Aang // Aang, Master of Elements",
+ "lessons": [],
+ "drafted": "2026-12-17",
+ "model": "sonnet",
+ "playstyle": null,
+ "playstyle_label": null,
+ "source": "claude"
+}

@@ -1,0 +1,146 @@
+{
+ "fantasy": "Drop huge cheap beaters, cast Ghalta for two mana, and flatten someone.",
+ "fantasy_cards": [
+  "Gigantosaurus",
+  "Steel Leaf Champion",
+  "Overwhelming Stampede"
+ ],
+ "line": "Big cheap beaters into an early Ghalta, then one huge swing.",
+ "summary": "Cheap fat creatures make Ghalta cheap. Their power draws cards, then double strike or an overrun ends it.",
+ "theme": null,
+ "posture": "aggro",
+ "steps": [
+  {
+   "label": "Cheap big beaters",
+   "kind": "enabler",
+   "why": "Every point of power on board cuts Ghalta's cost by one.",
+   "need": "put lots of power down early",
+   "example": "Steel Leaf Champion",
+   "weight": 1.5,
+   "target": 15,
+   "match": {
+    "tags": [],
+    "oracle": [],
+    "type": "Creature",
+    "max_mv": 5,
+    "min_power": 4,
+    "min_ratio": 1.25
+   }
+  },
+  {
+   "label": "Attack right away",
+   "kind": "enabler",
+   "why": "Haste lets Ghalta swing the turn she lands.",
+   "need": "swing the turn Ghalta lands",
+   "example": "Swiftfoot Boots",
+   "weight": 0.6,
+   "target": 3,
+   "match": {
+    "tags": [
+     "gives-haste"
+    ],
+    "oracle": [
+     "creatures you control have haste",
+     "equipped creature has hexproof and haste",
+     "equipped creature has haste"
+    ],
+    "max_mv": 3
+   }
+  },
+  {
+   "label": "Draw off big power",
+   "kind": "payoff",
+   "why": "Ghalta and the beaters turn their size into a fresh hand.",
+   "need": "",
+   "example": "Rishkar's Expertise",
+   "weight": 1.1,
+   "target": 8,
+   "match": {
+    "tags": [],
+    "oracle": [
+     "draw cards equal to the greatest power",
+     "draw cards equal to the power of",
+     "draw cards equal to its power",
+     "draw cards equal to that creature's power",
+     "greatest power among",
+     "deals combat damage to a player or planeswalker this turn, draw",
+     "with power 4 or greater enters",
+     "with power 3 or greater enters"
+    ],
+    "max_mv": 6
+   }
+  },
+  {
+   "label": "Flatten them with Ghalta",
+   "kind": "payoff",
+   "why": "Double strike, doubled power or an overrun turns one attack into a kill.",
+   "need": "",
+   "win": "one giant Ghalta swing",
+   "example": "Overwhelming Stampede",
+   "weight": 1.2,
+   "target": 7,
+   "match": {
+    "tags": [
+     "overrun",
+     "power-doubler"
+    ],
+    "oracle": [
+     "gains double strike",
+     "gain double strike",
+     "equipped creature has double strike",
+     "double the power",
+     "where x is your commander's mana value"
+    ],
+    "max_mv": 8
+   }
+  }
+ ],
+ "avoid": [
+  {
+   "label": "Slow growers",
+   "why": "Small bodies that grow later barely discount Ghalta when it matters.",
+   "penalty": 1.5,
+   "match": {
+    "tags": [],
+    "oracle": [
+     "enters with x +1/+1 counters",
+     "adapt",
+     "monstrosity"
+    ],
+    "type": "Creature",
+    "max_power": 1
+   }
+  },
+  {
+   "label": "Eating our bodies",
+   "why": "Sacrificing creatures removes the power that pays for Ghalta.",
+   "penalty": 1.5,
+   "match": {
+    "tags": [
+     "sacrifice-outlet-creature"
+    ],
+    "oracle": [
+     "whenever equipped creature dies"
+    ]
+   }
+  }
+ ],
+ "dropped_tags": [],
+ "dropped_cards": [],
+ "review": [
+  "'One lethal swing' mixes haste sources with finishers, so it could fill up with haste cards that never end a game. Move 'gives-haste' and the haste phrases into a separate enabler step for attacking the turn Ghalta lands, and keep the win step to overruns, double strike and power doublers.",
+  "'Cash in on power' matches \"equal to the sacrificed creature's power\", which pulls in Life's Legacy and Greater Good-style cards that remove the power discounting Ghalta and can leave the deck short of bodies. Drop that phrase and keep draw that leaves the creature on the battlefield."
+ ],
+ "counts": [
+  "power"
+ ],
+ "counts_missed": [],
+ "combos": [],
+ "commander": "Ghalta, Primal Hunger",
+ "lessons": [],
+ "drafted": "2026-12-22",
+ "model": "sonnet",
+ "playstyle": null,
+ "playstyle_label": null,
+ "source": "claude"
+}

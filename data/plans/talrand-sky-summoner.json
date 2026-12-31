@@ -1,0 +1,136 @@
+{
+ "fantasy": "Counter their biggest spell and get a flying Drake for it.",
+ "fantasy_cards": [
+  "Counterspell",
+  "Arcane Denial"
+ ],
+ "line": "Cheap spells and counters build a Drake air force.",
+ "summary": "Cast Talrand, then chain cheap draw spells and hold up counterspells so every instant or sorcery leaves a 2/2 flying Drake behind. Cost reducers and spell rewards keep the chain going, and a pump for fliers turns the Drakes into a lethal air strike.",
+ "theme": "tokens",
+ "posture": "control",
+ "steps": [
+  {
+   "label": "Cheap draw spells",
+   "kind": "enabler",
+   "why": "Each cheap instant or sorcery makes a Drake and finds the next spell.",
+   "need": "chain cheap instants and sorceries that keep cards flowing",
+   "example": "Brainstorm",
+   "weight": 1.5,
+   "target": 14,
+   "match": {
+    "tags": [
+     "cantrip",
+     "burst-draw",
+     "pure-draw"
+    ],
+    "oracle": [],
+    "types": [
+     "Instant",
+     "Sorcery"
+    ],
+    "max_mv": 3
+   }
+  },
+  {
+   "label": "Counterspells for Drakes",
+   "kind": "enabler",
+   "why": "Countering on opponents' turns stops their plays and adds a Drake each time.",
+   "need": "make Drakes on opponents' turns by countering spells",
+   "example": "Counterspell",
+   "weight": 1.3,
+   "target": 12,
+   "match": {
+    "tags": [
+     "counterspell",
+     "counterspell-soft"
+    ],
+    "oracle": [
+     "counter target spell"
+    ],
+    "type": "Instant",
+    "max_mv": 3
+   }
+  },
+  {
+   "label": "Discounts and spell rewards",
+   "kind": "enabler",
+   "why": "Cheaper spells and extra value per cast let one turn produce several Drakes.",
+   "need": "cast more spells each turn and get paid for them",
+   "example": "Baral, Chief of Compliance",
+   "weight": 1.0,
+   "target": 8,
+   "match": {
+    "tags": [
+     "cost-reducer-instant-sorcery"
+    ],
+    "oracle": [
+     "instant and sorcery spells you cast cost",
+     "whenever you cast an instant or sorcery spell",
+     "whenever you cast or copy an instant or sorcery"
+    ],
+    "types": [
+     "Creature",
+     "Drake",
+     "Artifact",
+     "Enchantment"
+    ],
+    "max_mv": 4
+   }
+  },
+  {
+   "label": "Swarm them from the sky",
+   "kind": "payoff",
+   "why": "Pumping the flying blue Drake tokens turns a modest flock into lethal attacks.",
+   "need": "",
+   "example": "Favorable Winds",
+   "weight": 1.0,
+   "target": 5,
+   "match": {
+    "tags": [],
+    "oracle": [
+     "creatures you control with flying get +",
+     "creatures with flying get +",
+     "drakes you control get +",
+     "blue creatures you control get +",
+     "creature tokens you control get +",
+     "creatures you control get +"
+    ]
+   }
+  }
+ ],
+ "avoid": [
+  {
+   "label": "Expensive creatures",
+   "why": "They compete with holding mana for counters and don't trigger Talrand.",
+   "penalty": 1.0,
+   "match": {
+    "tags": [],
+    "oracle": [],
+    "type": "Creature",
+    "min_mv": 5
+   }
+  }
+ ],
+ "dropped_tags": [],
+ "dropped_cards": [],
+ "review": [
+  "The fantasy is countering a big spell to get a Drake, but the only instant and sorcery fuel step matches draw tags, so counterspells like Counterspell or Arcane Denial have no place in the plan. Add a counterspell fuel step (instants that counter a spell, cheap ones first) so Talrand also makes Drakes on opponents' turns.",
+  "\"Flying spell helpers\" is not a separate job: Talrand already supplies the fliers, and its discounts and spell triggers repeat the step above, while its broad synergy tags can admit creatures that neither discount nor reward spells. Fold it into \"Discounts and spell rewards\", where Thunderclap Drake already fits as a cost reducer.",
+  "The payoff's bare \"anthem\" tag can match tribal or color-restricted lords that never pump a blue Drake token, such as Lord of Atlantis. Match only effects that apply to Drakes, blue creatures, fliers, creature tokens or all your creatures."
+ ],
+ "counts": [
+  "creatures with flying",
+  "instants",
+  "sorceries",
+  "Drake cards"
+ ],
+ "counts_missed": [],
+ "combos": [],
+ "commander": "Talrand, Sky Summoner",
+ "lessons": [],
+ "drafted": "2026-12-22",
+ "model": "sonnet",
+ "playstyle": null,
+ "playstyle_label": null,
+ "source": "claude"
+}

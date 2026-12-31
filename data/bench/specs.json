@@ -1,0 +1,145 @@
+{
+ "about": "The deck-builder test (bench). Each deck is built for its commander, not for the archetype: the archetype is a label, the commander's text sets the plan. Checks are yes/no questions about what cards do; the one count is the shared engine bar. Reviewed by the owner, Dec 21 2026.",
+ "shared": {
+  "engine_bar": "An engine card by turn 4 in 90%+ of games, allowing up to one mulligan (taken when the opening 7 has no engine card or a bad land count).",
+  "checks": [
+   "Within each plan step, every card does that step's job by its own text.",
+   "The deck can win: the reviewer names the cards that end the game, and there is more than one.",
+   "Lands are cards: a land that does a plan step's job (Talon Gates of Madara protects, Gaea's Cradle ramps a creature deck) counts for that step, and the budget can go to lands or spells alike.",
+   "An effect the commander has at a cost (Abuelo's 3-mana blink) is worth redundancy; one it gives for free (haste, trample) is not."
+  ]
+ },
+ "decks": [
+  {
+   "archetype": "Blink",
+   "commander": "Abuelo, Ancestral Echo",
+   "plays": "Abuelo blinks for 3 mana, so the deck is creatures and artifacts whose enters trigger is worth repeating, plus other blink effects for redundancy.",
+   "engine": "Creatures or artifacts you control with an enters trigger worth repeating, and blink effects (Flickerwisp both is one and does one).",
+   "checks": [
+    "Abuelo has targets: the enters-trigger cards are creatures or artifacts, not enchantments or other permanents.",
+    "Other blink effects are there as redundancy for Abuelo's 3-mana blink."
+   ]
+  },
+  {
+   "archetype": "Power matters",
+   "commander": "The Gitrog, Ravenous Ride",
+   "plays": "Gitrog draws X and drops X lands, where X is the power of the creature that saddled it, so the deck wants cheap high-power creatures and a Gitrog that survives.",
+   "engine": "Creatures with high power for their mana value that can saddle Gitrog.",
+   "checks": [
+    "Saddlers are judged by power for their cost.",
+    "Gitrog has protection; it will eat a lot of removal. Deathtouch is a plus with its trample. No evasion step: it has trample."
+   ]
+  },
+  {
+   "archetype": "Group Slug",
+   "commander": "Sygg, River Cutthroat",
+   "plays": "Sygg draws at each end step, every player's, if an opponent lost 3 or more life that turn, so the deck burns opponents for 3+ repeatably, on its own turn and theirs.",
+   "engine": "Repeatable ways to make an opponent lose 3+ life in a turn: on your turn (Rankle, Master of Pranks; Loyal Subordinate; Court of Ambition) or on other turns (goad).",
+   "checks": [
+    "Every life-loss card gets one opponent to 3+ in a turn on its own, or reliably together; 1-point drains like Blood Artist and Zulaport Cutthroat don't count.",
+    "Cards that make opponents lose life on other players' turns count, since Sygg checks every end step."
+   ]
+  },
+  {
+   "archetype": "Infect",
+   "commander": "Ixhel, Scion of Atraxa",
+   "plays": "Poison aggro: cheap toxic, infect and poison sources plus proliferate to get opponents to 3 poison for Ixhel, then to 10.",
+   "engine": "Cheap toxic, infect and poison sources, and proliferate.",
+   "checks": [
+    "The curve is low: this is an aggro plan.",
+    "There is a way to finish: mass proliferate or a mass poison effect; no single named card is required."
+   ]
+  },
+  {
+   "archetype": "Big Mana",
+   "commander": "Maelstrom Wanderer",
+   "plays": "Ramp to Maelstrom's 8 mana, double cascade into cards that are good arriving with haste.",
+   "engine": "Ramp at 2 and at 4 mana (Skyshroud Claim, Open the Way, Hedron Archive, Ashling Rekindled).",
+   "checks": [
+    "Immense mana: plenty of ramp at 2 and 4 mana.",
+    "Few counterspells or other cards that do nothing when cascaded into.",
+    "Creatures pay off haste: enters or attack triggers."
+   ]
+  },
+  {
+   "archetype": "Big Mana (cheat)",
+   "commander": "Tannuk, Steadfast Second",
+   "plays": "Warp casts any artifact or red creature for 3 mana for a turn, and Tannuk gives the creatures haste, so a warped creature both enters and attacks. The deck is haymakers that pay off on entering or attacking, plus a few ways to keep a warped card past the end step.",
+   "engine": "Expensive artifacts and red creatures that pay off the turn they arrive: enters triggers (Deep Space Nine), attack triggers (Etali, Primal Storm) or a hasty kill on their own (Blightsteel Colossus).",
+   "checks": [
+    "Warp targets cost well over 3, or warp saves nothing.",
+    "A few ways to keep a warped card past the end step (blink, return to hand): a subtheme, not the main plan.",
+    "Artifacts-only is fine if it does the above; neither artifacts nor creatures are required by themselves."
+   ]
+  },
+  {
+   "archetype": "Stompy",
+   "commander": "Ghalta, Primal Hunger",
+   "plays": "Early power on board makes Ghalta cheap; big tramplers win.",
+   "engine": "Early creatures with high power, and mana creatures.",
+   "checks": [
+    "Mana creatures are fine.",
+    "The creatures make Ghalta cheaper early."
+   ]
+  },
+  {
+   "archetype": "Spellslinger",
+   "commander": "Talrand, Sky Summoner",
+   "plays": "Cheap instants and sorceries make a Drake each.",
+   "engine": "Cheap instants and sorceries, ideally ones that replace themselves.",
+   "checks": [
+    "The win is burn per spell (Guttersnipe-style), storm, or a Drake army."
+   ]
+  },
+  {
+   "archetype": "Auras",
+   "commander": "Light-Paws, Emperor's Voice",
+   "plays": "Each Aura cast fetches a cheaper one onto Light-Paws.",
+   "engine": "Auras you want on your own commander, across a spread of mana values.",
+   "checks": [
+    "Every Aura is one you'd want on Light-Paws: fetched Auras attach to it.",
+    "It is an Aura deck, not a generic Voltron deck with a few Auras."
+   ]
+  },
+  {
+   "archetype": "Tokens",
+   "commander": "Baylen, the Haymaker",
+   "plays": "Go wide with token makers and use Baylen's tapping abilities.",
+   "engine": "Token makers.",
+   "checks": [
+    "Quantity is fine: tokens don't have to be worth copying."
+   ]
+  }
+ ],
+ "later": {
+  "note": "the owner's straight-down-the-middle commanders for the full 40.",
+  "commanders": {
+   "Tokens": "Baylen, the Haymaker",
+   "Artifacts": "Urza, Lord High Artificer",
+   "Aggro": "Isshin, Two Heavens as One",
+   "Reanimator": "Mirko, Obsessive Theorist",
+   "Spellslinger": "Vivi Ornitier",
+   "Lifegain": "Dr. Beverly Crusher",
+   "Control": "Alela, Cunning Conqueror",
+   "Burn": "Ojer Axonil, Deepest Might",
+   "Ramp": "Aesi, Tyrant of Gyre Strait",
+   "Aristocrats": "Teysa Karlov",
+   "Voltron": "Cloud, Ex-SOLDIER",
+   "Enchantress": "Sythis, Harvest's Hand",
+   "Equipment": "Cloud, Midgar Mercenary",
+   "Group Slug": "Valgavoth, Harrower of Souls",
+   "Sacrifice": "Korvold, Fae-Cursed King",
+   "Legends": "Jodah, the Unifier",
+   "Discard": "Tergrid, God of Fright",
+   "Graveyard": "Muldrotha, the Gravetide",
+   "Blink": "Brago, King Eternal",
+   "Mill": "Bruvac the Grandiloquent",
+   "Landfall": "Omnath, Locus of Creation",
+   "Typal": "The Ur-Dragon",
+   "Group Hug": "Kynaios and Tiro of Meletis",
+   "Stax": "Grand Arbiter Augustin IV",
+   "Theft": "Nathan Drake, Treasure Hunter",
+   "Big Mana": "Zhulodok, Void Gorger"
+  }
+ }
+}

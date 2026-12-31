@@ -1,0 +1,702 @@
+[
+ {
+  "commander": "Light-Paws, Emperor's Voice",
+  "card": "Songbirds' Blessing",
+  "step": "Cast a big Aura to fetch big",
+  "step_job": "cast a mana value 4+ Aura so the fetch reaches big Auras",
+  "text": "Enchant creature / Whenever enchanted creature attacks, reveal cards from the top of your library until you reveal an Aura card. You may put that card onto the battlefield. If you don't, put it into your hand. Put the rest on the bottom of your library in a random order.",
+  "judge_votes": [
+   1,
+   1,
+   1
+  ],
+  "judge_majority": "fits",
+  "n": 1
+ },
+ {
+  "commander": "Ghalta, Primal Hunger",
+  "card": "Tifa Lockhart",
+  "step": "Overrun with a 12/12 trampler",
+  "step_job": "A mass pump, power doubler or double strike on a huge trampling Ghalta turns one swing into lethal commander damage.",
+  "text": "Trample / Landfall — Whenever a land you control enters, double Tifa Lockhart's power until end of turn.",
+  "judge_votes": [
+   0,
+   0,
+   0
+  ],
+  "judge_majority": "misfit",
+  "n": 2
+ },
+ {
+  "commander": "The Gitrog, Ravenous Ride",
+  "card": "Foggy Swamp Visions",
+  "step": "Put the saddler back",
+  "step_job": "put sacrificed saddlers straight back onto the battlefield",
+  "text": "As an additional cost to cast this spell, waterbend {X}. (While paying a waterbend cost, you can tap your artifacts and creatures to help. Each one pays for {1}.) / Exile X target creature cards from graveyards. For each creature card exiled this way, create a token that's a copy of it. At the begin",
+  "judge_votes": [
+   1,
+   1,
+   1
+  ],
+  "judge_majority": "fits",
+  "n": 3
+ },
+ {
+  "commander": "Tannuk, Steadfast Second",
+  "card": "Cursed Mirror",
+  "step": "Pay for recasts",
+  "step_job": "afford several warps and full-cost recasts",
+  "text": "{T}: Add {R}. / As this artifact enters, you may have it become a copy of any creature on the battlefield until end of turn, except it has haste.",
+  "judge_votes": [
+   1,
+   1,
+   1
+  ],
+  "judge_majority": "fits",
+  "n": 4
+ },
+ {
+  "commander": "Baylen, the Haymaker",
+  "card": "Silk, Web Weaver",
+  "step": "Make a steady stream of tokens, Attack with tokens, then still tap them, Pump Baylen, then overrun the wide board",
+  "step_job": "; ; ",
+  "text": "Web-slinging {1}{G}{W} (You may cast this spell for {1}{G}{W} if you also return a tapped creature you control to its owner's hand.) / Whenever you cast a creature spell, create a 1/1 green and white Human Citizen creature token. / {3}{G}{W}: Creatures you control get +2/+2 and gain vigilance until ",
+  "judge_votes": [
+   1,
+   1,
+   1
+  ],
+  "judge_majority": "fits",
+  "n": 5
+ },
+ {
+  "commander": "Baylen, the Haymaker",
+  "card": "Resplendent Angel",
+  "step": "Make a steady stream of tokens",
+  "step_job": "make a steady stream of tokens to tap",
+  "text": "Flying / At the beginning of each end step, if you gained 5 or more life this turn, create a 4/4 white Angel creature token with flying and vigilance. / {3}{W}{W}{W}: Until end of turn, this creature gets +2/+2 and gains lifelink.",
+  "judge_votes": [
+   0,
+   0,
+   0
+  ],
+  "judge_majority": "misfit",
+  "n": 6
+ },
+ {
+  "commander": "Baylen, the Haymaker",
+  "card": "Feldon of the Third Path",
+  "step": "Make a steady stream of tokens",
+  "step_job": "make a steady stream of tokens to tap",
+  "text": "{2}{R}, {T}: Create a token that's a copy of target creature card in your graveyard, except it's an artifact in addition to its other types. It gains haste. Sacrifice it at the beginning of the next end step.",
+  "judge_votes": [
+   0,
+   0,
+   0
+  ],
+  "judge_majority": "misfit",
+  "n": 7
+ },
+ {
+  "commander": "Tannuk, Steadfast Second",
+  "card": "Energybending",
+  "step": "Refill on bombs",
+  "step_job": "keep the hand stocked with bombs to warp",
+  "text": "Lands you control gain all basic land types until end of turn. / Draw a card.",
+  "judge_votes": [
+   0,
+   0,
+   0
+  ],
+  "judge_majority": "misfit",
+  "n": 8
+ },
+ {
+  "commander": "Ixhel, Scion of Atraxa",
+  "card": "Vrock",
+  "step": "Poison out the table",
+  "step_job": "Sturdy toxic or infect attackers and extra poison finish the table from three to ten counters.",
+  "text": "Flying / Toxic Spores — At the beginning of your end step, if a permanent you controlled left the battlefield this turn, each opponent loses 3 life.",
+  "judge_votes": [
+   0,
+   0,
+   0
+  ],
+  "judge_majority": "misfit",
+  "n": 9
+ },
+ {
+  "commander": "Sygg, River Cutthroat",
+  "card": "Rapacious Guest",
+  "step": "Off-turn life loss",
+  "step_job": "make opponents lose 3+ on their turn, by instant or trigger",
+  "text": "Menace / Whenever one or more creatures you control deal combat damage to a player, create a Food token. / Whenever you sacrifice a Food, put a +1/+1 counter on this creature. / When this creature leaves the battlefield, target opponent loses life equal to its power.",
+  "judge_votes": [
+   0,
+   0,
+   0
+  ],
+  "judge_majority": "misfit",
+  "n": 10
+ },
+ {
+  "commander": "Ghalta, Primal Hunger",
+  "card": "Joiner Adept",
+  "step": "Mana creatures with real power",
+  "step_job": "ramp with creatures that also add real power",
+  "text": "Lands you control have \"{T}: Add one mana of any color.\"",
+  "judge_votes": [
+   0,
+   0,
+   0
+  ],
+  "judge_majority": "misfit",
+  "n": 11
+ },
+ {
+  "commander": "Talrand, Sky Summoner",
+  "card": "Fierce Guardianship",
+  "step": "End-step flash Drakes",
+  "step_job": "cast instants at their end step so Drakes can attack",
+  "text": "If you control a commander, you may cast this spell without paying its mana cost. / Counter target noncreature spell.",
+  "judge_votes": [
+   0,
+   1,
+   0
+  ],
+  "judge_majority": "misfit",
+  "n": 12
+ },
+ {
+  "commander": "Maelstrom Wanderer",
+  "card": "Ojer Pakpatiq, Deepest Epoch // Temple of Cyclical Time",
+  "step": "Ramp to eight",
+  "step_job": "reach eight mana to cast Maelstrom Wanderer",
+  "text": "Flying / Whenever you cast an instant spell from your hand, it gains rebound. (Exile it as it resolves. At the beginning of your next upkeep, you may cast it from exile without paying its mana cost.) / When Ojer Pakpatiq dies, return it to the battlefield tapped and transformed under its owner's con",
+  "judge_votes": [
+   0,
+   0,
+   0
+  ],
+  "judge_majority": "misfit",
+  "n": 13
+ },
+ {
+  "commander": "The Gitrog, Ravenous Ride",
+  "card": "Ecological Appreciation",
+  "step": "Put the saddler back",
+  "step_job": "put sacrificed saddlers straight back onto the battlefield",
+  "text": "Search your library and graveyard for up to four creature cards with different names that each have mana value X or less and reveal them. An opponent chooses two of those cards. Shuffle the chosen cards into your library and put the rest onto the battlefield. Exile Ecological Appreciation.",
+  "judge_votes": [
+   0,
+   0,
+   0
+  ],
+  "judge_majority": "misfit",
+  "n": 14
+ },
+ {
+  "commander": "Maelstrom Wanderer",
+  "card": "Genesis Wave",
+  "step": "Ramp to eight",
+  "step_job": "reach eight mana to cast Maelstrom Wanderer",
+  "text": "Reveal the top X cards of your library. You may put any number of permanent cards with mana value X or less from among them onto the battlefield. Then put all cards revealed this way that weren't put onto the battlefield into your graveyard.",
+  "judge_votes": [
+   0,
+   0,
+   0
+  ],
+  "judge_majority": "misfit",
+  "n": 15
+ },
+ {
+  "commander": "Talrand, Sky Summoner",
+  "card": "Wonder",
+  "step": "Pump the Drake squadron",
+  "step_job": "An anthem on a wide board of 2/2 flying Drakes ends the game on the following turn's attack.",
+  "text": "Flying / As long as this card is in your graveyard and you control an Island, creatures you control have flying.",
+  "judge_votes": [
+   0,
+   0,
+   0
+  ],
+  "judge_majority": "misfit",
+  "n": 16
+ },
+ {
+  "commander": "The Gitrog, Ravenous Ride",
+  "card": "Daemogoth Woe-Eater",
+  "step": "Huge cheap saddlers",
+  "step_job": "saddle with cheap creatures that have big power",
+  "text": "At the beginning of your upkeep, sacrifice a creature. / When you sacrifice this creature, each opponent discards a card, you draw a card, and you gain 2 life.",
+  "judge_votes": [
+   1,
+   1,
+   1
+  ],
+  "judge_majority": "fits",
+  "n": 17
+ },
+ {
+  "commander": "Abuelo, Ancestral Echo",
+  "card": "Recruiter of the Guard",
+  "step": "Cheap enter-trigger creatures",
+  "step_job": "fill the deck with cheap creatures worth blinking",
+  "text": "When this creature enters, you may search your library for a creature card with toughness 2 or less, reveal it, put it into your hand, then shuffle.",
+  "judge_votes": [
+   1,
+   1,
+   1
+  ],
+  "judge_majority": "fits",
+  "n": 18
+ },
+ {
+  "commander": "Abuelo, Ancestral Echo",
+  "card": "Inspiring Overseer",
+  "step": "Cheap enter-trigger creatures",
+  "step_job": "fill the deck with cheap creatures worth blinking",
+  "text": "Flying / When this creature enters, you gain 1 life and draw a card.",
+  "judge_votes": [
+   1,
+   1,
+   1
+  ],
+  "judge_majority": "fits",
+  "n": 19
+ },
+ {
+  "commander": "Talrand, Sky Summoner",
+  "card": "Think Twice",
+  "step": "Cheap cantrip fuel, Spell rebuy engine",
+  "step_job": "; ",
+  "text": "Draw a card. / Flashback {2}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+  "judge_votes": [
+   1,
+   1,
+   1
+  ],
+  "judge_majority": "fits",
+  "n": 20
+ },
+ {
+  "commander": "Abuelo, Ancestral Echo",
+  "card": "Benevolent River Spirit",
+  "step": "Cheap enter-trigger creatures",
+  "step_job": "fill the deck with cheap creatures worth blinking",
+  "text": "As an additional cost to cast this spell, waterbend {5}. (While paying a waterbend cost, you can tap your artifacts and creatures to help. Each one pays for {1}.) / Flying, ward {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player p",
+  "judge_votes": [
+   0,
+   0,
+   0
+  ],
+  "judge_majority": "misfit",
+  "n": 21
+ },
+ {
+  "commander": "The Gitrog, Ravenous Ride",
+  "card": "Meren of Clan Nel Toth",
+  "step": "Put the saddler back",
+  "step_job": "put sacrificed saddlers straight back onto the battlefield",
+  "text": "Whenever another creature you control dies, you get an experience counter. / At the beginning of your end step, choose target creature card in your graveyard. If that card's mana value is less than or equal to the number of experience counters you have, return it to the battlefield. Otherwise, put i",
+  "judge_votes": [
+   1,
+   1,
+   1
+  ],
+  "judge_majority": "fits",
+  "n": 22
+ },
+ {
+  "commander": "Light-Paws, Emperor's Voice",
+  "card": "Feather of Flight",
+  "step": "Swing with a fully enchanted Light-Paws",
+  "step_job": "Evasion, first strike, double strike and lifelink Auras make Light-Paws a fast, hard-to-stop clock.",
+  "text": "Flash / Enchant creature / When this Aura enters, draw a card. / Enchanted creature gets +1/+0 and has flying.",
+  "judge_votes": [
+   1,
+   1,
+   1
+  ],
+  "judge_majority": "fits",
+  "n": 23
+ },
+ {
+  "commander": "Ghalta, Primal Hunger",
+  "card": "Llanowar Tribe",
+  "step": "Mana creatures with real power",
+  "step_job": "ramp with creatures that also add real power",
+  "text": "{T}: Add {G}{G}{G}.",
+  "judge_votes": [
+   1,
+   1,
+   1
+  ],
+  "judge_majority": "fits",
+  "n": 24
+ },
+ {
+  "commander": "Sygg, River Cutthroat",
+  "card": "The Flood of Mars",
+  "step": "Evasive 3-power attackers",
+  "step_job": "connect for 3+ damage each turn on our own turn",
+  "text": "Islandwalk (This creature can't be blocked as long as defending player controls an Island.) / Water Always Wins — Whenever this creature attacks, put a flood counter on another target creature or land. If it's a creature, it becomes a copy of this creature. If it's a land, it becomes an Island in ad",
+  "judge_votes": [
+   1,
+   1,
+   1
+  ],
+  "judge_majority": "fits",
+  "n": 25
+ },
+ {
+  "commander": "Ixhel, Scion of Atraxa",
+  "card": "Surge Conductor",
+  "step": "Proliferate the poison",
+  "step_job": "keep adding poison counters every turn cheaply",
+  "text": "Whenever another nontoken artifact you control enters, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "judge_votes": [
+   1,
+   1,
+   1
+  ],
+  "judge_majority": "fits",
+  "n": 26
+ },
+ {
+  "commander": "Talrand, Sky Summoner",
+  "card": "Tsabo's Web",
+  "step": "Cheap cantrip fuel",
+  "step_job": "cast many cheap cantrips that each make a Drake",
+  "text": "When this artifact enters, draw a card. / Each land with an activated ability that isn't a mana ability doesn't untap during its controller's untap step.",
+  "judge_votes": [
+   0,
+   0,
+   0
+  ],
+  "judge_majority": "misfit",
+  "n": 27
+ },
+ {
+  "commander": "Ghalta, Primal Hunger",
+  "card": "Toph, the Blind Bandit",
+  "step": "Haste for the same-turn swing",
+  "step_job": "give Ghalta haste the turn it lands",
+  "text": "When Toph enters, earthbend 2. (Target land you control becomes a 0/0 creature with haste that's still a land. Put two +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped.) / Toph's power is equal to the number of +1/+1 counters on lands you control.",
+  "judge_votes": [
+   0,
+   0,
+   0
+  ],
+  "judge_majority": "misfit",
+  "n": 28
+ },
+ {
+  "commander": "Ixhel, Scion of Atraxa",
+  "card": "Drown in Ichor",
+  "step": "Proliferate the poison",
+  "step_job": "keep adding poison counters every turn cheaply",
+  "text": "Target creature gets -4/-4 until end of turn. Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "judge_votes": [
+   1,
+   1,
+   1
+  ],
+  "judge_majority": "fits",
+  "n": 29
+ },
+ {
+  "commander": "Ixhel, Scion of Atraxa",
+  "card": "Feed the Infection",
+  "step": "Poison out the table",
+  "step_job": "Sturdy toxic or infect attackers and extra poison finish the table from three to ten counters.",
+  "text": "You draw three cards and you lose 3 life. / Corrupted — Each opponent who has three or more poison counters loses 3 life.",
+  "judge_votes": [
+   0,
+   0,
+   0
+  ],
+  "judge_majority": "misfit",
+  "n": 30
+ },
+ {
+  "commander": "Ghalta, Primal Hunger",
+  "card": "Regal Imperiosaur",
+  "step": "Cheap oversized beaters",
+  "step_job": "stack total power so Ghalta costs almost nothing",
+  "text": "Other Dinosaurs you control get +1/+1.",
+  "judge_votes": [
+   1,
+   1,
+   1
+  ],
+  "judge_majority": "fits",
+  "n": 31
+ },
+ {
+  "commander": "Abuelo, Ancestral Echo",
+  "card": "Wan Shi Tong, Librarian",
+  "step": "Cheap enter-trigger creatures",
+  "step_job": "fill the deck with cheap creatures worth blinking",
+  "text": "Flash / Flying, vigilance / When Wan Shi Tong enters, put X +1/+1 counters on him. Then draw half X cards, rounded down. / Whenever an opponent searches their library, put a +1/+1 counter on Wan Shi Tong and draw a card.",
+  "judge_votes": [
+   0,
+   0,
+   0
+  ],
+  "judge_majority": "misfit",
+  "n": 32
+ },
+ {
+  "commander": "Maelstrom Wanderer",
+  "card": "Etali, Primal Storm",
+  "step": "Bombs for the cascade pile, Swing with hasty bombs",
+  "step_job": "; ",
+  "text": "Whenever Etali attacks, exile the top card of each player's library, then you may cast any number of spells from among those cards without paying their mana costs.",
+  "judge_votes": [
+   1,
+   1,
+   1
+  ],
+  "judge_majority": "fits",
+  "n": 33
+ },
+ {
+  "commander": "Maelstrom Wanderer",
+  "card": "Wildsear, Scouring Maw",
+  "step": "Bombs for the cascade pile, Swing with hasty bombs",
+  "step_job": "; ",
+  "text": "Trample / Enchantment spells you cast from your hand have cascade. (Whenever you cast an enchantment spell from your hand, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a ra",
+  "judge_votes": [
+   0,
+   0,
+   1
+  ],
+  "judge_majority": "misfit",
+  "n": 34
+ },
+ {
+  "commander": "Abuelo, Ancestral Echo",
+  "card": "Zephyrim",
+  "step": "Cheap enter-trigger creatures",
+  "step_job": "fill the deck with cheap creatures worth blinking",
+  "text": "Squad {2} (As an additional cost to cast this spell, you may pay {2} any number of times. When this creature enters, create that many tokens that are copies of it.) / Flying, vigilance / Miracle {1}{W} (You may cast this card for its miracle cost when you draw it if it's the first card you drew this",
+  "judge_votes": [
+   0,
+   0,
+   0
+  ],
+  "judge_majority": "misfit",
+  "n": 35
+ },
+ {
+  "commander": "Sygg, River Cutthroat",
+  "card": "Loyal Subordinate",
+  "step": "Evasive 3-power attackers, Off-turn life loss, Drain the table",
+  "step_job": "; ; ",
+  "text": "Menace (This creature can't be blocked except by two or more creatures.) / Lieutenant — At the beginning of combat on your turn, if you control your commander, each opponent loses 3 life.",
+  "judge_votes": [
+   1,
+   1,
+   1
+  ],
+  "judge_majority": "fits",
+  "n": 36
+ },
+ {
+  "commander": "Sygg, River Cutthroat",
+  "card": "Rankle, Master of Pranks",
+  "step": "Off-turn life loss",
+  "step_job": "make opponents lose 3+ on their turn, by instant or trigger",
+  "text": "Flying, haste / Whenever Rankle deals combat damage to a player, choose any number — / • Each player discards a card. / • Each player loses 1 life and draws a card. / • Each player sacrifices a creature of their choice.",
+  "judge_votes": [
+   0,
+   0,
+   0
+  ],
+  "judge_majority": "misfit",
+  "n": 37
+ },
+ {
+  "commander": "The Gitrog, Ravenous Ride",
+  "card": "Tyvar, Jubilant Brawler",
+  "step": "Put the saddler back",
+  "step_job": "put sacrificed saddlers straight back onto the battlefield",
+  "text": "You may activate abilities of creatures you control as though those creatures had haste. / +1: Untap up to one target creature. / −2: Mill three cards, then you may return a creature card with mana value 2 or less from your graveyard to the battlefield.",
+  "judge_votes": [
+   0,
+   0,
+   0
+  ],
+  "judge_majority": "misfit",
+  "n": 38
+ },
+ {
+  "commander": "Light-Paws, Emperor's Voice",
+  "card": "Sage's Reverie",
+  "step": "Cast a big Aura to fetch big",
+  "step_job": "cast a mana value 4+ Aura so the fetch reaches big Auras",
+  "text": "Enchant creature / When this Aura enters, draw a card for each Aura you control that's attached to a creature. / Enchanted creature gets +1/+1 for each Aura you control that's attached to a creature.",
+  "judge_votes": [
+   1,
+   1,
+   1
+  ],
+  "judge_majority": "fits",
+  "n": 39
+ },
+ {
+  "commander": "Baylen, the Haymaker",
+  "card": "Rising of the Day",
+  "step": "Pump Baylen, then overrun the wide board",
+  "step_job": "",
+  "text": "Creatures you control have haste. / Legendary creatures you control get +1/+0.",
+  "judge_votes": [
+   0,
+   0,
+   0
+  ],
+  "judge_majority": "misfit",
+  "n": 40
+ },
+ {
+  "commander": "Maelstrom Wanderer",
+  "card": "Animist's Awakening",
+  "step": "Ramp to eight",
+  "step_job": "reach eight mana to cast Maelstrom Wanderer",
+  "text": "Reveal the top X cards of your library. Put all land cards from among them onto the battlefield tapped and the rest on the bottom of your library in a random order. / Spell mastery — If there are two or more instant and/or sorcery cards in your graveyard, untap those lands.",
+  "judge_votes": [
+   1,
+   1,
+   1
+  ],
+  "judge_majority": "fits",
+  "n": 41
+ },
+ {
+  "commander": "Sygg, River Cutthroat",
+  "card": "Hog-Monkey",
+  "step": "Evasive 3-power attackers",
+  "step_job": "connect for 3+ damage each turn on our own turn",
+  "text": "At the beginning of combat on your turn, target creature you control with a +1/+1 counter on it gains menace until end of turn. (It can't be blocked except by two or more creatures.) / Exhaust — {5}: Put two +1/+1 counters on this creature. (Activate each exhaust ability only once.)",
+  "judge_votes": [
+   0,
+   0,
+   0
+  ],
+  "judge_majority": "misfit",
+  "n": 42
+ },
+ {
+  "commander": "Light-Paws, Emperor's Voice",
+  "card": "With Great Power . . .",
+  "step": "Cast a big Aura to fetch big",
+  "step_job": "cast a mana value 4+ Aura so the fetch reaches big Auras",
+  "text": "Enchant creature you control / Enchanted creature gets +2/+2 for each Aura and Equipment attached to it. / All damage that would be dealt to you is dealt to enchanted creature instead.",
+  "judge_votes": [
+   1,
+   1,
+   1
+  ],
+  "judge_majority": "fits",
+  "n": 43
+ },
+ {
+  "commander": "Ixhel, Scion of Atraxa",
+  "card": "Grateful Apparition",
+  "step": "Proliferate the poison",
+  "step_job": "keep adding poison counters every turn cheaply",
+  "text": "Flying / Whenever this creature deals combat damage to a player or planeswalker, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "judge_votes": [
+   1,
+   1,
+   1
+  ],
+  "judge_majority": "fits",
+  "n": 44
+ },
+ {
+  "commander": "Light-Paws, Emperor's Voice",
+  "card": "Angelic Destiny",
+  "step": "Cast a big Aura to fetch big, Swing with a fully enchanted Light-Paws",
+  "step_job": "; ",
+  "text": "Enchant creature / Enchanted creature gets +4/+4, has flying and first strike, and is an Angel in addition to its other types. / When enchanted creature dies, return this card to its owner's hand.",
+  "judge_votes": [
+   1,
+   1,
+   1
+  ],
+  "judge_majority": "fits",
+  "n": 45
+ },
+ {
+  "commander": "Talrand, Sky Summoner",
+  "card": "Heraldic Banner",
+  "step": "Pump the Drake squadron",
+  "step_job": "An anthem on a wide board of 2/2 flying Drakes ends the game on the following turn's attack.",
+  "text": "As this artifact enters, choose a color. / Creatures you control of the chosen color get +1/+0. / {T}: Add one mana of the chosen color.",
+  "judge_votes": [
+   1,
+   1,
+   1
+  ],
+  "judge_majority": "fits",
+  "n": 46
+ },
+ {
+  "commander": "Baylen, the Haymaker",
+  "card": "Tyvar, the Pummeler",
+  "step": "Pump Baylen, then overrun the wide board",
+  "step_job": "",
+  "text": "Tap another untapped creature you control: Tyvar gains indestructible until end of turn. Tap it. / {3}{G}{G}: Creatures you control get +X/+X until end of turn, where X is the greatest power among creatures you control.",
+  "judge_votes": [
+   1,
+   1,
+   1
+  ],
+  "judge_majority": "fits",
+  "n": 47
+ },
+ {
+  "commander": "Tannuk, Steadfast Second",
+  "card": "Fists of Flame",
+  "step": "Refill on bombs",
+  "step_job": "keep the hand stocked with bombs to warp",
+  "text": "Draw a card. Until end of turn, target creature gains trample and gets +1/+0 for each card you've drawn this turn. (A creature with trample can deal excess combat damage to the player or planeswalker it's attacking.)",
+  "judge_votes": [
+   0,
+   0,
+   0
+  ],
+  "judge_majority": "misfit",
+  "n": 48
+ },
+ {
+  "commander": "Tannuk, Steadfast Second",
+  "card": "Fire Nation Turret",
+  "step": "Pay for recasts",
+  "step_job": "afford several warps and full-cost recasts",
+  "text": "At the beginning of combat on your turn, up to one target creature gets +2/+0 and gains firebending 2 until end of turn. / {R}: Put a charge counter on this artifact. / Remove fifty charge counters from this artifact: It deals 50 damage to any target.",
+  "judge_votes": [
+   0,
+   0,
+   0
+  ],
+  "judge_majority": "misfit",
+  "n": 49
+ },
+ {
+  "commander": "Tannuk, Steadfast Second",
+  "card": "Sol Ring",
+  "step": "Pay for recasts",
+  "step_job": "afford several warps and full-cost recasts",
+  "text": "{T}: Add {C}{C}.",
+  "judge_votes": [
+   1,
+   1,
+   1
+  ],
+  "judge_majority": "fits",
+  "n": 50
+ }
+]

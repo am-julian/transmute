@@ -1,0 +1,20 @@
+{
+ "starts": "2027-01-01T05:00:00+00:00",
+ "pauses": [
+  [
+   "2027-01-02T00:00:00+00:00",
+   "2027-01-02T15:30:00+00:00"
+  ]
+ ],
+ "games_a_day": 3400,
+ "share": {
+  "lessons": 0.55,
+  "playstyles": 0.2,
+  "new_commanders": 0.2,
+  "rebuilds": 0.05
+ },
+ "decks_a_day": {
+  "new_commanders": 15,
+  "playstyles": 15
+ }
+}

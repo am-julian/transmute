@@ -1,0 +1,106 @@
+{
+ "fantasy": "Draw my second card, grow Julian, then attack and reanimate a value creature every turn.",
+ "fantasy_cards": [
+  "Trouble in Pairs",
+  "Spirited Companion",
+  "Luminous Broodmoth"
+ ],
+ "line": "Second-draw engine grows Julian, who recurs cheap ETB creatures, with bombs as the finish.",
+ "summary": "Repeatable draw effects trigger Julian's second-draw counter every turn, and that same drawing refills the hand. Each attack returns a cheap creature with an enters-the-battlefield effect, and evasion or combat protection keeps Julian connecting. As his power climbs, he returns bigger bombs like Resplendent Angel and overwhelms the table.",
+ "theme": null,
+ "steps": [
+  {
+   "label": "Draw a second card each turn",
+   "kind": "enabler",
+   "why": "Julian's counter triggers on the second draw, so repeatable draw grows his power and his reanimation range together.",
+   "need": "draw a second card every turn to grow Julian",
+   "example": "Trouble in Pairs",
+   "weight": 1.5,
+   "target": 12,
+   "match": {
+    "tags": [
+     "repeatable-pure-draw",
+     "draw-engine",
+     "repeatable-card-advantage",
+     "force-draw"
+    ],
+    "oracle": [
+     "draws their second card each turn",
+     "draw a card at the beginning of",
+     "whenever you attack, draw a card"
+    ],
+    "max_mv": 4
+   }
+  },
+  {
+   "label": "Cheap value creatures to recur",
+   "kind": "enabler",
+   "why": "Julian starts as a small creature, so cheap creatures with enters-the-battlefield value make every attack worth a free value body.",
+   "need": "have cheap enters-the-battlefield creatures to bring back",
+   "example": "Spirited Companion",
+   "weight": 1.2,
+   "target": 10,
+   "match": {
+    "tags": [],
+    "oracle": [
+     "when this creature enters",
+     "when spirited companion enters",
+     "enters the battlefield, draw",
+     "enters, draw a card"
+    ],
+    "type": "Creature",
+    "max_mv": 3
+   }
+  },
+  {
+   "label": "Connect and survive attacks",
+   "kind": "enabler",
+   "why": "The reanimation only triggers when Julian attacks, so he needs evasion or a way to survive combat.",
+   "need": "keep Julian attacking safely every turn",
+   "example": "Luminous Broodmoth",
+   "weight": 1.0,
+   "target": 6,
+   "match": {
+    "tags": [
+     "gives-flying",
+     "gives-unblockable",
+     "pseudo-fog",
+     "gives-indestructible"
+    ],
+    "oracle": [
+     "remove target attacking creature you control from combat",
+     "prevent all combat damage that would be dealt to attacking creatures you control",
+     "creatures you control without flying gain flying"
+    ],
+    "max_mv": 4
+   }
+  },
+  {
+   "label": "Return bombs with a huge Julian",
+   "kind": "payoff",
+   "why": "A grown Julian returns big finishers on each attack, so the table can't keep up with the value and the board.",
+   "need": "",
+   "example": "Resplendent Angel",
+   "weight": 1.0,
+   "target": 5,
+   "match": {
+    "tags": [],
+    "oracle": [],
+    "type": "Creature",
+    "min_mv": 5
+   }
+  }
+ ],
+ "avoid": [],
+ "dropped_tags": [
+  "sweeper"
+ ],
+ "dropped_cards": [],
+ "commander": "Julian Bashir, Frontier Doctor",
+ "lessons": [],
+ "drafted": "2026-12-17",
+ "model": "sonnet",
+ "playstyle": null,
+ "playstyle_label": null,
+ "source": "claude"
+}

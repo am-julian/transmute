@@ -1,0 +1,107 @@
+{
+ "fantasy": "Untap with six Goblins, tap Krenko, and watch the board double while Impact Tremors pings everyone.",
+ "fantasy_cards": [
+  "Impact Tremors",
+  "Goblin Chieftain",
+  "Hordeling Outburst"
+ ],
+ "line": "Cheap Goblin swarm doubled by Krenko, finished by creature-entering damage.",
+ "summary": "Play cheap Goblins early so Krenko's X starts high, and give him haste or a free turn to tap. Extra Goblin token makers push the count so each activation roughly doubles the board. Creature-entering damage effects and mass pump turn the flood of Goblins into lethal damage.",
+ "theme": "tokens",
+ "steps": [
+  {
+   "label": "Cheap Goblin bodies",
+   "kind": "enabler",
+   "why": "Every Goblin raises X, so cheap Goblins on turns 1-3 make Krenko's first tap huge.",
+   "need": "land cheap Goblins early to raise Krenko's X",
+   "example": "Goblin Matron",
+   "weight": 1.5,
+   "target": 14,
+   "match": {
+    "tags": [
+     "typal-goblin"
+    ],
+    "oracle": [],
+    "type": "Creature",
+    "max_mv": 3
+   }
+  },
+  {
+   "label": "Goblin token makers",
+   "kind": "enabler",
+   "why": "Spells that make Goblin tokens add to the Goblin count without needing creature slots.",
+   "need": "add more Goblin tokens to boost Krenko's count",
+   "example": "Hordeling Outburst",
+   "weight": 1.0,
+   "target": 6,
+   "match": {
+    "tags": [],
+    "oracle": [
+     "create three 1/1 red goblin creature tokens",
+     "create a 1/1 red goblin creature token",
+     "goblin creature token"
+    ],
+    "type_not": "Creature",
+    "max_mv": 4
+   }
+  },
+  {
+   "label": "Haste for Krenko",
+   "kind": "enabler",
+   "why": "Haste lets Krenko tap the turn he lands, before removal or sickness slows the snowball.",
+   "need": "let Krenko tap the turn he arrives",
+   "example": "Goblin Chieftain",
+   "weight": 0.9,
+   "target": 4,
+   "match": {
+    "tags": [
+     "gives-haste"
+    ],
+    "oracle": [],
+    "max_mv": 3
+   }
+  },
+  {
+   "label": "Ping them out with the swarm",
+   "kind": "payoff",
+   "why": "Each Goblin that enters deals damage or pumps the team, so Krenko's huge token batches end the game at once.",
+   "need": "",
+   "example": "Impact Tremors",
+   "weight": 1.2,
+   "target": 6,
+   "match": {
+    "tags": [
+     "impact-effect",
+     "power-boost-to-all"
+    ],
+    "oracle": [
+     "whenever a creature enters the battlefield under your control",
+     "whenever another creature enters the battlefield under your control",
+     "goblins you control get +"
+    ]
+   }
+  }
+ ],
+ "avoid": [
+  {
+   "label": "Expensive spells",
+   "why": "The deck needs to be fast and snowbally, so expensive cards clog the hand.",
+   "penalty": 1.0,
+   "match": {
+    "tags": [],
+    "oracle": [],
+    "type_not": "Land",
+    "min_mv": 6
+   }
+  }
+ ],
+ "dropped_tags": [],
+ "dropped_cards": [],
+ "commander": "Krenko, Mob Boss",
+ "lessons": [],
+ "drafted": "2026-12-17",
+ "model": "sonnet",
+ "playstyle": null,
+ "playstyle_label": null,
+ "source": "claude"
+}

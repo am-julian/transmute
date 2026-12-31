@@ -1,0 +1,118 @@
+{
+ "fantasy": "Tap three creatures, flip Craterhoof Behemoth off the top, and swing for lethal.",
+ "fantasy_cards": [
+  "Craterhoof Behemoth",
+  "Avenger of Zendikar"
+ ],
+ "line": "Cheat big creatures off the top, then overrun with fresh attackers.",
+ "summary": "Build a creature-dense library so Eladamri's top-of-library casting and reveal ability keep landing big creatures. Spare bodies pay Eladamri's tap cost, and haste or untap effects add attackers beyond the three tapped creatures. A hasty Craterhoof or another overrun, counting only untapped creatures that can attack, ends the game.",
+ "theme": "tokens",
+ "steps": [
+  {
+   "label": "Spare bodies for the tap cost",
+   "kind": "enabler",
+   "why": "Non-mana bodies pay Eladamri's two-creature tap cost without using up mana sources, and extra bodies stay home as attackers.",
+   "need": "have non-mana creatures to tap for Eladamri",
+   "example": "Scute Swarm",
+   "weight": 1.4,
+   "target": 10,
+   "match": {
+    "tags": [
+     "multiple-bodies",
+     "repeatable-creature-tokens"
+    ],
+    "oracle": [
+     "create a 1/1",
+     "create two 1/1"
+    ],
+    "type": "Creature",
+    "max_mv": 3
+   }
+  },
+  {
+   "label": "Extra attackers after tapping",
+   "kind": "enabler",
+   "why": "Haste, vigilance, or untap effects let freshly cheated creatures and the tapped fuel creatures attack.",
+   "need": "give new and tapped creatures a way to attack",
+   "example": "Thousand-Year Elixir",
+   "weight": 1.0,
+   "target": 4,
+   "match": {
+    "tags": [
+     "gives-haste",
+     "gives-vigilance",
+     "untapper-creature"
+    ],
+    "oracle": [],
+    "max_mv": 4
+   }
+  },
+  {
+   "label": "Cheat big creatures into play",
+   "kind": "payoff",
+   "why": "Eladamri puts the revealed creature onto the battlefield for free, so the best targets are the biggest creatures with enters effects.",
+   "need": "",
+   "example": "Avenger of Zendikar",
+   "weight": 1.3,
+   "target": 10,
+   "match": {
+    "tags": [
+     "titan-trigger",
+     "enters-in-company"
+    ],
+    "oracle": [
+     "enters"
+    ],
+    "type": "Creature",
+    "min_mv": 5
+   }
+  },
+  {
+   "label": "Craterhoof the table",
+   "kind": "payoff",
+   "why": "A mass pump finishes the game once the untapped, non-summoning-sick creatures swing, and a hasty Craterhoof pumps itself too.",
+   "need": "",
+   "example": "Craterhoof Behemoth",
+   "weight": 1.0,
+   "target": 3,
+   "match": {
+    "tags": [
+     "overrun",
+     "power-boost-to-all"
+    ],
+    "oracle": [
+     "gain trample and get +x/+x",
+     "creatures you control get +x/+x",
+     "creatures you control get +"
+    ]
+   }
+  }
+ ],
+ "avoid": [
+  {
+   "label": "Expensive noncreature spells",
+   "why": "Noncreature cards on top are dead to Eladamri's cast and reveal abilities, and expensive ones are hard to cast.",
+   "penalty": 0.8,
+   "match": {
+    "tags": [],
+    "oracle": [],
+    "type_not": "Creature",
+    "min_mv": 6
+   }
+  }
+ ],
+ "dropped_tags": [],
+ "dropped_cards": [],
+ "review": [
+  "The finish counts tap fuel that can't attack. Eladamri's ability taps Eladamri plus two other creatures as a cost, so those three can't attack, and creatures cast or put in this turn are summoning sick unless they have haste. Craterhoof's X counts them, but only the other untapped creatures that have been under your control since the turn began (plus Craterhoof itself, which has haste) deal the damage, so add a step for extra non-tapped attackers or haste/vigilance enablers and don't count the tapped bodies as damage.",
+  "The 'Craterhoof the table' matcher text doesn't match its own example. Craterhoof Behemoth reads 'creatures you control gain trample and get +X/+X', which contains neither 'creatures you control get +' nor 'gain trample and haste', so the oracle filters would miss it. Rely on the overrun tags, or use phrases like 'gain trample and get +X/+X' and 'creatures you control get +X/+X'.",
+  "The 'Cheap bodies' step makes the same creatures do two jobs. Mana creatures such as Llanowar Elves are described as both tap fuel and mana, but each can only tap once, so tapping two for Eladamri's cost means they can't produce the {G} for the activation (or mana to cast from the top). Require extra mana sources or non-mana bodies for fuel, and note that Eladamri needs to have been on the battlefield since the turn began to use its {T} cost."
+ ],
+ "commander": "Eladamri, Korvecdal",
+ "lessons": [],
+ "drafted": "2026-12-19",
+ "model": "sonnet",
+ "playstyle": null,
+ "playstyle_label": null,
+ "source": "claude"
+}

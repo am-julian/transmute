@@ -1,0 +1,151 @@
+{
+ "fantasy": "Suit up Light-Paws with free Auras and one-shot a player by turn five.",
+ "fantasy_cards": [
+  "Ethereal Armor",
+  "All That Glitters",
+  "Battle Mastery"
+ ],
+ "line": "Aura Voltron: every cast Aura fetches a second one free.",
+ "summary": "Land Light-Paws early, then cast cheap Auras that each pull another from the library onto her. Protection and flying keep her alive and connecting, while scaling power and double strike reach 21 commander damage.",
+ "theme": null,
+ "steps": [
+  {
+   "label": "Keep Auras flowing",
+   "kind": "enabler",
+   "why": "Each cast Aura is another free search, so we must never run out.",
+   "need": "keep casting Auras by drawing, finding and discounting them",
+   "example": "Sram, Senior Edificer",
+   "weight": 1.2,
+   "target": 8,
+   "match": {
+    "tags": [],
+    "oracle": [
+     "whenever you cast an aura spell",
+     "whenever you cast an aura, equipment",
+     "whenever you cast an enchantment spell, you may draw",
+     "whenever you cast an enchantment spell, draw",
+     "aura spells you cast cost",
+     "enchantment spells you cast cost",
+     "aura and equipment spells you cast cost",
+     "search your library for an aura",
+     "for an aura card",
+     "for an aura or equipment card",
+     "for an enchantment card",
+     "return target aura card",
+     "aura card from your graveyard",
+     "enchantment card from your graveyard",
+     "return all aura",
+     "when this aura enters, draw a card"
+    ],
+    "max_mv": 4
+   }
+  },
+  {
+   "label": "Shield and slip through",
+   "kind": "enabler",
+   "why": "Light-Paws must survive removal and get past blockers to deal commander damage.",
+   "need": "protect Light-Paws and get her past blockers with Auras",
+   "example": "Spirit Mantle",
+   "weight": 1.3,
+   "target": 14,
+   "match": {
+    "tags": [
+     "protects-creature",
+     "gives-protection",
+     "gives-hexproof",
+     "gives-indestructible",
+     "gives-flying",
+     "gives-unblockable"
+    ],
+    "oracle": [
+     "has flying",
+     "and flying",
+     "protection from",
+     "has hexproof",
+     "has indestructible",
+     "umbra armor",
+     "can't be blocked",
+     "has lifelink",
+     "has vigilance",
+     "return this aura to its owner's hand"
+    ],
+    "type": "Aura",
+    "max_mv": 3
+   }
+  },
+  {
+   "label": "Swing for 21 commander damage",
+   "kind": "payoff",
+   "why": "Stacked power boosts and double strike turn a 2/2 Fox into a one-hit kill.",
+   "need": "",
+   "example": "Battle Mastery",
+   "weight": 1.5,
+   "target": 13,
+   "match": {
+    "tags": [
+     "gives-double-strike"
+    ],
+    "oracle": [
+     "enchanted creature gets +",
+     "enchanted creature has double strike",
+     "enchanted creature has first strike",
+     "gets +1/+1 for each",
+     "gets +2/+2 for each"
+    ],
+    "type": "Aura",
+    "max_mv": 4
+   }
+  }
+ ],
+ "avoid": [
+  {
+   "label": "Lockdown Auras",
+   "why": "Auras meant for opponents' creatures do nothing when fetched onto Light-Paws.",
+   "penalty": 1.2,
+   "match": {
+    "tags": [
+     "pacifism"
+    ],
+    "oracle": [
+     "enchanted creature can't attack",
+     "enchanted creature loses all abilities",
+     "enchanted creature doesn't untap"
+    ],
+    "type": "Aura"
+   }
+  },
+  {
+   "label": "Expensive Auras",
+   "why": "Costly Auras slow the chain and delay the kill.",
+   "penalty": 0.8,
+   "match": {
+    "tags": [],
+    "oracle": [],
+    "type": "Aura",
+    "min_mv": 5
+   }
+  }
+ ],
+ "dropped_tags": [],
+ "dropped_cards": [],
+ "review": [
+  "\"Keep Auras flowing\" matches \"whenever you cast an enchantment spell\" on its own, which admits cards like Hallowed Haunting that make tokens but neither draw cards nor save mana. Require the trigger to draw a card (as Mesa Enchantress does), and keep the Aura cast-draw and cost-reduction matches.",
+  "Step \"Keep Auras flowing\" matches only 11 playable cards in these colors, for a target of 8: the builder needs at least 16 to choose from. Widen it: match on \"type\" or \"types\" alone when the step is about a card type, drop tags the step does not need, or use short phrases in current Oracle wording.",
+  "Step \"Shield and slip through\" matches only 22 playable cards in these colors, for a target of 14: the builder needs at least 28 to choose from. Widen it: match on \"type\" or \"types\" alone when the step is about a card type, drop tags the step does not need, or use short phrases in current Oracle wording.",
+  "Step \"Swing for 21 commander damage\" matches only 15 playable cards in these colors, for a target of 13: the builder needs at least 26 to choose from. Widen it: match on \"type\" or \"types\" alone when the step is about a card type, drop tags the step does not need, or use short phrases in current Oracle wording."
+ ],
+ "counts": [
+  "mana value",
+  "Aura cards"
+ ],
+ "counts_missed": [],
+ "combos": [],
+ "commander": "Light-Paws, Emperor's Voice",
+ "lessons": [],
+ "drafted": "2026-12-21",
+ "model": "sonnet",
+ "playstyle": null,
+ "playstyle_label": null,
+ "source": "claude",
+ "posture": "voltron"
+}
