@@ -10,7 +10,7 @@
 
 This is a side project. By day I lead product, and [amjulian.com](https://amjulian.com) has that work. Transmute is where I build with AI and test whether it works.
 
-An AI helps build every deck, so the real question is whether they are any good. This repo is mostly about answering that: **11,478 simulated games, with the misses reported next to the wins.**
+An AI helps build every deck, so the real question is whether they are any good. This repo is mostly about answering that: **12,141 simulated games, with the misses reported next to the wins.**
 
 I set the goals, the rules and the pass marks. Claude Code wrote most of the code. The reasoning is in [docs/decisions.md](docs/decisions.md) and [docs/product.md](docs/product.md).
 
@@ -24,24 +24,23 @@ The lab is also why I contribute to [phase](https://github.com/phase-rs/phase), 
 
 ## The evals
 
-Snapshot of December 31, 2026, 00:03 UTC. An even share of wins is 25%. Ranges are 95% unless noted. Methods, sources and limits: [docs/evals.md](docs/evals.md).
+Snapshot of December 31, 2026, 13:18 UTC. The lab was still playing. An even share of wins is 25%. Ranges are 95% unless noted. Methods, sources and limits: [docs/evals.md](docs/evals.md).
 
 | Question | Test | Result | What it can't tell you |
 |---|---|---|---|
-| Are the decks as good as a precon? | 566 commanders, against 50 fixed precons | **192 are, at 90% confidence.** 71 fell short and about 300 are still being tested. Best guess for the true number: about 261 | Forge's AI plays every seat, not people |
+| Are the decks as good as a precon? | 598 commanders, against 50 fixed precons | **205 are, at 90% confidence.** 72 fell short and 321 are still being tested. Best guess for the true number: about 278 | Forge's AI plays every seat, not people |
+| Does 90% confidence hold up? | 93 commanders that passed and played on, judged only by the later games | **Yes:** about 93% were as good as a precon (86 to 99%, a 90% range) | 115 more stopped playing when they passed |
 | Do they beat a simple baseline? | 20 commanders, each also built from just the most-played cards | **Yes: ours won 29% of games, theirs 8%** (gap 21 points, 16 to 27). 7 of ours reached the bar, 0 of theirs | Only 20 commanders |
 | Is the test itself fair? | 299 pairs of games with the same deck on both sides | **Yes:** a 1.3-point gap, where luck alone allows ±6.5 | Smaller biases could hide inside that range |
 | Does the AI judge agree with a person? | 44 card choices I labelled without seeing its answers | **38 of 44 (86%, range 73 to 94%)** | One person, one set of cards |
-| Does my deck score predict wins? | 50 precons, the 30% of the score that needs no plan | **No.** Correlation 0.08 (-0.20 to 0.35) | The other 70% was never tested across decks |
+| Does my deck score predict wins? | 50 precons, the 30% of the score that needs no plan | **No.** Correlation 0.08 (-0.20 to 0.35) | Our own 571 decks all score 96 to 100, too alike to test the rest |
+| Can Claude tell a strong deck before it plays? | 571 new decks, each rated before its first game | **It ranks them well:** the strong deck was rated higher 88% of the time (83 to 92%). **Its percentages are too high:** 69% on average, against about 50% by the games | Whether it judges the list, or just knows which commanders are good |
+| Does building differently win more? | Three ways, about 180 new decks each: as today, more card draw, bigger creatures | **No clear winner:** 25.1%, 24.3% and 26.3% of games won | Gaps under about 5 points. The AI also plays card draw badly |
 | Do people and the score agree? | Blind ratings of my own decks | **Not on upgrades:** 0.11 and 0.09 on two sets of 5. On 12 free decks: 0.54 | One rater, tiny samples |
 
 **What the misses changed.** The score still picks cards within one deck, where it helps. It no longer appears on any page, because it isn't a power level. The pages show an estimated bracket (Wizards' own 1 to 5 scale) instead.
 
-### Due December 31, 2026
-
-> **Results go here.** Two tests, both written down before their first game and both scored on this date:
-> - **Three ways to build:** today's builder, more card draw, or bigger creatures. The rules are in [sim/SPLIT.md](sim/SPLIT.md).
-> - **Blind predictions:** Claude guessed each new deck's chances from the list alone, before it played.
+The deck ratings and the three ways had their rules written down before the first game, with December 31 as the end.
 
 Next, from January 2027: which deckbuilding lessons help, with each commander built twice from opposite random halves of the list ([sim/LESSON-TESTS.md](sim/LESSON-TESTS.md)).
 

@@ -1,0 +1,572 @@
+commander,claude_chance_before_play_pct,chance_after_games_pct,games
+High Perfect Morcant,93,38,90
+"Lathiel, the Bounteous Dawn",92,99,25
+"Lathliss, Dragon Queen",90,97,47
+"Giada, Font of Hope",90,99,15
+Edgar Markov,90,99,31
+"Voja, Jaws of the Conclave",90,95,18
+"Odric, Lunarch Marshal",90,100,15
+"Ikra Shidiqi, the Usurper",90,97,28
+"Obuun, Mul Daya Ancestor",88,97,53
+Kwia Vigorbloom,88,98,17
+"Miirym, Sentinel Wyrm",88,97,15
+"Lightning, Army of One",88,97,61
+"Gluntch, the Bestower",88,22,53
+"Myrel, Shield of Argive",88,95,15
+"Krenko, Mob Boss",88,20,24
+"Goreclaw, Terror of Qal Sisma",88,95,31
+Hakbal of the Surging Soul,88,98,44
+"Kyler, Sigardian Emissary",88,93,24
+"Ruric Thar, the Unbowed",88,98,59
+"Atarka, World Render",88,98,48
+"Raggadragga, Goreguts Boss",88,95,44
+"Sigarda, Font of Blessings",88,100,21
+"Xenagos, God of Revels",88,20,17
+"Tifa, Martial Artist",88,94,15
+Shalai and Hallar,88,94,35
+"Jetmir, Nexus of Revels",88,99,21
+"Zimone, Paradox Sculptor",88,95,15
+"Bruse Tarl, Boorish Herder",88,98,21
+Amalia Benavides Aguirre,87,98,15
+"Betor, Kin to All",86,97,15
+Hope Estheim,86,96,17
+"Chishiro, the Shattered Blade",86,40,109
+"Jinnie Fay, Jetmir's Second",86,97,78
+"Sheoldred, the Apocalypse",86,100,15
+"Lathril, Blade of the Elves",86,93,287
+"Caesar, Legion's Emperor",86,15,15
+"Eshki, Temur's Roar",86,97,15
+"Baylen, the Haymaker",86,21,18
+"Arahbo, Roar of the World",86,32,66
+"Azusa, Lost but Seeking",86,96,168
+"Gishath, Sun's Avatar",86,99,22
+"Worf, Defiant Commander",86,29,64
+"Kudo, King Among Bears",86,18,15
+"Winota, Joiner of Forces",86,99,25
+Karlov of the Ghost Council,86,97,21
+"Ekthi, Contaminator Priest",86,26,37
+"Ganax, Astral Hunter",86,92,209
+"Greensleeves, Maro-Sorcerer",86,99,28
+"Sorin of House Markov // Sorin, Ravenous Neonate",86,63,65
+"Arabella, Abandoned Doll",85,100,60
+"Omnath, Locus of Creation",85,94,78
+"Zhulodok, Void Gorger",85,95,36
+"Heliod, Sun-Crowned",85,98,45
+"Bristly Bill, Spine Sower",85,38,108
+"Sythis, Harvest's Hand",85,99,24
+"Dihada, Binder of Wills",85,99,15
+"Varina, Lich Queen",85,93,157
+"Dina, Soul Steeper",85,99,33
+"Wolverine, Best There Is",85,21,22
+"Selvala, Heart of the Wilds",85,29,46
+"Maralen, Fae Ascendant",85,26,37
+"Aragorn, Hornburg Hero",85,94,27
+The Swarmlord,84,35,81
+"Urza, Chief Artificer",84,95,28
+"Astarion, the Decadent",84,96,15
+"Brudiclad, Telchor Engineer",84,95,94
+"Pako, Arcane Retriever",84,95,36
+"Rin and Seri, Inseparable",84,28,44
+"Kinnan, Bonder Prodigy",84,8,15
+"Marwyn, the Nurturer",84,23,26
+"Talion, the Kindly Lord",84,26,45
+"Jin Sakai, Ghost of Tsushima",84,94,91
+"Bright-Palm, Soul Awakener",84,94,56
+"Loot, Exuberant Explorer",84,93,63
+"Licia, Sanguine Tribune",84,93,50
+"Merry, Warden of Isengard",84,33,70
+"Syr Gwyn, Hero of Ashvale",83,41,120
+"Koma, Cosmos Serpent",83,21,30
+"Nahiri, Forged in Fury",83,21,24
+Kynaios and Tiro of Meletis,83,94,25
+"Ojer Axonil, Deepest Might // Temple of Power",83,98,15
+"Oloro, Ageless Ascetic",83,98,15
+The Unbeatable Squirrel Girl,83,11,15
+"Yuna, Grand Summoner",83,98,55
+"Animar, Soul of Elements",83,100,15
+"Karlach, Fury of Avernus",83,99,15
+"Isshin, Two Heavens as One",83,26,46
+"Atraxa, Grand Unifier",82,100,15
+"Alela, Artful Provocateur",82,96,38
+"Millicent, Restless Revenant",82,97,32
+"Kratos, Stoic Father",82,11,15
+Tymna the Weaver,82,97,15
+"Neyali, Suns' Vanguard",82,94,275
+"Golbez, Crystal Collector",82,23,29
+"Brago, King Eternal",82,99,32
+"Imoti, Celebrant of Bounty",82,94,26
+Ellivere of the Wild Court,82,100,15
+"Ezuri, Claw of Progress",82,94,338
+"Toph, Earthbending Master",82,95,54
+"Treebeard, Gracious Host",82,96,15
+"Aurelia, the Law Above",82,97,21
+"Choco, Seeker of Paradise",81,17,15
+The Borg Queen,81,43,150
+"Arcades, the Strategist",81,93,17
+"Henzie ""Toolbox"" Torre",80,17,15
+"Cloud, Ex-SOLDIER",80,17,15
+Inquisitor Greyfax,80,98,17
+Maelstrom Wanderer,80,95,69
+"Minsc & Boo, Timeless Heroes",80,92,75
+Felothar the Steadfast,80,6,15
+"Lumra, Bellow of the Woods",80,95,18
+"Kastral, the Windcrested",80,95,15
+"Saheeli, Radiant Creator",80,18,15
+"The Gitrog, Ravenous Ride",80,37,92
+"Aragorn, King of Gondor",80,20,25
+"Omnath, Locus of Rage",80,99,121
+"Ghired, Conclave Exile",80,34,80
+Thalia and The Gitrog Monster,80,13,15
+"Katara, the Fearless",80,94,39
+"Otharri, Suns' Glory",80,100,15
+Rhys the Redeemed,80,21,35
+Teysa Karlov,80,97,25
+"Mirko, Obsessive Theorist",80,94,15
+"Satya, Aetherflux Genius",80,97,48
+The Jolly Balloon Man,80,18,15
+Ghoulcaller Gisa,80,19,16
+"Ayula, Queen Among Bears",80,18,15
+"Éowyn, Shieldmaiden",80,42,135
+Sidar Jabari of Zhalfir,80,93,15
+"Doran, Besieged by Time",80,97,41
+Ureni of the Unwritten,80,97,35
+"Tovolar, Dire Overlord // Tovolar, the Midnight Scourge",80,25,42
+"Ghalta, Primal Hunger",80,21,28
+"Blech, Loafing Pest",80,97,15
+"Valgavoth, Harrower of Souls",80,93,138
+"Jodah, the Unifier",80,96,20
+"Pantlaza, Sun-Favored",80,95,42
+"Galadriel, Elven-Queen",80,20,26
+The Ur-Dragon,80,94,35
+"Kasla, the Broken Halo",80,94,39
+"Gev, Scaled Scorch",80,19,26
+Tiamat,80,95,35
+"Morophon, the Boundless",80,98,22
+Bruenor Battlehammer,80,26,48
+"Cloud, Planet's Champion",80,30,52
+Miles Morales // Ultimate Spider-Man,80,20,17
+"Omnath, Locus of the Roil",80,97,35
+"Ognis, the Dragon's Lash",80,19,22
+"Rev, Tithe Extractor",80,38,113
+Rashmi and Ragavan,80,10,15
+"Saheeli, the Gifted",80,18,15
+Aerith Gainsborough,80,97,15
+"Strefan, Maurer Progenitor",79,98,26
+"Liesa, Shroud of Dusk",79,11,15
+The Wise Mothman,79,23,38
+"Emmara, Soul of the Accord",79,38,97
+"Zinnia, Valley's Voice",79,23,35
+"Davros, Dalek Creator",78,46,169
+"Chatterfang, Squirrel General",78,94,86
+"Felothar, Dawn of the Abzan",78,16,21
+"Arna Kennerüd, Skycaptain",77,96,63
+Queen Marchesa,77,7,15
+"Captain America, First Avenger",77,21,28
+"T'Challa, the Black Panther",77,97,39
+"Magda, Brazen Outlaw",77,97,60
+Saskia the Unyielding,77,100,60
+"Vihaan, Goldwaker",77,23,28
+"Vren, the Relentless",77,95,25
+"Mendicant Core, Guidelight",77,32,69
+Tifa Lockhart,77,28,45
+"Kumena, Tyrant of Orazca",77,11,15
+Eriette of the Charmed Apple,77,17,17
+"Ardenn, Intrepid Archaeologist",77,10,15
+"Ishai, Ojutai Dragonspeaker",77,51,255
+"Kardur, Doomscourge",77,95,120
+"Leonardo, the Balance",77,97,23
+Disa the Restless,77,97,108
+"Helga, Skittish Seer",77,96,34
+"Elesh Norn, Mother of Machines",77,96,47
+"Yusri, Fortune's Flame",77,14,15
+"Olivia, Opulent Outlaw",77,14,26
+"Toxrill, the Corrosive",77,98,15
+"Tannuk, Steadfast Second",77,20,20
+"Sokka, Tenacious Tactician",77,22,24
+"Aloy, Savior of Meridian",77,94,241
+"Trostani, Selesnya's Voice",77,94,25
+"Nelly Borca, Impulsive Accuser",77,97,36
+"Elenda, the Dusk Rose",77,93,131
+"Toph, the First Metalbender",77,11,15
+"Vraska, Soul of Stone",77,30,52
+"Kiora, Sovereign of the Deep",77,84,255
+"Myrkul, Lord of Bones",77,21,28
+"Jean-Luc Picard, Luminary",77,98,48
+"Brimaz, Blight of Oreskos",77,27,51
+"Yoshimaru, Ever Faithful",77,22,22
+Zurgo Stormrender,77,94,28
+The Great Goblin,77,9,15
+"Zaxara, the Exemplary",77,26,36
+"Finneas, Ace Archer",77,20,15
+"Elas il-Kor, Sadistic Pilgrim",77,18,17
+Norin the Wary,77,24,48
+"Dogmeat, Ever Loyal",77,4,15
+Beorn the Fierce,77,95,91
+"Massacre Girl, Known Killer",77,39,99
+"Ygra, Eater of All",77,5,15
+Tuvasa the Sunlit,77,45,163
+"Alexios, Deimos of Kosmos",77,98,15
+"Gargos, Vicious Watcher",77,99,15
+Jared Carthalion,77,36,85
+"Athreos, God of Passage",77,96,78
+Marneus Calgar,77,94,72
+"Kambal, Profiteering Mayor",77,100,15
+"Syr Konrad, the Grim",77,92,138
+"Najeela, the Blade-Blossom",77,97,50
+"Thranduil, the Elvenking",77,18,30
+Hazel of the Rootbloom,77,22,23
+"Galadriel, Light of Valinor",77,27,38
+"Ixhel, Scion of Atraxa",77,20,18
+"Ob Nixilis, Captive Kingpin",77,96,45
+"Firkraag, Cunning Instigator",77,97,26
+"Ghyrson Starn, Kelermorph",77,21,25
+"Fynn, the Fangbearer",77,5,15
+"Temmet, Naktamun's Will",77,96,15
+"Volo, Guide to Monsters",77,12,15
+"Be'lakor, the Dark Master",77,94,132
+"Raph & Mikey, Troublemakers",77,95,15
+"Breena, the Demagogue",77,95,48
+Felix Five-Boots,77,25,45
+"Marisi, Breaker of the Coil",77,98,41
+"Raffine, Scheming Seer",77,20,21
+Sliver Overlord,77,27,48
+"Valduk, Keeper of the Flame",77,92,22
+"Karn, Legacy Reforged",77,39,111
+"Gonti, Night Minister",77,13,15
+"Sephara, Sky's Blade",77,99,15
+"Garnet, Princess of Alexandria",77,98,21
+"Tannuk, Memorial Ensign",77,96,119
+"Black Panther, Wakandan King",77,14,28
+Mr. Foxglove,77,97,22
+"Oviya, Automech Artisan",77,14,18
+"Vito, Thorn of the Dusk Rose",77,98,15
+Invisible Woman,77,26,49
+"Akiri, Line-Slinger",77,91,35
+Tor Wauki the Younger,77,87,21
+"Indominus Rex, Alpha",76,42,138
+"Tidus, Yuna's Guardian",76,18,17
+"Yawgmoth, Thran Physician",76,18,15
+"Mr. House, President and CEO",76,51,368
+"Liberty Prime, Recharged",76,20,25
+Laughing Jasper Flint,76,94,15
+The Thirteenth Doctor,76,17,15
+"Phylath, World Sculptor",76,10,15
+"Smaug, Wicked Worm",76,27,56
+"Bello, Bard of the Brambles",75,35,72
+"Adrix and Nev, Twincasters",75,5,15
+"Winter, Cynical Opportunist",75,94,19
+"Zimone, Infinite Analyst",75,5,15
+"Captain America, Team Leader",75,94,28
+"Clavileño, First of the Blessed",74,49,236
+"Galea, Kindler of Hope",74,20,23
+Gisa and Geralf,74,30,52
+"Vrondiss, Rage of Ancients",74,40,119
+"Szarel, Genesis Shepherd",74,36,102
+"Hashaton, Scarab's Fist",74,93,341
+"Rocco, Cabaretti Caterer",74,22,23
+Vivi Ornitier,74,24,37
+Sliver Hivelord,74,94,35
+"Bumi, Unleashed",74,19,16
+Captain N'ghathrod,73,24,60
+"Sephiroth, Fabled SOLDIER // Sephiroth, One-Winged Angel",73,99,65
+Cosmic Spider-Man,73,98,15
+"Prossh, Skyraider of Kher",73,11,15
+"Baba Lysaga, Night Witch",73,18,16
+"Tegwyll, Duke of Splendor",73,17,16
+"Braids, Arisen Nightmare",73,97,28
+"Light-Paws, Emperor's Voice",73,52,351
+Ratadrabik of Urborg,73,19,20
+"Vishgraz, the Doomhive",73,18,15
+"Okaun, Eye of Chaos",73,94,188
+"Karumonix, the Rat King",73,37,91
+The First Sliver,73,94,42
+"Sisay, Weatherlight Captain",73,94,147
+"Wyleth, Soul of Steel",73,19,15
+"Ashaya, Soul of the Wild",73,33,66
+"Kykar, Wind's Fury",72,95,88
+"Ayara, First of Locthwain",72,10,15
+"Queza, Augur of Agonies",72,94,170
+Sefris of the Hidden Ways,72,94,24
+The Lord of Pain,72,32,70
+"Aminatou, the Fateshifter",72,26,43
+"Aang, at the Crossroads // Aang, Destined Savior",72,26,41
+"Breya, Etherium Shaper",71,18,16
+"Rendmaw, Creaking Nest",71,93,104
+Shroofus Sproutsire,71,92,49
+"Kozilek, the Great Distortion",71,12,15
+Sonic the Hedgehog,71,10,15
+Mister Fantastic,71,21,26
+"Sai, Master Thopterist",71,16,25
+"Shilgengar, Sire of Famine",71,40,120
+Ranar the Ever-Watchful,71,27,46
+"Wilhelt, the Rotcleaver",71,19,15
+Lord Windgrace,71,21,23
+"K'rrik, Son of Yawgmoth",71,13,15
+"Kona, Rescue Beastie",71,14,15
+Marrow-Gnawer,71,20,16
+"Thorin, King of Durin's Folk",71,94,39
+"Chulane, Teller of Tales",71,17,19
+Abaddon the Despoiler,71,21,23
+"Killian, Decisive Mentor",71,95,54
+"Kotis, the Fangkeeper",71,5,15
+"Arixmethes, Slumbering Isle",71,13,15
+"Witherbloom, the Balancer",71,11,15
+"Ulalek, Fused Atrocity",71,8,15
+"Ultron, Artificial Malevolence",71,23,32
+"Urza, Lord Protector",71,22,38
+"Xira, the Golden Sting",71,30,24
+"Prosper, Tome-Bound",70,24,50
+"Alela, Cunning Conqueror",70,19,15
+"Sidisi, Brood Tyrant",70,49,195
+Nalia de'Arnise,70,95,84
+"Jolene, the Plunder Queen",70,19,22
+"Niv-Mizzet, Ghost Counsel",70,95,35
+"Faldorn, Dread Wolf Herald",69,26,60
+"Ragost, Deft Gastronaut",69,20,19
+"Tatyova, Benthic Druid",69,19,23
+"Zimone, Mystery Unraveler",69,93,147
+The Wandering Minstrel,69,27,51
+The Necrobloom,69,10,15
+"Y'shtola, Night's Blessed",69,96,15
+"Szarekh, the Silent King",69,20,15
+"Isperia, Supreme Judge",69,96,32
+"Glarb, Calamity's Augur",69,96,158
+"Marchesa, the Black Rose",69,25,37
+Go-Shintai of Life's Origin,69,20,19
+"Wick, the Whorled Mind",69,9,15
+Fire Lord Zuko,69,20,18
+"Solphim, Mayhem Dominus",69,93,129
+"Yuriko, the Tiger's Shadow",69,35,66
+"Kamiz, Obscura Oculus",69,27,47
+"Balan, Wandering Knight",69,98,15
+Zo-Zu the Punisher,69,93,21
+"Kolodin, Triumph Caster",69,7,15
+"Slicer, Hired Muscle // Slicer, High-Speed Antagonist",68,11,15
+"Rocco, Street Chef",68,22,36
+"Tivit, Seller of Secrets",68,93,80
+"Teval, the Balanced Scale",68,96,38
+"Auntie Ool, Cursewretch",68,15,15
+"Shiko and Narset, Unified",68,27,44
+"Vazi, Keen Negotiator",68,9,15
+"Graaz, Unstoppable Juggernaut",68,29,51
+"Toggo, Goblin Weaponsmith",68,11,15
+"Valgavoth, Terror Eater",68,98,60
+"Teval, Arbiter of Virtue",68,95,130
+"The Reaper, King No More",67,17,15
+"Morska, Undersea Sleuth",66,8,60
+"Zur, Eternal Schemer",66,96,150
+"Ghave, Guru of Spores",66,7,60
+"Yidris, Maelstrom Wielder",66,31,57
+"Ziatora, the Incinerator",66,24,29
+"Sam, Loyal Attendant",66,14,23
+Zimone and Dina,66,94,107
+"Homer, the Hermit",66,22,24
+"Brenard, Ginger Sculptor",66,8,15
+"Urza, Lord High Artificer",66,16,27
+The Gitrog Monster,66,40,119
+"Karador, Ghost Chieftain",66,26,39
+"Kelsien, the Plague",66,33,25
+"Osgir, the Reconstructor",66,7,15
+Nine-Fingers Keene,66,17,17
+"Burakos, Party Leader",66,19,16
+"Slimefoot, the Stowaway",66,12,15
+"Yarok, the Desecrated",66,24,37
+"Kaust, Eyes of the Glade",66,93,53
+"Sauron, Lord of the Rings",66,10,15
+Slimefoot and Squee,66,95,31
+"Kellan, the Kid",66,14,24
+"Anti-Venom, Horrifying Healer",66,19,15
+"Ovika, Enigma Goliath",66,37,86
+"Baeloth Barrityl, Entertainer",66,19,19
+"Roxanne, Starfall Savant",66,20,15
+Hylda of the Icy Crown,66,95,34
+"Nicol Bolas, the Ravager // Nicol Bolas, the Arisen",66,99,54
+"Juri, Master of the Revue",66,22,29
+"Betor, Ancestor's Voice",66,94,37
+"Tatsunari, Toad Rider",66,3,15
+Zurgo Helmsmasher,66,97,72
+"Ashling, the Limitless",66,94,280
+"Nethroi, Apex of Death",66,96,60
+Meren of Clan Nel Toth,66,60,347
+The Mycotyrant,66,9,15
+"Elsha, Threefold Master",66,3,15
+Sliver Gravemother,66,20,43
+"Veyran, Voice of Duality",66,24,32
+Yurlok of Scorch Thrash,66,23,31
+"Anowon, the Ruin Thief",66,19,25
+"Kadena, Slinking Sorcerer",66,6,15
+"Umbris, Fear Manifest",66,7,15
+"Rograkh, Son of Rohgahh",66,19,18
+"Jon Irenicus, Shattered One",66,19,16
+"Obeka, Splitter of Seconds",66,7,15
+Dr. Eggman,66,19,23
+"Sméagol, Helpful Guide",66,15,34
+Heroes in a Half Shell,66,97,28
+Smaug the Magnificent,66,30,51
+The Goose Mother,66,13,18
+"Braids, Conjurer Adept",66,26,43
+Gwen Stacy // Ghost-Spider,66,95,49
+Elesh Norn // The Argent Etchings,66,18,20
+"Megatron, Tyrant // Megatron, Destructive Force",66,11,15
+"Michelangelo, the Heart",66,7,15
+"Gwenom, Remorseless",66,97,28
+"Narci, Fable Singer",66,95,70
+"Gut, True Soul Zealot",66,21,21
+The Locust God,64,7,15
+"Niv-Mizzet, Parun",64,95,25
+Satoru Umezawa,64,11,15
+"Rakdos, Lord of Riots",64,98,15
+"Gonti, Canny Acquisitor",64,11,15
+"Skullbriar, the Walking Grave",64,71,401
+"Omnath, Locus of the Void",64,28,46
+Edward Kenway,63,36,97
+"Coram, the Undertaker",63,54,330
+"Shelob, Child of Ungoliant",63,31,55
+"Aragorn, the Uniter",62,29,56
+"Xyris, the Writhing Storm",62,95,15
+"Don Andres, the Renegade",62,28,44
+"Rootha, Mastering the Moment",62,19,15
+"Saruman, the White Hand",62,19,16
+"Dina, Essence Brewer",62,19,16
+The Tenth Doctor,62,10,15
+"Sauron, the Dark Lord",62,10,15
+"Silverquill, the Disputant",62,44,192
+"Narset, Enlightened Exile",62,34,84
+"Derevi, Empyrial Tactician",62,18,17
+"Greasefang, Okiba Boss",62,8,15
+"Bilbo, Birthday Celebrant",62,99,61
+"Tinybones, Bauble Burglar",62,30,53
+Admiral Beckett Brass,62,20,21
+"Stangg, Echo Warrior",62,41,139
+Asmoranomardicadaistinaculdacar,62,18,16
+"Ukkima, Stalking Shadow",61,18,15
+Shadow the Hedgehog,60,5,15
+"Phenax, God of Deception",60,18,31
+"Omnath, Locus of Mana",60,4,15
+Smaug the Impenetrable,60,20,15
+Imotekh the Stormlord,60,19,31
+"Terra, Herald of Hope",60,19,26
+Reaper King,60,44,151
+"Minn, Wily Illusionist",60,28,48
+"Anzrag, the Quake-Mole",60,20,25
+"Tayam, Luminous Enigma",60,11,15
+"Urtet, Remnant of Memnarch",60,26,39
+The Mindskinner,60,6,15
+"Kuja, Genome Sorcerer // Trance Kuja, Fate Defied",60,93,50
+"Hapatra, Vizier of Poisons",60,4,15
+Dr. Madison Li,60,16,17
+"Bria, Riptide Rogue",60,19,17
+"Celes, Rune Knight",60,18,19
+Marina Vendrell,60,13,15
+"Jan Jansen, Chaos Crafter",60,17,16
+Ms. Bumbleflower,58,92,35
+The Infamous Cruelclaw,58,25,37
+"Kilo, Apogee Mind",57,20,20
+"Kathril, Aspect Warper",57,29,56
+"Anikthea, Hand of Erebos",57,20,16
+"Azlask, the Swelling Scourge",57,20,15
+"Niko, Light of Hope",57,11,15
+"Judith, Carnage Connoisseur",57,28,46
+"Imodane, the Pyrohammer",57,95,15
+Goro-Goro and Satoru,57,21,23
+Kaalia of the Vast,57,96,95
+"Alania, Divergent Storm",57,9,15
+"Wayta, Trainer Prodigy",57,6,15
+"Pramikon, Sky Rampart",57,30,60
+Zur the Enchanter,57,7,15
+Anje Falkenrath,57,15,15
+Tom Bombadil,57,19,15
+"Nekusar, the Mindrazer",57,91,28
+"Lady Octopus, Inspired Inventor",57,22,31
+"Lonis, Cryptozoologist",57,14,15
+Gandalf the White,57,14,15
+"Iron Man, Titan of Innovation",57,8,15
+"Jace, Multiverse Architect",56,97,60
+Commander Spock,56,93,86
+"Kratos, God of War",56,18,16
+"Nissa, Leyline Tamer",56,35,87
+Kresh the Bloodbraided,55,6,15
+Magus Lucea Kane,54,12,15
+The Mimeoplasm,53,1,60
+"Mishra, Eminent One",53,6,15
+"Yuma, Proud Protector",53,22,29
+"Terra, Magical Adept // Esper Terra",53,16,15
+"Etali, Primal Conqueror // Etali, Primal Sickness",53,93,15
+"Jodah, Archmage Eternal",53,94,191
+"Atla Palani, Nest Tender",52,93,162
+"Avatar Aang // Aang, Master of Elements",52,10,15
+"Shirei, Shizo's Caretaker",52,9,15
+"Captain Howler, Sea Scourge",52,24,62
+"Indoraptor, the Perfect Hybrid",52,30,56
+"Thantis, the Warweaver",52,20,23
+"Gyome, Master Chef",52,14,15
+"Kotori, Pilot Prodigy",52,37,89
+"Flubs, the Fool",50,36,81
+Tony Stark // The Invincible Iron Man,50,44,152
+"Lynde, Cheerful Tormentor",50,19,15
+"Deadpool, Trading Card",50,26,40
+"Ramos, Dragon Engine",50,11,15
+"Krark, the Thumbless",50,19,15
+Sen Triplets,50,11,15
+"Runo Stromkirk // Krothuss, Lord of the Deep",50,10,15
+"Quintorius, History Chaser",50,20,15
+Commodore Guff,50,40,120
+"Vnwxt, Verbose Host",50,9,15
+Lord of the Nazgûl,50,15,28
+"Admiral Brass, Unsinkable",50,8,15
+"Zada, Hedron Grinder",50,10,15
+"Obeka, Brute Chronologist",50,6,15
+Fire Lord Azula,50,23,34
+"Omnath, Locus of All",50,17,15
+"Tetsuo, Imperial Champion",50,15,17
+Galazeth Prismari,50,8,15
+"Malcolm, Keen-Eyed Navigator",48,10,15
+"Feather, the Redeemed",48,34,72
+"Frodo, Adventurous Hobbit",47,8,15
+"Anhelo, the Painter",46,4,15
+The Beamtown Bullies,46,16,22
+Magar of the Magic Strings,46,18,15
+"Muldrotha, the Gravetide",46,19,21
+"Marvo, Deep Operative",46,16,23
+Ezio Auditore da Firenze,46,9,15
+"Eluge, the Shoreless Sea",45,18,16
+Vial Smasher the Fierce,45,4,15
+"Yennett, Cryptic Sovereign",45,19,21
+"Charix, the Raging Isle",45,22,24
+"Hazezon, Shaper of Sand",42,18,16
+Zedruu the Greathearted,42,22,24
+"Gavi, Nest Warden",42,17,17
+"Aminatou, Veil Piercer",42,16,46
+"Storm, Force of Nature",42,17,15
+"Ivy, Gleeful Spellthief",42,5,15
+"Hinata, Dawn-Crowned",42,21,23
+"Doctor Doom, King of Latveria",42,19,16
+"Whtz, the Bibliophile",42,14,15
+Brion Stoutarm,42,18,21
+Mizzix of the Izmagnus,40,19,19
+"Zndrsplt, Eye of Wisdom",40,4,15
+"Kenrith, the Returned King",40,9,15
+"Tam, the Possibility",36,4,15
+"Grolnok, the Omnivore",36,92,37
+"Orvar, the All-Form",36,19,15
+Bruvac the Grandiloquent,36,24,39
+Norman Osborn // Green Goblin,36,11,15
+"Rowan, Scion of War",36,8,15
+"Kefka, Court Mage // Kefka, Ruler of Ruin",36,17,21
+"Narset, Enlightened Master",35,95,50
+"Otrimi, the Ever-Playful",35,6,15
+"Kess, Dissident Mage",35,11,15
+"Inalla, Archmage Ritualist",35,10,15
+Bruce Banner // The Incredible Hulk,35,18,15
+"Iroh, Grand Lotus",33,22,23
+"Thrasios, Triton Hero",30,17,15
+"Prismari, the Inspiration",30,8,15
+The Watcher in the Water,30,8,15
+"Kibo, Uktabi Prince",27,18,16
+"Jorn, God of Winter // Kaldring, the Rimestaff",27,10,15
+"Kalamax, the Stormsire",27,5,15
+Firesong and Sunspeaker,27,23,35
+"Omo, Queen of Vesuva",24,20,16
+"Codie, Vociferous Codex",23,40,107
+"Stella Lee, Wild Card",23,16,17
+Child of Alara,22,16,15
