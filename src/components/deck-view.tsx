@@ -109,7 +109,6 @@ type DeckScore = {
     early: number;
     top: number;
     ramp?: number;
-    ramp_want?: number;
     pips: Record<string, number>;
     sources: Record<string, number>;
     want: Record<string, number>;
@@ -1504,8 +1503,8 @@ function ManaChapter({ curve, colors }: { curve: DeckScore["curve"]; colors: str
     ["Lands", curve.lands, "38 is right for most decks. Spells with a land on the back count as half."],
     ["Plays at 2 or less", curve.early, "Early plays keep you in the game; 12 or more is comfortable."],
     ["At 5 or more", curve.top, "Big spells; more than 8 clogs the hand. Keep them for the ways you win."],
-    ...(curve.ramp_want
-      ? ([["Ramp at 2 or less (have / want)", `${curve.ramp ?? 0}/${curve.ramp_want}`, "Castable on turn 1 or 2. Pricier commanders want more."]] as [string, string, string][])
+    ...(curve.ramp != null
+      ? ([["Ramp at 2 or less", curve.ramp, "Castable on turn 1 or 2. Pricier commanders want more."]] as [string, number, string][])
       : []),
   ];
   return (
