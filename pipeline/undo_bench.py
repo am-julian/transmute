@@ -17,7 +17,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 _scratch = tempfile.TemporaryDirectory()  # removed when the check ends
-ROOT = Path(_scratch.name)
+ROOT = Path(_scratch.name).resolve()  # as the pipeline sees it: a Mac reaches its temporary folder through a link
 shutil.copytree(HERE, ROOT / "pipeline", ignore=shutil.ignore_patterns("__pycache__"))
 (ROOT / "data").mkdir()
 # The owner's own collection, no Claude, and no key to the second copy on GitHub, whatever the shell has set.

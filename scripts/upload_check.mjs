@@ -35,7 +35,7 @@ const list = path.join(box, "data", "collection.csv");
 const python = path.join(box, "python"); // stands in for the pipeline, which reads the list after it's saved
 fs.writeFileSync(python, "#!/bin/sh\ncat > /dev/null\necho '{\"owned\": 1}'\n", { mode: 0o755 });
 const env = { ...process.env, PYTHON: python, OWNER_PASSWORD: "", FLY_APP_NAME: "" };
-const site = (how) => spawnSync(process.execPath, ["--experimental-transform-types", "--no-warnings", fileURLToPath(import.meta.url), how], { cwd: box, env, encoding: "utf8" });
+const site = (how) => spawnSync(process.execPath, ["--experimental-strip-types", "--no-warnings", fileURLToPath(import.meta.url), how], { cwd: box, env, encoding: "utf8" });
 const fails = [];
 
 fs.writeFileSync(list, OLD);

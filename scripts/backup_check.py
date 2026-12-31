@@ -183,14 +183,21 @@ os.utime(live / "decks/a.json", (time.time() + 60, time.time() + 60))
 (live / "decks/a.json").write_text('{"site": 1}')
 (live / "decks/gone.json").unlink()
 put(live, {"ratings.jsonl": '{"score": 5}\n'})
-b4, was = make(live, "b4.tar.gz"), tree(live)
+
+
+def saved(root: Path) -> dict:
+    """tree(), without the time of the seed's own record, which every start writes again."""
+    return {r: v[0] if r == seed_refresh.MANIFEST else v for r, v in tree(root).items()}
+
+
+b4, was = make(live, "b4.tar.gz"), saved(live)
 shutil.rmtree(live)
 shutil.copytree(seed, live)
 (live / ".seeded").touch()
 seed_refresh.refresh(seed, live)
 backup.restore(b4, live, apply=True)
 seed_refresh.refresh(seed, live)
-check("after a restore, the next start keeps the site's edits and deletions", tree(live) == was)
+check("after a restore, the next start keeps the site's edits and deletions", saved(live) == was)
 
 # The code moved on since the backup, and only some folders are restored: the next start still brings the code's news.
 b5 = make(live, "b5.tar.gz")

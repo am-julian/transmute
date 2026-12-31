@@ -1,0 +1,6 @@
+{
+  // For npm test. It leaves out .next, which Next.js writes: a page deleted since would fail the check until the next build.
+  "extends": "./tsconfig.json",
+  "include": ["**/*.ts", "**/*.tsx"],
+  "exclude": ["node_modules", ".next", "next-env.d.ts"]
+}

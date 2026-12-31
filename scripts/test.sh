@@ -107,11 +107,11 @@ node --experimental-strip-types --no-warnings scripts/access_check.mjs || failed
 echo "== type_check (text sizes stay on the brand's scale)"
 node scripts/type_check.mjs || failed+=("type_check")
 echo "== upload_check (an upload that is cut off leaves the old card list)"
-node --experimental-transform-types --no-warnings scripts/upload_check.mjs || failed+=("upload_check")
+node --experimental-strip-types --no-warnings scripts/upload_check.mjs || failed+=("upload_check")
 echo "== deck_check (what the deck page says: strengths, what an upgrade changed)"
 node --experimental-strip-types --no-warnings scripts/deck_check.mjs || failed+=("deck_check")
 echo "== uploads_check (two uploads at once: the newer list stays)"
-node --experimental-transform-types --no-warnings scripts/uploads_check.mjs || failed+=("uploads_check")
+node --experimental-strip-types --no-warnings scripts/uploads_check.mjs || failed+=("uploads_check")
 echo "== deck_list_check (the download is the saved deck's list, also after a save that died halfway)"
 node --experimental-strip-types --no-warnings scripts/deck_list_check.mjs || failed+=("deck_list_check")
 echo "== backup_check (a copy of the site's data: nothing missed, a damaged one refused, a restore and its undo)"
@@ -119,7 +119,7 @@ python3 scripts/backup_check.py || failed+=("backup_check")
 echo "== site_copy_check (bringing a copy home: a failed one never touches the earlier ones)"
 bash scripts/site_copy_check.sh || failed+=("site_copy_check")
 echo "== collection_page_check (the Collection page shows the card list on disk)"
-node --experimental-transform-types --no-warnings scripts/collection_page_check.mjs || failed+=("collection_page_check")
+node --experimental-strip-types --no-warnings scripts/collection_page_check.mjs || failed+=("collection_page_check")
 echo "== blind_check (an eval round: no scores to raters, everything to the owner)"
 python3 pipeline/blind_check.py || failed+=("blind_check")
 echo "== half_written_check (a save that dies halfway leaves the old file)"
@@ -152,7 +152,7 @@ fi
 
 if [ -d node_modules ]; then
   echo "== typecheck"
-  npx --no-install tsc --noEmit || failed+=("typecheck")
+  npx --no-install tsc --noEmit -p tsconfig.check.json || failed+=("typecheck")
   echo "== lint"
   npx --no-install eslint . || failed+=("lint")
 else

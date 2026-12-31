@@ -40,7 +40,13 @@ export class BusyError extends Error {}
 class Slots {
   private running = 0;
   private waiting: (() => void)[] = [];
-  constructor(private readonly max: number, private readonly maxWaiting = Infinity) {}
+  private readonly max: number;
+  private readonly maxWaiting: number;
+  // Written out, not as constructor(private max): Node can then run this file in the checks by only dropping the types.
+  constructor(max: number, maxWaiting = Infinity) {
+    this.max = max;
+    this.maxWaiting = maxWaiting;
+  }
 
   acquire(signal?: AbortSignal): Promise<void> {
     if (signal?.aborted) return Promise.reject(new Error("The request was cancelled."));
