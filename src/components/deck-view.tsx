@@ -15,7 +15,7 @@ import { ReplaceForm } from "@/components/replace-form";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { STAGES, TransmutingRow, Working, type Stage } from "@/components/transmuting";
-import { isShortfall, strengths, tradeLine, upgradeRows, verdict } from "@/lib/deck";
+import { isShortfall, onlyCommanderToBuy, strengths, tradeLine, upgradeRows, verdict } from "@/lib/deck";
 import {
   brew,
   type Bracket,
@@ -109,7 +109,6 @@ type DeckScore = {
     early: number;
     top: number;
     ramp?: number;
-    ramp_want?: number;
     pips: Record<string, number>;
     sources: Record<string, number>;
     want: Record<string, number>;
@@ -670,7 +669,7 @@ export function DeckView({ slug }: { slug: string }) {
           <p className="mt-1 text-sm">
             {deck.spend > 0 ? (
               <>
-                To buy <Num>{money(deck.spend)}</Num>
+                {onlyCommanderToBuy(deck) ? "To buy: only the commander," : "To buy"} <Num>{money(deck.spend)}</Num>
               </>
             ) : (
               `Every card in ${whose} binders`
@@ -1301,7 +1300,7 @@ function FantasyChapter({
           onChange={(e) => setText(e.target.value)}
           disabled={busy || readOnly}
           aria-label="How to change the fantasy"
-          placeholder="Change the fantasy, e.g. lean into equipment"
+          placeholder="e.g. more equipment"
           className="h-9 min-w-0 flex-1 rounded-sm border border-border-strong bg-transparent px-3 text-sm placeholder:text-ink-muted"
         />
         <Locked note="Coming soon">
@@ -1504,8 +1503,8 @@ function ManaChapter({ curve, colors }: { curve: DeckScore["curve"]; colors: str
     ["Lands", curve.lands, "38 is right for most decks. Spells with a land on the back count as half."],
     ["Plays at 2 or less", curve.early, "Early plays keep you in the game; 12 or more is comfortable."],
     ["At 5 or more", curve.top, "Big spells; more than 8 clogs the hand. Keep them for the ways you win."],
-    ...(curve.ramp_want
-      ? ([["Ramp at 2 or less", `${curve.ramp ?? 0} of ${curve.ramp_want}`, "Castable on turn 1 or 2. Pricier commanders want more."]] as [string, string, string][])
+    ...(curve.ramp != null
+      ? ([["Ramp at 2 or less", curve.ramp, "Castable on turn 1 or 2. Pricier commanders want more."]] as [string, number, string][])
       : []),
   ];
   return (

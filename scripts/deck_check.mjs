@@ -1,7 +1,7 @@
 // What the deck page says about a deck (src/lib/deck.ts). Run by scripts/test.sh.
 import fs from "node:fs";
 
-const { isShortfall, strengths, tradeLine, upgradeRows, verdict } = await import("../src/lib/deck.ts");
+const { isShortfall, onlyCommanderToBuy, strengths, tradeLine, upgradeRows, verdict } = await import("../src/lib/deck.ts");
 let fails = 0;
 const check = (what, got, want) => {
   if (JSON.stringify(got) !== JSON.stringify(want)) {
@@ -54,6 +54,9 @@ for (const f of fs.readdirSync(new URL("../data/decks/", import.meta.url)).filte
   check(`${f}: the rows add up to its one total`, Math.abs(sum - d.spend) < 0.011, true);
 }
 
+check("only the commander to buy: alone in the list, not with other cards, not another card, not an empty list, not partners",
+  [[up.buy_list[0]], up.buy_list, [up.buy_list[1]], [], [{ name: "Boss + Partner", role: "commander" }]].map((buy_list) => onlyCommanderToBuy({ buy_list })),
+  [true, false, false, false, false]);
 check("a swap's trade", [tradeLine({ adds: ["a sacrifice outlet"], loses: ["a board wipe"] }), tradeLine({ both: ["Go wide"] }), tradeLine({})],
   ["Adds: a sacrifice outlet · Loses: a board wipe", "A stronger card for: go wide", ""]);
 check("a fifth of a point is noise", [0.2, 1, -0.9, -1, 0].map(verdict), ["about even", "better", "about even", "worse", "about even"]);

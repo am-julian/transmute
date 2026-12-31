@@ -696,7 +696,7 @@ function ExistingDecks({ short, decks, busy }: { short: string; decks: Existing[
   return (
     <div className="mt-6 border-t border-hairline pt-5">
       <p className="text-sm">
-        {decks.length === 1 ? `You already have a ${short} deck. Did you mean to search for it?` : `You already have ${decks.length} ${short} decks. Did you mean to search for them?`}
+        {decks.length === 1 ? `You already have 1 ${short} deck. Did you mean to search for it?` : `You already have ${decks.length} ${short} decks. Did you mean to search for them?`}
       </p>
       {/* inert while a deck is being saved: it opens when done, and would pull you off the one you picked here */}
       <ul className="mt-2" inert={busy}>
