@@ -68,6 +68,8 @@ def ended_after(step: int) -> bool:
         return go
 
     os.replace, os.unlink = counted(os.replace), counted(os.unlink)
+    row = unfinished._add
+    unfinished._add = lambda log, line: (counted(lambda: log.open("a").write(line[:40]))(), os.truncate(log, log.stat().st_size - 40), row(log, line))
     plan.add_shared_lesson, unfinished._add = counted(plan.add_shared_lesson), counted(unfinished._add)
     try:
         feedback.answer(cmd.name, "Old Card", "too slow", "First Pick", "test", cb=cb)
@@ -98,6 +100,10 @@ while True:
     if len(set(map(int, got.values()))) > 1:
         fails.append(f"stopped after step {step}: " + ", ".join(f"{k} {'in' if v else 'not in'}" for k, v in got.items()))
     whole.add(all(got.values()))
+    try:
+        feedback.history(cmd.name)
+    except ValueError:
+        fails.append(f"stopped after step {step}: the history can't be read any more")
     if swap.BEFORE.exists() or unfinished.FILE.exists():
         fails.append(f"stopped after step {step}: a record of the cut-off save is still there")
     if not stopped:
@@ -106,5 +112,51 @@ while True:
         break
 if step < 8 or whole != {True, False}:
     fails.append(f"only {step - 1} steps stopped, with {whole}: this doesn't prove much")
+# A record that couldn't be cleared yet belongs to one change: it doesn't keep another one that was cut off later.
+unfinished.FILE.write_text(json.dumps({"log": "no/such/folder", "line": "{}", "lesson": None, "swap": "another change"}))
+swap.BEFORE.write_text(json.dumps({"id": "this change", "files": {"test.json": json.dumps(deck)}, "log": "feedback.jsonl", "log_size": 10**6}))
+with swap.lock():
+    pass
+if saved()["the card"]:
+    fails.append("a cut-off change was kept because of another change's note")
+# Cut off by the version before changes had an id: the note says only that a card came with it, and that card is kept.
+now = json.dumps({**deck, "moxfield": "the new list"})
+(tmp / "test.json").write_text(now)
+unfinished.FILE.write_text(json.dumps({"log": "feedback.jsonl", "line": '{"old": "note"}', "lesson": None, "swap": True}))
+swap.BEFORE.write_text(json.dumps({"files": {"test.json": json.dumps(deck)}, "log": "feedback.jsonl", "log_size": 10**6}))
+with swap.lock():
+    pass
+if (tmp / "test.json").read_text() != now or unfinished.FILE.exists() or swap.BEFORE.exists():
+    fails.append("a note cut off by the version before this one lost the card it put in")
+# A record that can't be cleared right now: the note waits too, or the next request would put the old card back without it.
+unfinished.FILE.write_text(json.dumps({"log": "feedback.jsonl", "line": '{"a": "note"}', "lesson": None, "swap": "one change"}))
+swap.BEFORE.write_text(json.dumps({"id": "one change", "files": {"test.json": json.dumps(deck)}, "log": "feedback.jsonl", "log_size": 0}))
+unlink = Path.unlink
+def refuse(self, *a, **k):
+    if self == swap.BEFORE:
+        raise OSError(5, "can't be cleared")
+    unlink(self, *a, **k)
+Path.unlink = refuse
+with swap.lock():
+    pass
+Path.unlink = unlink
+with swap.lock():
+    pass
+if (tmp / "test.json").read_text() != now or '{"a": "note"}' not in feedback.LOG.read_text() or unfinished.FILE.exists():
+    fails.append("a note whose card's record couldn't be cleared at once lost the card or the note")
+# Half an emoji in a note, which can't be saved as it is: the note is kept without it, not dropped.
+unfinished.FILE.write_text(json.dumps({"log": "feedback.jsonl", "line": '{"half": "\ud83d"}', "lesson": None, "swap": None}))
+with swap.lock():
+    pass
+if '{"half": "?"}' not in feedback.LOG.read_text():
+    fails.append("a note with half an emoji in it was dropped")
+# A record that can't be read is dropped: it would keep every later note from being saved.
+for damaged in ("", "null", "{}", '{"log": "feedback.jsonl", "line": 1}'):
+    unfinished.FILE.write_text(damaged)
+    with swap.lock():
+        pass
+    if unfinished.FILE.exists():
+        fails.append(f"a damaged record of a note ({damaged!r}) stays, and blocks every later one")
+        unfinished.FILE.unlink()
 print("\n".join(["note_and_swap_check FAILED:"] + fails) if fails else f"note_and_swap_check: all passed ({step - 1} stops)")
 sys.exit(bool(fails))

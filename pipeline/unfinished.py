@@ -47,6 +47,8 @@ def save(log: Path, line: str, lesson: dict | None = None):
     import swap
 
     if lesson:
+        if FILE.exists():  # swap.lock couldn't finish it: the disk is full, say. Writing over it would lose that note
+            raise RuntimeError("an earlier note was cut off and couldn't be finished yet")
         tmp = FILE.with_name(f".{FILE.name}.{os.getpid()}.tmp")
         tmp.write_text(json.dumps({"log": log.name, "line": line, "lesson": lesson, "swap": swap.noted()}))
         os.replace(tmp, FILE)
@@ -58,12 +60,12 @@ def save(log: Path, line: str, lesson: dict | None = None):
         FILE.unlink(missing_ok=True)
 
 
-def keeps_swap() -> bool:
-    """Whether the note left half done came with a card change, which stays then (swap.lock asks before it puts one back)."""
+def keeps_swap() -> str | bool | None:
+    """The card change that came with the note left half done: it stays then (swap.lock asks before it puts one back)."""
     try:
-        return bool(json.loads(FILE.read_text()).get("swap"))
-    except (OSError, ValueError):
-        return False
+        return json.loads(FILE.read_text()).get("swap")
+    except (OSError, ValueError, AttributeError):
+        return None
 
 
 def finish():
@@ -84,12 +86,21 @@ def finish_inside():
     if not FILE.exists():
         return
     try:
-        left = json.loads(FILE.read_text())
-        log = FILE.parent / left["log"]
+        try:
+            left = json.loads(FILE.read_text())
+            log, row = FILE.parent / left["log"], left["line"].encode(errors="replace")  # as _add writes it
+        except (ValueError, TypeError, KeyError, AttributeError):  # a damaged disk, say: nothing in it can be finished, and it would block every later note
+            print("unfinished: the record of a note that was cut off can't be read, and is dropped", file=sys.stderr)
+            FILE.unlink()
+            return
         try:
             _teach(left["lesson"])
         finally:
-            if left["line"] not in (log.read_text(errors="replace").split("\n") if log.exists() else []):
+            rows = log.read_bytes() if log.exists() else b""
+            half = rows[rows.rfind(b"\n") + 1:]
+            if half and row.startswith(half):  # this row, cut off halfway: it's written whole below
+                os.truncate(log, len(rows) - len(half))
+            if row not in rows.split(b"\n")[:-1]:
                 _add(log, left["line"])
             FILE.unlink(missing_ok=True)
         offsite.nudge()

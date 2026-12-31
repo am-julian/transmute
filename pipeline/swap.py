@@ -14,6 +14,7 @@ import contextlib
 import json
 import os
 import sys
+import time
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -38,22 +39,22 @@ def lock():
         fcntl.flock(f, fcntl.LOCK_EX)
         # What was cut off, whoever finds it: a note whose save had begun is finished, with the card it put in; any other
         # change is put back.
-        if unfinished.keeps_swap():
-            BEFORE.unlink(missing_ok=True)
-        _put_back()
-        unfinished.finish_inside()
-        _inside, _noted = True, False
+        kept = unfinished.keeps_swap()
+        _put_back(kept)
+        if not (kept and BEFORE.exists()):  # it can't be cleared right now: with the note finished, nothing would say to keep its card
+            unfinished.finish_inside()
+        _inside, _noted = True, None
         try:
             yield
         except BaseException:
             if _noted:
-                _put_back()
+                _put_back(kept=unfinished.keeps_swap())
             raise
         else:
             if _noted:
                 BEFORE.unlink(missing_ok=True)  # all of it is saved
         finally:
-            _inside = _noted = False
+            _inside, _noted = False, None
 
 
 def turn():
@@ -65,7 +66,7 @@ def turn():
 # deck had changed but nothing said so: a rebuild brought the old card back, there was nothing to undo, and trying again
 # was refused. So before the first of them is saved, this file holds what they all were, until the last one is.
 BEFORE = DATA / "cache" / "swap-before.json"
-_inside = _noted = False  # this process holds the lock; and has noted what its change writes over
+_inside, _noted = False, None  # this process holds the lock; the change that has noted what it writes over
 
 
 def keep_before(deck_slug: str):
@@ -79,13 +80,14 @@ def keep_before(deck_slug: str):
     import feedback
 
     files = [DECKS / f"{deck_slug}.json", DECKS / f"{deck_slug}.txt", feedback.PREFS]
-    _whole(BEFORE, json.dumps({"files": {_name(p): p.read_text() if p.exists() else None for p in files}, "log": _name(feedback.LOG),
+    change = f"{os.getpid()}-{time.time_ns()}"
+    _whole(BEFORE, json.dumps({"id": change, "files": {_name(p): p.read_text() if p.exists() else None for p in files}, "log": _name(feedback.LOG),
                                "log_size": feedback.LOG.stat().st_size if feedback.LOG.exists() else 0}, ensure_ascii=False))
-    _noted = True
+    _noted = change
 
 
-def noted() -> bool:
-    """Whether this process is inside a change that has noted what it writes over."""
+def noted() -> str | None:
+    """The change this process is inside, if it has noted what it writes over."""
     return _noted
 
 
@@ -93,18 +95,22 @@ def keep():
     """Keep the change made inside this lock whatever happens next: what follows it has its own record (unfinished.py)."""
     global _noted
     BEFORE.unlink(missing_ok=True)
-    _noted = False
+    _noted = None
 
 
 def _name(p: Path) -> str:
     return os.path.relpath(p, DATA)  # a copy of the site's data elsewhere is put back there
 
 
-def _put_back():
+def _put_back(kept: str | bool | None = None):
     """If a change was cut off before all of it was saved, put everything back as it was: trying again is then safe. Where that
     can't be done now (the disk is full), the note stays for the next try, and reading and deleting go on."""
     try:
         was = json.loads(BEFORE.read_text())
+        # This very change is being kept (keep(), above, was cut off). Records from before changes had an id say only True.
+        if kept and was.get("id", True) == kept:
+            BEFORE.unlink()
+            return
         files, log, size = was["files"].items(), DATA / was["log"], int(was["log_size"])
     except FileNotFoundError:
         return  # nothing was cut off
