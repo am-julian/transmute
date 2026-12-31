@@ -55,9 +55,11 @@ Snapshot: the lab's report of December 31, 2026, 13:18 UTC (12,141 games with Fo
 ## 8. Can Claude tell a strong deck before it plays?
 
 - **Method:** Claude saw each new deck's list before its first game, with no results or notes, and gave the chance that it's as strong as the middle precon ([pipeline/predict.py](../pipeline/predict.py)). The rules were written before the first rating, with December 31 as the end. 574 decks were rated and 571 had enough games to score.
-- **Result, order:** the games have settled 264 decks, 199 strong and 65 weak. Of a strong one and a weak one, Claude had rated the strong one higher 88% of the time (83 to 92%). A coin flip gets 50%.
-- **Result, percentages:** too high. Claude said 69% on average, and by the games about 50% are there. Because of that, its chances fit a deck's games only 1.04 times as well as always saying 50% (1.01 to 1.06, a 90% range).
+- **Result, order:** the games have settled 264 of the 571, 199 strong and 65 weak. Of a strong one and a weak one, Claude had rated the strong one higher 88% of the time (83 to 92%). A coin flip gets 50%.
+- **Result, percentages:** too high. Claude said 69% on average, and about 50% are there. Because of that, its chances fit a deck's games only 1.04 times as well as always saying 50% (1.01 to 1.06, a 90% range).
+- **What the 50% is:** the one share that best fits the games of all 571 decks, undecided ones included. It isn't the share of settled decks that passed (199 of 264, or 75%), because most of the undecided ones look weaker so far. Averaging the chances in the data file gives 47%, because each of those starts from the lab's own guess of 43% for a new deck.
 - **What it's good for:** spotting weak decks early. Of the 50 rated under 50%, only 2 have passed. It can't pass a deck without games.
+- **Why 264 here and 277 in section 1:** section 1 counts commanders, 205 that passed and 72 given up on. Of those 277, 11 have no rating from before their first game. Ghalta passed with a different list from the one Claude rated. Skullbriar was given up on because it reached the lab's limit of 400 games undecided, at 71%.
 - **Limits:** it may know which commanders are good and not be judging the list. A fairer test has it pick between two drafts for the same commander.
 - **Data:** [results/predictions-2026-12-31.csv](results/predictions-2026-12-31.csv), one row per deck.
 
