@@ -104,6 +104,33 @@ check("a full restore matches the backup, and leaves the rest of the folder alon
       tree(site) == before and all((site / x).exists() for x in LEFT_OUT))
 backup.restore(r["undo"], site, apply=True)
 check("a full restore can be undone", tree(site) == after)
+# Cut off after its first file, then run again: the undo it names still goes back to before the first run.
+real_put, puts = backup._put, []
+
+
+def cut_off(dst, *rest):
+    puts.append(dst.name)
+    if len(puts) == 3:  # its own note, the first file, then the machine stops
+        raise KeyboardInterrupt
+    real_put(dst, *rest)
+
+
+backup._put = cut_off
+try:
+    backup.restore(b1, site, apply=True)
+    check("the restore was cut off", False)
+except KeyboardInterrupt:
+    pass
+backup._put = real_put
+check("a restore that was cut off is half done", tree(site) not in (before, after))
+r = backup.restore(b1, site, apply=True)
+check("running it again finishes it", tree(site) == before)
+backup.restore(r["undo"], site, apply=True)
+check("and its undo goes back to before the first run", tree(site) == after)
+backup.restore(b1, site, apply=True)
+r = backup.restore(b1, site, apply=True)
+check("a finished restore leaves nothing for the next one to pick up", r["undo"] is None)
+backup.restore(sorted((site / backup.UNDO).glob("*.tar.gz"))[-1], site, apply=True)
 check("undo files don't pile into backups", not any(x.startswith(backup.UNDO) for x in backup._files(site)))
 check("--only a folder means that folder", backup.restore(b1, site, only=["data/decks/"])["remove"] == ["decks/later.json"])
 check("--only something it doesn't have is refused", refused(b1, only=["ratings"]))

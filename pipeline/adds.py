@@ -22,15 +22,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cardbase  # noqa: E402
 import optimize  # noqa: E402
 import plan as plans  # noqa: E402
-from common import DECKS, PREFS, card_json, fits, load_prefs, owned_ok  # noqa: E402
+from common import DECKS, PREFS, card_json, fits, load_prefs, owned_ok, write_whole  # noqa: E402
 from deckscore import Scorer  # noqa: E402
 
 N_CUTS = 3
 N_LIST = 5
 
 
-def _context(cb, deck_slug: str):
-    """Scorer, cards and guards for a saved deck, scored exactly as the build scored it."""
+def _context(cb, deck_slug: str, back: str | None = None):
+    """Scorer, cards and guards for a saved deck, scored exactly as the build scored it. back: a card an undo is about to
+    bring back, scored as it was before it was taken out: its ban goes with the undo."""
     import readiness
     from shells import ratings_for, with_bans, with_fit
 
@@ -40,7 +41,7 @@ def _context(cb, deck_slug: str):
         was = deck["commander"]
         cmd = replace(cmd, usd=was.get("usd"), qty=0 if was.get("buy") else 1, binders=tuple(was.get("binders") or ("",)))
     ps = readiness._resolve(deck.get("playstyle"), cb)
-    prefs = with_bans(load_prefs(), cmd.name)
+    prefs = with_bans(without_ban(load_prefs(), cmd.name, back), cmd.name)
     if cmd.partners:  # the second commander sits in the 99 and is never a cut
         prefs = {**prefs, "always": [*prefs.get("always", []), *cmd.partners[1:]]}
     # The plan it was built with, not one the commander got later; a pasted deck has its own.
@@ -61,6 +62,13 @@ def _context(cb, deck_slug: str):
     else:
         sc.ceiling = optimize.ceiling(sc, cmd, gp, cards, basics, prefs)
     return deck, cmd, gp, prefs, sc, cards, basics, optimize.protected(gp, prefs)
+
+
+def without_ban(prefs: dict, commander: str, card: str | None) -> dict:
+    """These preferences without this card's ban, for this commander or everywhere (what an undo lifts)."""
+    bans = prefs.get("commander_bans") or {}
+    return {**prefs, "never": [n for n in prefs.get("never", []) if n != card],
+            "commander_bans": {**bans, commander: [n for n in bans.get(commander, []) if n != card]}} if card else prefs
 
 
 def _cuts(sc, cards, basics, card, keep, n=N_CUTS) -> list[tuple]:
@@ -146,7 +154,7 @@ def potential(deck_slug: str, cb=None) -> dict:
 
 
 def _save(prefs: dict):
-    PREFS.write_text(json.dumps(prefs, indent=1))
+    write_whole(PREFS, json.dumps(prefs, indent=1))
 
 
 def add(commander: str, card: str, cut: str, deck_slug: str, cb=None) -> dict:
@@ -189,9 +197,14 @@ def undo_add(commander: str, card: str, cut: str | None, deck_slug: str, cb=None
         deck = swap.saved(deck_slug)
         if not deck:
             raise ValueError("That deck isn't here any more.")
-        ctx = _context(cb, deck_slug)
+        ctx = _context(cb, deck_slug, back=cut)
         # A deck can hold the card on its own account: only the deck it was added to gives it back.
-        here = next((r.get("slug") in (None, deck_slug) for r in history(commander) if r.get("card") == card and r.get("action") == "add"), True)
+        adds = [r for r in history(commander) if r.get("card") == card and r.get("action") == "add"]
+        mine = next((r for r in adds if r.get("slug") in (None, deck_slug)), None)  # its last add here, whatever other decks got since
+        here = bool(mine) or not adds
+        if mine and swap.in_deck(ctx, card):  # it took that add's cut's place, whichever line of the history was pressed
+            cut = mine.get("cut") or cut
+            ctx = _context(cb, deck_slug, back=cut)  # scored as the deck is once that card is allowed again
         out, back = swap.in_deck(ctx, card) if here else None, cb.find(cut) if cut else None
         if out:
             if not back or swap.in_deck(ctx, back.name):
@@ -203,7 +216,7 @@ def undo_add(commander: str, card: str, cut: str | None, deck_slug: str, cb=None
         if cut:
             prefs.setdefault("commander_bans", {})[commander] = [n for n in prefs.get("commander_bans", {}).get(commander, []) if n != cut]
         _save(prefs)
-        _log({"commander": commander, "card": card, "note": None, "action": "undo", "reply": None, "slug": deck_slug})
+        _log({"commander": commander, "card": card, "note": None, "action": "undo", "of": "add", "reply": None, "slug": deck_slug})
     return deck
 
 

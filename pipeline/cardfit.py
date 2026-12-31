@@ -31,7 +31,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import DATA, fits, owned_ok, slug  # noqa: E402
+from common import DATA, fits, owned_ok, slug, write_whole  # noqa: E402
 
 DIR = DATA / "cache" / "cardfit"
 MODEL = "sonnet"
@@ -235,7 +235,7 @@ def rate(cb, cmd, gp: dict | None, prefs: dict, ps_key: str | None = None, force
         for got in ex.map(one, batches):
             have.update(got)
     DIR.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps({"commander": cmd.name, "playstyle": ps_key, "plan": h, "steps": steps_key(gp), "model": MODEL,
+    write_whole(p, json.dumps({"commander": cmd.name, "playstyle": ps_key, "plan": h, "steps": steps_key(gp), "model": MODEL,
                              "cards": dict(sorted(have.items()))}, indent=0, ensure_ascii=False))
     log(f"cardfit: {cmd.name}: {len(have)} rated ({sum(1 for v in have.values() if v[0] == 0)} wrong here)")
     return {n: (v[0], v[1]) for n, v in have.items()}

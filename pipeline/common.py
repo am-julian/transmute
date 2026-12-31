@@ -1,7 +1,9 @@
 """Shared helpers for the deck pipeline."""
 from __future__ import annotations
 
+import fcntl
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -14,12 +16,31 @@ from taxonomy import COLOR_ORDER, ROLE_ORDER  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 PREFS = DATA / "prefs.json"
+SENT_AGAIN = 600  # seconds in which the very same save counts as one: the answer to the first was lost, and it's sent again
 DEFAULT_PREFS = {
     "always": ["Sol Ring", "Arcane Signet"],
     "never": [],
     "use_trading": True,
     "votes": {},  # "commander:<name>" or "theme:<key>" -> +1 / -1
 }
+
+
+def write_whole(path: Path, text: str):
+    """Write a file beside the old one and move it into place: a reader, or a crash, never leaves half a file."""
+    tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
+    tmp.write_text(text)
+    os.replace(tmp, path)
+
+
+def append_row(log: Path, row: dict, **dumps):
+    """Add a row to a .jsonl log. A line that a crash cut off is closed first, so the new row gets a line of its own."""
+    log.parent.mkdir(parents=True, exist_ok=True)
+    with log.open("ab+") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        size = f.seek(0, 2)
+        f.seek(max(0, size - 1))
+        start = "" if f.read() in (b"", b"\n") else "\n"
+        f.write((start + json.dumps(row, **dumps) + "\n").encode())
 
 
 def load_prefs() -> dict:

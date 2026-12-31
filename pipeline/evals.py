@@ -29,6 +29,8 @@ Usage:
 """
 from __future__ import annotations
 
+import contextlib
+import fcntl
 import json
 import random
 import re
@@ -38,7 +40,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import offsite  # noqa: E402
-from common import DATA, slug  # noqa: E402
+from common import DATA, slug, write_whole  # noqa: E402
 
 DIR = DATA / "evals"
 STATE = DIR / "state.json"
@@ -57,6 +59,16 @@ PLAYGROUP = [("plan", "Does the game plan make sense?"), ("cards", "Do the cards
 CRITERIA["playgroup"] = PLAYGROUP
 CALIB = {"free": ("plan", "cards", "function"), "upgrade": ("better", "worth", "buy"),
          "playgroup": ("plan", "cards", "function", "upgrades")}
+
+
+@contextlib.contextmanager
+def _one_at_a_time():
+    """For what saves here: it reads a file, adds to it and writes it back, so two at once would lose one."""
+    path = DATA / "cache" / "evals.lock"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        yield
 
 
 def _read(p: Path, default):
@@ -124,6 +136,7 @@ def _kind(d: dict, st: dict | None = None) -> str:
     return "upgrade" if d.get("build") == "finish" else "free"
 
 
+@_one_at_a_time()
 def assign(plan: dict) -> dict:
     """A playgroup round: {rater: [slugs]}. The order (what the owner sees, and what's frozen) is every assigned deck."""
     clean = {}
@@ -136,7 +149,7 @@ def assign(plan: dict) -> dict:
     st = _read(STATE, {})
     st.update({"assign": clean, "order": order, "kind": "playgroup"})
     DIR.mkdir(parents=True, exist_ok=True)
-    STATE.write_text(json.dumps(st, indent=1))
+    write_whole(STATE, json.dumps(st, indent=1))
     return st
 
 
@@ -150,6 +163,7 @@ def results() -> dict:
     return out
 
 
+@_one_at_a_time()
 def start(seed: int | None = None) -> dict:
     """Turn eval mode on. The order is shuffled once and kept: free decks first, then upgrades."""
     st = _read(STATE, {})
@@ -163,14 +177,15 @@ def start(seed: int | None = None) -> dict:
         st = {"order": free + up, "started": time.time()}
     st["active"] = True
     DIR.mkdir(parents=True, exist_ok=True)
-    STATE.write_text(json.dumps(st, indent=1))
+    write_whole(STATE, json.dumps(st, indent=1))
     return state()
 
 
+@_one_at_a_time()
 def stop() -> dict:
     st = _read(STATE, {})
     st["active"] = False
-    STATE.write_text(json.dumps(st, indent=1))
+    write_whole(STATE, json.dumps(st, indent=1))
     return state()
 
 
@@ -198,6 +213,7 @@ def _summary(kind: str, r: dict) -> dict:
             "calib": round(sum(calib) / len(calib), 2) if calib else None}
 
 
+@_one_at_a_time()
 def submit(rater: str, slug: str, scores: dict, note: str | None = None) -> dict:
     _check(rater)
     st = _read(STATE, {})
@@ -217,7 +233,7 @@ def submit(rater: str, slug: str, scores: dict, note: str | None = None) -> dict
     all_r[slug] = {"scores": clean, "note": (note or "").strip()[:20000] or None, "ts": time.time(), "kind": kind,
                    "round": st.get("round")}
     DIR.mkdir(parents=True, exist_ok=True)
-    (DIR / f"{rater}.json").write_text(json.dumps(all_r, indent=1, ensure_ascii=False))
+    write_whole(DIR / f"{rater}.json", json.dumps(all_r, indent=1, ensure_ascii=False))
     offsite.nudge()
     return state(rater)
 

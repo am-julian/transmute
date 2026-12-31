@@ -52,7 +52,9 @@ played. If one has to change, say so here with the date and the reason.
 - **Decks are built as on main when the round starts:** today's way, unless `explore.IMPROVED` names another by then. A later change counts from the next round.
 - **Pauses** are in `sim/game-budget.json` (`pauses`). Sessions stop half an hour before one, and the run carries on after it where it was. Set one at least
   7 hours ahead: a session reads them once, when it starts.
-- The deck lessons of the Dec 29 and 30 notes join `data/lessons/tests/first.json` before the start, word for word as they are predicted.
+- **From the Dec 29 and 30 notes one deck lesson joined `data/lessons/tests/first.json`** (Dec 31), word for word as it is predicted: `indestructible-answer`. `first-three-turns`, there
+  already, covers another. Two stay out, because they fit fewer than 1 in 6 of the lab's 568 commanders: `outgrown-creature` (small evasive creatures, about 11%) and
+  `shared-pump` (a deck built on one creature type, about 9 to 14%). A run with a lesson that rare is refused as a whole. Those two are judged by both predictions and by hand.
 - 2 machines and up to 120 new decks a day. The second machine joins once the first has finished a batch and the lab still plays 40 games an hour or more.
 - `measured FOLDER` gives the results in the form `lessonround.py score` compares the predictions with.
 

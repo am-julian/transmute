@@ -13,6 +13,7 @@ the score from the cards given, and never fills or trims.
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 import time
@@ -247,6 +248,31 @@ def check_list(cb, text: str):
     return cmd, cards, {c.name: count[oid] for oid, c in known.items() if c.basic}, bad
 
 
+def _imported(cmd, cards: list, basics: dict[str, int]) -> dict | None:
+    """The saved import that holds exactly this list, if there is one: the same list sent again (the answer to the first
+    try was lost) opens that deck instead of saving it twice. One that was changed since is another deck."""
+    from finish import write
+
+    want = {**{c.name: 1 for c in cards}, **basics}
+    for p in sorted(DECKS.glob(f"{slug(cmd.name)}--imported*.json")):
+        try:
+            d = json.loads(p.read_text())
+        except (OSError, ValueError):
+            continue
+        if d.get("build") == "imported" and {c["name"]: c.get("qty") or 1 for c in d["cards"]} == want:
+            if not p.with_suffix(".txt").exists():  # the first try was stopped before its text copy
+                write(d)
+            return d
+    return None
+
+
+def _settled(deck: dict) -> bool:
+    """A saved import that sending its list again leaves as it is: it has the list's own plan, or its owner changed it with
+    Upgrade (the one way to change an import's cards; a new name is kept either way). One saved while Claude couldn't
+    write that plan gets it on the next try, in place."""
+    return bool(deck.get("plan_key") or deck.get("optimized"))
+
+
 def import_deck(text: str, cb=None, save: bool = True) -> dict:
     from finish import write
 
@@ -254,30 +280,44 @@ def import_deck(text: str, cb=None, save: bool = True) -> dict:
     prefs = load_prefs()
     cmd, cards, basics, bad = check_list(cb, text)  # before the Claude call below, so a bad list costs nothing
 
+    have = _imported(cmd, cards, basics) if save else None
+    if have and _settled(have):  # before the Claude call too
+        return have
+
     # The plan is drafted from this list (its engine, its win, its combos), not the commander alone, and stored apart
     # from the commander's own plan. If Claude can't be reached, the commander's plan stands in.
+    # Named after the list, so two lists with one commander, sent at once, don't write over each other's plan.
     from naming import import_slug, stamp
 
-    new_slug = import_slug(slug(cmd.name))  # a new import never replaces an earlier one, nor its plan
-    plan_key = new_slug.split("--", 1)[1] + (f"-{COLLECTION_ID}" if COLLECTION_ID else "")
+    plan_key = f"imported-{plans.list_sig(cards)}" + (f"-{COLLECTION_ID}" if COLLECTION_ID else "")
     gp = plans.for_list(cb, cmd, cards, plan_key)
     if gp is None:
+        if have:
+            return have  # still no plan of its own: nothing to add to the saved deck
         plan_key, gp = None, plans.get(cb, cmd)
     gp = plans.narrow(cb, cmd.ci, gp) if gp else None
     reasons = {c.oid: "Partner commander" for c in cards if c.name in cmd.partners}
     deck = assemble(cb, cmd, cards, basics, gp, prefs, reasons=reasons)
     if not deck["valid"]:
         raise ValueError("\n".join(deck["errors"]))
-    deck["slug"] = new_slug
     deck["build"] = "imported"
     deck["playstyle"] = None
     deck["playstyle_label"] = None
     deck["theme_label"] = "Imported"
     deck["plan_key"] = plan_key
     deck["imported"] = {"unread": bad[:20], "at": time.strftime("%Y-%m-%d")}
-    stamp(deck, deck["slug"])
-    if save:
-        write(deck)
+    # A new import never replaces an earlier one. The free name is picked as the deck is saved, not before the plan:
+    # Claude can take minutes, and another list with this commander may have been saved meanwhile.
+    import swap
+
+    with swap.lock():
+        now = _imported(cmd, cards, basics) if save else None  # maybe saved by another try of this list while this one ran
+        if now and (_settled(now) or not plan_key):
+            return now
+        deck["slug"] = now["slug"] if now else import_slug(slug(cmd.name))
+        stamp(deck, deck["slug"])
+        if save:
+            write(deck)
     return deck
 
 
@@ -365,6 +405,20 @@ def apply(deck_slug: str, swaps: list[dict], budget: float | None = None, cb=Non
     cb = swap.cards_for(deck_slug, cb)
     with swap.lock():
         return _apply(cb, deck_slug, swaps[:60], budget, new_ok)
+
+
+def _keep_old(deck: dict):
+    """Keep the version an upgrade is about to replace, in decks/history/. It's the only copy, so it's moved into place whole,
+    and a second one in the same second gets a name of its own."""
+    hist = DECKS / "history"
+    hist.mkdir(parents=True, exist_ok=True)
+    name = f"{deck['slug']}--{time.strftime('%Y%m%d-%H%M%S')}"
+    path, n = hist / f"{name}.json", 1
+    while path.exists():
+        path, n = hist / f"{name}-{n + 1}.json", n + 1
+    tmp = hist / f".{name}.{os.getpid()}.tmp"
+    tmp.write_text(json.dumps(deck, ensure_ascii=False))
+    os.replace(tmp, path)
 
 
 def _apply(cb, deck_slug: str, swaps: list[dict], budget: float | None, new_ok: bool) -> dict:
@@ -458,8 +512,6 @@ def _apply(cb, deck_slug: str, swaps: list[dict], budget: float | None, new_ok: 
         naming.stamp(new, new["slug"])
     else:
         new["optimized"] = {"applied": applied, "on_cards": True, "before": (deck.get("score") or {}).get("score"), "at": time.strftime("%Y-%m-%d")}
-        hist = DECKS / "history"
-        hist.mkdir(parents=True, exist_ok=True)
-        (hist / f"{deck['slug']}--{time.strftime('%Y%m%d-%H%M%S')}.json").write_text(json.dumps(deck, ensure_ascii=False))
+        _keep_old(deck)
     write(new)
     return {**new, "copy": copy, "skipped": skipped, "added": [a["in"] for a in applied]}

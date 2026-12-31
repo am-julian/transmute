@@ -13,7 +13,9 @@ import threading
 import time
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+# The saves below also leave a lock file and the like in the data folder beside the pipeline, so this runs a scratch copy of it.
+tmp = Path(tempfile.mkdtemp())
+sys.path.insert(0, str(shutil.copytree(Path(__file__).resolve().parent, tmp / "pipeline")))
 import offsite  # noqa: E402
 
 fails = []
@@ -67,7 +69,6 @@ class GitHub(http.server.BaseHTTPRequestHandler):
 
 server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), GitHub)
 threading.Thread(target=server.serve_forever, daemon=True).start()
-tmp = Path(tempfile.mkdtemp())
 data = offsite.DATA = tmp / "data"
 (data / "evals").mkdir(parents=True)
 offsite.WAITS = (0, 0)
@@ -167,8 +168,6 @@ check("rows sent twice count once", len(offsite.parse(GitHub.comments)) == total
 check("text around the rows, or a changed row, is left out", offsite.parse(['hello\n{"id": "1", "row": {}}\n{oops']) == [])
 
 # The site's side: a save returns at once however slow GitHub is, and the sender goes on by itself.
-(tmp / "pipeline").mkdir()
-shutil.copy(offsite.__file__, tmp / "pipeline/offsite.py")
 save("feedback", {"ts": 999, "note": "after the nudge"})
 GitHub.slow = 3
 n = len(GitHub.comments)

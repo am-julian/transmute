@@ -1,6 +1,6 @@
 """Builds for the north star: a deck from scratch, from any card in print, under the precons' own limits.
 
-The question is "does Transmute understand deckbuilding?" (Dec 24, 2026), so the collection and the budget are left
+The question is whether Transmute can build decks well (Dec 24, 2026), so the collection and the budget are left
 out of it. Price is recorded and limits nothing. What would answer the question for us is left out too:
 
 - no Game Changers (Wizards' list, as Scryfall marks it on each card: The One Ring, Chrome Mox and the like). No precon in

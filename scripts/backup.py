@@ -13,7 +13,8 @@ file the site starts saving is backed up without a change here. manifest.json in
 
 A restore checks the whole backup before it touches anything, then makes the folder match it: files that differ are
 replaced and files the backup doesn't have are removed (a deck deleted on the site stays deleted). First it saves a
-backup of what is there now in data/.restore-undo/, so restoring that one undoes it.
+backup of what is there now in data/.restore-undo/, so restoring that one undoes it. One that was cut off can be run again:
+it finishes, and its undo is still what was there before the first run.
 
 scripts/site-copy.sh runs this on the live site and brings the backup home. How to restore the live site: README,
 "Copies of the site's data". The standard library only; tested by scripts/backup_check.py.
@@ -37,6 +38,7 @@ from pathlib import Path, PurePosixPath
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 UNDO = ".restore-undo"
+UNFINISHED = f"{UNDO}/unfinished.json"  # there while a restore runs: which one, and the copy it made first
 SEEDS = ".seed-manifest.json"  # seed_refresh.py's record of which version of each code-owned file the folder has
 MANIFEST = "manifest.json"
 # Left out: downloaded again (Scryfall), rebuilt from it (card caches), the sim lab's results and the bench (in git,
@@ -183,15 +185,21 @@ def restore(path: Path, data: Path, only: list[str] | None = None, apply: bool =
     want = {r: f for r, f in files.items() if _picked(r, only)}
     write = [r for r in want if now.get(r) != manifest["files"][r]]
     remove = [r for r in now if r not in want]
-    out = {"write": write, "remove": remove, "same": len(want) - len(write), "undo": None, "manifest": manifest, "files": files}
+    out = {"write": write, "remove": remove, "same": len(want) - len(write), "undo": None, "between": None, "manifest": manifest, "files": files}
+    run = {"backup": hashlib.sha256(path.read_bytes()).hexdigest(), "only": sorted(only)}
+    first = _cut_off(data, run) if apply else None  # this same restore was stopped partway: its undo is this one's too
     if not apply or not (write or remove):
+        if first:
+            out["undo"] = first
+            (data / UNFINISHED).unlink()
         return out
     if now:
         undo = data / UNDO / f"{datetime.now(timezone.utc):%Y%m%d-%H%M%S-%f}.tar.gz"
         undo.parent.mkdir(exist_ok=True)
         with undo.open("xb") as fh:
             create(data, fh)
-        out["undo"] = undo
+        out["undo"], out["between"] = first or undo, undo if first else None
+        _put(data / UNFINISHED, json.dumps({**run, "undo": out["undo"].name}).encode(), time.time())
     try:
         for rel in write:
             _put(data / rel, *want[rel])
@@ -199,9 +207,22 @@ def restore(path: Path, data: Path, only: list[str] | None = None, apply: bool =
             (data / rel).unlink(missing_ok=True)
         if only and SEEDS not in want:
             _seeds(data, files, only)
+        (data / UNFINISHED).unlink(missing_ok=True)
     except OSError as e:
         raise BackupError(f"it stopped partway ({e}). Run it again, or go back with: {undo_command(out, only)}") from e
     return out
+
+
+def _cut_off(data: Path, run: dict) -> Path | None:
+    """The undo copy of a run of this same restore that was cut off in the last day, or None."""
+    try:
+        if time.time() - (data / UNFINISHED).stat().st_mtime > 86400:
+            return None  # people have used the site since: going back to before that run would lose what they saved
+        was = json.loads((data / UNFINISHED).read_bytes())
+        undo = data / UNDO / Path(was.pop("undo")).name
+    except (OSError, ValueError, KeyError):
+        return None
+    return undo if was == run and undo.exists() else None
 
 
 def _put(dst: Path, body: bytes, mtime: float):
@@ -263,6 +284,8 @@ def main() -> int:
                     print(f"  {sign} ... and {len(rels) - 20} more")
             if r["undo"]:
                 print(f"To undo: {undo_command(r, a.only)}")
+                if r["between"]:
+                    print(f"An earlier run of this restore was cut off, so that goes back to before it. What was there just now: {r['between']}")
             elif not a.apply and (r["write"] or r["remove"]):
                 print("Nothing changed yet. Add --apply to do it.")
     except (BackupError, OSError) as e:

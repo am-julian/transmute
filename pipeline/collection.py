@@ -9,6 +9,8 @@ Usage: python3 pipeline/collection.py [--label "ManaBox export"]
 from __future__ import annotations
 
 import csv
+import hashlib
+import io
 import json
 import sys
 from collections import Counter
@@ -17,7 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cardbase  # noqa: E402
-from common import DATA  # noqa: E402
+from common import DATA, write_whole  # noqa: E402
 
 
 def _num(v):
@@ -29,7 +31,8 @@ def _num(v):
 
 def build(label: str = "ManaBox export", cb=None) -> dict:
     cb = cb or cardbase.load()
-    rows = list(csv.DictReader(open(cardbase.COLLECTION, newline="")))
+    raw = cardbase.COLLECTION.read_bytes()
+    rows = list(csv.DictReader(io.StringIO(raw.decode(), newline="")))
     cards, unresolved = [], 0
     seen_keys: dict[str, int] = {}  # a list can repeat a printing on separate lines: keys stay unique
     by_set = None  # (set, collector number) -> Scryfall ID, for lists with no Scryfall ID column (a friend's export)
@@ -78,6 +81,7 @@ def build(label: str = "ManaBox export", cb=None) -> dict:
             "roles": list(c.roles),
         })
     return {"generatedAt": datetime.now(timezone.utc).isoformat(), "sourceLabel": label,
+            "csv": hashlib.sha256(raw).hexdigest(),  # the list these rows came from: src/app/api/bootstrap/route.ts checks it
             "stats": stats(cards, unresolved), "cards": cards}
 
 
@@ -110,7 +114,7 @@ def stats(cards: list[dict], unresolved: int) -> dict:
 def main():
     label = sys.argv[sys.argv.index("--label") + 1] if "--label" in sys.argv else "ManaBox export"
     out = build(label)
-    cardbase.COLLECTION_JSON.write_text(json.dumps(out, ensure_ascii=False))
+    write_whole(cardbase.COLLECTION_JSON, json.dumps(out, ensure_ascii=False))
     s = out["stats"]
     print(f"collection.json: {s['rows']} rows, {s['unique']} unique, {s['copies']} copies, "
           f"${s['marketValue']:.0f} market, {s['unresolved']} unresolved")

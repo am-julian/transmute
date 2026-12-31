@@ -1,4 +1,4 @@
-"""The lab day by day: the hit rate and the Claude it took (Dec 24, 2026: "% successful" may become the north star).
+"""The lab day by day: the hit rate and the Claude it took (since Dec 24, 2026).
 
 Hit rate: of the commanders whose testing is finished, the share that count. Finished means counted (strength.PROVEN) or
 given up on (strength.status). Those still playing, or provisional (no combo check yet), are left out and shown as their own number, or the rate would look low

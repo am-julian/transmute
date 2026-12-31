@@ -200,6 +200,24 @@ def _slug_fits(s: str, base: str) -> bool:
     return re.fullmatch(re.escape(stem) + r"(?:--v\d+)?" + budget + re.escape(fin), s) is not None
 
 
+def _just_saved(deck: dict, base: str, who: str) -> dict | None:
+    """Their own deck of this commander, playstyle and mode that was saved minutes ago with exactly these cards, if any."""
+    import json
+    import time
+    from common import DECKS, SENT_AGAIN
+
+    for p in DECKS.glob("*.json"):
+        if not _slug_fits(p.stem, base) or time.time() - p.stat().st_mtime > SENT_AGAIN:
+            continue
+        try:
+            d = json.loads(p.read_text())
+        except (OSError, ValueError):
+            continue
+        if d.get("moxfield") == deck["moxfield"] and (d.get("creator") or "owner") == who and d.get("budget") == deck.get("budget"):
+            return d
+    return None
+
+
 def deck_prefs(prefs: dict, cmd) -> dict:
     """The preferences one commander's deck is built with. Shared with the reveal card's preview (readiness.check), so
     what it shows is the deck that gets saved."""
@@ -220,16 +238,25 @@ def mark_partner(deck: dict, cmd):
 
 def build_for(name: str, save: bool = True, cb=None, prefs=None, use_plan: bool = True,
               redraft: bool = False, instruction: str | None = None, playstyle=None, mode: str = "free",
-              budget: float | None = None, slug: str | None = None, new: bool = False) -> dict:
+              budget: float | None = None, slug: str | None = None, new: bool = False, locked: bool = False, creator: str | None = None,
+              once: str | None = None, keep: set[str] | frozenset = frozenset()) -> dict:
     """One commander (optionally shaped by a playstyle) in, one finished deck out.
 
     mode "free": owned cards only (a full, legal 100). mode "finish": up to $100 of buys.
     slug: save over this deck (a rebuild, Replace, Re-plan). new: save beside any deck already there.
+    locked: the caller already holds swap.lock.
+    creator: the playgroup rater whose deck this is, in it from its first save (an unmarked deck is the owner's).
+    once: with new, who asks ("owner" or a rater's id). The same build sent again (its answer was lost, or it's still
+    running) hands back the deck the first one saved, not a second copy.
+    keep: decks that must stay as they are (an eval round is on): a build that would go over one isn't saved.
     """
+    import contextlib
     from finish import write
     import plan as plans
     import readiness
+    import swap
 
+    before = _cards_saved(slug) if slug and save else None  # first: a swap from here on is one this build hasn't seen
     cb = cb or cardbase.load()
     prefs = prefs or load_prefs()
     cmd = cb.find(name)
@@ -265,10 +292,34 @@ def build_for(name: str, save: bool = True, cb=None, prefs=None, use_plan: bool 
     if ps:
         deck["theme_label"] = ps["label"]
     deck["readout"] = readiness.readout(cb, cmd, gp or readiness.generic_plan(cb, cmd, ps), None, ps, deck=deck)
-    naming.stamp(deck, deck["slug"])
-    if save and deck["valid"]:
+    if creator:
+        deck["creator"] = creator
+    if not (save and deck["valid"]) or deck["slug"] in keep:
+        naming.stamp(deck, deck["slug"])
+        return deck
+    with contextlib.nullcontext() if locked else swap.lock():
+        if new and once and (same := _just_saved(deck, base, once)):
+            return same
+        if slug and (now := _cards_saved(slug)) != before:  # changed while this ran, minutes when Claude rewrote the plan
+            if now is None:
+                raise ValueError("That deck was deleted while this ran.")
+            # Its new bans and adds count too. From the plan on file: no Claude call while other changes wait.
+            return build_for(name, cb=cb, use_plan=use_plan and plans.path_for(cmd.name, ps).exists(), playstyle=playstyle, mode=mode, budget=budget, slug=slug, locked=True, creator=creator)
+        if new and (free := next_free_slug(base)) != deck["slug"]:  # another build took this name while this one ran
+            deck["slug"], deck["version"] = free, version_of(free)
+            deck.pop("title", None), deck.pop("parent", None)
+        naming.stamp(deck, deck["slug"])
         write(deck)
     return deck
+
+
+def _cards_saved(deck_slug: str) -> list | None:
+    """The cards of the deck saved at this slug, to tell whether it changed. None: there is no such deck."""
+    import json
+    from common import DECKS
+
+    p = DECKS / f"{Path(deck_slug).name}.json"
+    return sorted((c["name"], c.get("qty") or 1) for c in json.loads(p.read_text())["cards"]) if p.exists() else None
 
 
 ROLE_VERB = {"ramp": "ramps", "draw": "draws cards", "removal": "removes a threat", "wipe": "wipes the board",

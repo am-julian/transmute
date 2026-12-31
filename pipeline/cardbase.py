@@ -275,7 +275,14 @@ def seed_collection() -> bool:
     sample = DATA / "collections" / "demo.csv"
     if COLLECTION_ID or COLLECTION.exists() or not sample.exists():
         return False
-    shutil.copyfile(sample, COLLECTION)
+    tmp = COLLECTION.with_name(f".{COLLECTION.name}.{os.getpid()}.tmp")
+    shutil.copyfile(sample, tmp)
+    try:
+        os.link(tmp, COLLECTION)  # all of it or nothing, and never over a list that was uploaded meanwhile
+    except FileExistsError:
+        return False
+    finally:
+        tmp.unlink(missing_ok=True)
     return True
 
 

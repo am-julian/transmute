@@ -30,7 +30,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cardbase  # noqa: E402
-from common import DATA, fits, slug  # noqa: E402
+from common import DATA, append_row, fits, slug, write_whole  # noqa: E402
 from taxonomy import THEMES  # noqa: E402
 
 PLANS = DATA / "plans"
@@ -409,7 +409,7 @@ def archive(path: Path, plan: dict):
     old.mkdir(parents=True, exist_ok=True)
     text = json.dumps(plan, indent=1, ensure_ascii=False)
     key = hashlib.sha1("|".join(_labels(plan)).encode()).hexdigest()[:8]
-    (old / f"{path.stem}--{key}.json").write_text(text)
+    write_whole(old / f"{path.stem}--{key}.json", text)
 
 
 def save(name: str, plan: dict, ps=None):
@@ -419,7 +419,7 @@ def save(name: str, plan: dict, ps=None):
         was = json.loads(path.read_text())
         if _labels(was) and _labels(was) != _labels(plan):
             archive(path, was)
-    path.write_text(json.dumps(plan, indent=1, ensure_ascii=False))
+    write_whole(path, json.dumps(plan, indent=1, ensure_ascii=False))
 
 
 def built_with(name: str, deck: dict, ps=None) -> dict | None:
@@ -766,7 +766,7 @@ def add_shared_lesson(lesson: str) -> bool:
     if not lesson or lesson in cur:
         return False
     SHARED.parent.mkdir(parents=True, exist_ok=True)
-    SHARED.write_text(json.dumps({"lessons": [*cur, lesson]}, indent=1, ensure_ascii=False))
+    write_whole(SHARED, json.dumps({"lessons": [*cur, lesson]}, indent=1, ensure_ascii=False))
     return True
 
 
@@ -1462,9 +1462,11 @@ def get(cb, cmd, redraft: bool = False, instruction: str | None = None, ps: dict
     plan = load(cmd.name, ps)
     if plan and not redraft and not instruction:
         return plan
+    import swap
+
     lessons = list((plan or {}).get("lessons", []))
-    if instruction:
-        lessons.append(instruction.strip())
+    if instruction:  # one sent again, after a lost answer say, counts once, as the latest
+        lessons = [x for x in lessons if x != instruction.strip()] + [instruction.strip()]
     from common import UserError
 
     try:
@@ -1474,7 +1476,11 @@ def get(cb, cmd, redraft: bool = False, instruction: str | None = None, ps: dict
     except Exception as e:  # noqa: BLE001
         print(f"plan: couldn't draft for {cmd.name}: {e}", file=sys.stderr)
         return load(cmd.name, ps)
-    save(cmd.name, plan, ps)
+    # The draft took minutes: a note rated meanwhile put its lesson on the plan this one replaces.
+    with swap.turn():
+        meanwhile = [x for x in (load(cmd.name, ps) or {}).get("lessons", []) if x not in lessons]
+        plan["lessons"] = [*plan.get("lessons", []), *meanwhile]
+        save(cmd.name, plan, ps)
     return plan
 
 
@@ -1489,7 +1495,7 @@ def plans_today(who: str) -> int:
         return 0
     today = datetime.now(timezone.utc).date().isoformat()
     n = 0
-    for line in PLAN_LOG.read_text().splitlines():
+    for line in PLAN_LOG.read_text(errors="replace").splitlines():
         try:
             row = json.loads(line)
         except ValueError:
@@ -1510,15 +1516,17 @@ def check_plan_cap(who: str):
 def log_plan(who: str, commander: str, ps=None):
     row = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "who": who, "commander": commander,
            "playstyle": _ps_key(ps)}
-    with PLAN_LOG.open("a") as fh:
-        fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+    append_row(PLAN_LOG, row, ensure_ascii=False)
+
+
+def list_sig(cards: list) -> str:
+    return hashlib.sha1("\n".join(sorted(c.name for c in cards)).encode()).hexdigest()[:12]
 
 
 def for_list(cb, cmd, cards: list, key: str) -> dict | None:
     """The plan for a pasted deck, stored apart from the commander's own plan under `key`. Redrafted only when
     the list changes. None if Claude can't be reached (the caller falls back to the commander's plan)."""
-    import hashlib
-    sig = hashlib.sha1("\n".join(sorted(c.name for c in cards)).encode()).hexdigest()[:12]
+    sig = list_sig(cards)
     plan = load(cmd.name, key)
     if plan and plan.get("list_sig") == sig:
         return plan

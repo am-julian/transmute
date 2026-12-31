@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import contextlib
 import json
+import os
 import sys
 from pathlib import Path
 from types import SimpleNamespace
@@ -28,11 +29,122 @@ def lock():
     """One change at a time to the prefs and saved decks: a note's answer can land while another swap is running."""
     import fcntl
 
+    import unfinished
+
     path = DATA / "cache" / "swap.lock"
     path.parent.mkdir(parents=True, exist_ok=True)
+    global _inside, _noted
     with path.open("w") as f:
         fcntl.flock(f, fcntl.LOCK_EX)
-        yield
+        # What was cut off, whoever finds it: a note whose save had begun is finished, with the card it put in; any other
+        # change is put back.
+        if unfinished.keeps_swap():
+            BEFORE.unlink(missing_ok=True)
+        _put_back()
+        unfinished.finish_inside()
+        _inside, _noted = True, False
+        try:
+            yield
+        except BaseException:
+            if _noted:
+                _put_back()
+            raise
+        else:
+            if _noted:
+                BEFORE.unlink(missing_ok=True)  # all of it is saved
+        finally:
+            _inside = _noted = False
+
+
+def turn():
+    """lock(), for what is also called inside one: this process holding it already is enough (taken twice, it waits forever)."""
+    return contextlib.nullcontext() if _inside else lock()
+
+
+# A swap saves the deck, its list to download, the bans and a row of feedback, one after the other. Stopped in between, the
+# deck had changed but nothing said so: a rebuild brought the old card back, there was nothing to undo, and trying again
+# was refused. So before the first of them is saved, this file holds what they all were, until the last one is.
+BEFORE = DATA / "cache" / "swap-before.json"
+_inside = _noted = False  # this process holds the lock; and has noted what its change writes over
+
+
+def keep_before(deck_slug: str):
+    """Note what a change to this deck is about to write over, before its first save. Only inside lock(): outside it (a check
+    that calls change() by itself) nothing would take the note away again."""
+    global _noted
+    if not _inside:
+        return
+    if BEFORE.exists():
+        raise RuntimeError("an earlier change was cut off and couldn't be put back yet")
+    import feedback
+
+    files = [DECKS / f"{deck_slug}.json", DECKS / f"{deck_slug}.txt", feedback.PREFS]
+    _whole(BEFORE, json.dumps({"files": {_name(p): p.read_text() if p.exists() else None for p in files}, "log": _name(feedback.LOG),
+                               "log_size": feedback.LOG.stat().st_size if feedback.LOG.exists() else 0}, ensure_ascii=False))
+    _noted = True
+
+
+def noted() -> bool:
+    """Whether this process is inside a change that has noted what it writes over."""
+    return _noted
+
+
+def keep():
+    """Keep the change made inside this lock whatever happens next: what follows it has its own record (unfinished.py)."""
+    global _noted
+    BEFORE.unlink(missing_ok=True)
+    _noted = False
+
+
+def _name(p: Path) -> str:
+    return os.path.relpath(p, DATA)  # a copy of the site's data elsewhere is put back there
+
+
+def _put_back():
+    """If a change was cut off before all of it was saved, put everything back as it was: trying again is then safe. Where that
+    can't be done now (the disk is full), the note stays for the next try, and reading and deleting go on."""
+    try:
+        was = json.loads(BEFORE.read_text())
+        files, log, size = was["files"].items(), DATA / was["log"], int(was["log_size"])
+    except FileNotFoundError:
+        return  # nothing was cut off
+    except OSError as e:
+        print(f"swap: a change that was cut off isn't put back yet: {e}", file=sys.stderr)
+        return
+    except (ValueError, TypeError, KeyError, AttributeError):  # a damaged disk, say: a cut-off save can't do this, it's moved into place whole
+        print("swap: the record of a change that was cut off can't be read, and is dropped", file=sys.stderr)
+        with contextlib.suppress(OSError):
+            BEFORE.unlink()
+        return
+    try:
+        for name, text in files:
+            p = DATA / name
+            if text is None:
+                p.unlink(missing_ok=True)
+            elif not p.exists() or p.read_text() != text:
+                _whole(p, text)
+        if log.exists() and log.stat().st_size > size:  # its row, or half of it
+            os.truncate(log, size)
+        BEFORE.unlink()
+    except OSError as e:
+        print(f"swap: a change that was cut off isn't put back yet: {e}", file=sys.stderr)
+
+
+def finish_cut_off():
+    """Before anything is read: a change that was cut off is put back (api.py, at the start of every request)."""
+    if BEFORE.exists():
+        with lock():
+            pass
+
+
+def _whole(path: Path, text: str):
+    tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
+    try:
+        tmp.write_text(text)
+        os.replace(tmp, path)
+    except OSError:
+        tmp.unlink(missing_ok=True)
+        raise
 
 
 def is_land(c) -> bool:
@@ -53,10 +165,10 @@ def cards_for(deck_slug: str | None, cb=None):
     return cardbase.for_deck(json.loads(p.read_text()) if p and p.exists() else {}, cb)
 
 
-def context(cb, deck_slug: str):
+def context(cb, deck_slug: str, back: str | None = None):
     from adds import _context
 
-    return _context(cb, deck_slug)
+    return _context(cb, deck_slug, back)
 
 
 def ranked(cb, ctx, out, banned: set[str] = frozenset()) -> list[tuple]:
@@ -198,6 +310,7 @@ def change(cb, ctx, out, into, reason: str | None = None) -> dict:
     out_deck = {**deck, **new, **{k: deck[k] for k in ("slug", "budget", "mode", "theme", "theme_label", "commander") if k in deck}}
     if json.loads((DECKS / f"{deck['slug']}.json").read_text()) != deck:  # a rebuild finished while this ran: don't undo it
         raise ValueError("The deck changed while this ran. Try again.")
+    keep_before(deck["slug"])
     write(out_deck)
     return out_deck
 

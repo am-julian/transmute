@@ -119,7 +119,7 @@ export function DecksPage() {
           <h1 className="tm-h1">{guest ? "Showcase" : readOnly ? "Sample decks" : "Decks"}</h1>
           <p className="mt-2 text-ink-muted">
             {guest ? (
-              "Sample decks built from a real MTG collection, tested in simulated games against precons."
+              "Sample decks, tested in simulated games against precons."
             ) : readOnly ? `Built from ${owner ? `${owner}’s` : "the owner’s"} collection.` : "Every deck you’ve transmuted or imported."}
           </p>
         </div>

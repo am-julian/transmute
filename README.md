@@ -54,7 +54,7 @@ npm run dev     # downloads Scryfall's card data first, then serves http://127.0
 npm test        # offline checks: no Claude calls
 ```
 
-It starts with a sample collection: six precons plus about 1,500 inexpensive staples, not a real player's list. Upload your own ManaBox CSV on the Collection page. Git ignores it, so your list stays on your computer.
+It starts with a sample collection: six precons plus about 1,500 inexpensive staples, not a real player's list. Upload your own ManaBox CSV on the Collection page. Git ignores it and the decks you build from it. A note you type on a deck can change a shipped file in `data/plans/` or `data/lessons/`, so check `git status` before you commit.
 
 To play games, `python3 pipeline/sim.py setup` builds Forge in about 10 minutes.
 

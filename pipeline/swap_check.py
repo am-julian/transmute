@@ -118,6 +118,8 @@ if (DATA / "scryfall" / "oracle-cards.jsonl.gz").exists():
 
     cb = cardbase.load()
     adds.DECKS = swap.DECKS = finish.DECKS = tmp
+    import unfinished
+    swap.BEFORE, unfinished.FILE = tmp / "swap-before.json", tmp / "unfinished.json"  # a killed check leaves nothing behind for the real decks
     names = lambda d: sorted(c["name"] for c in d["cards"] for _ in range(c.get("qty") or 1))  # noqa: E731
     # Irulan's first deck was built from a plan that has since been rewritten (a full rebuild changes 28 cards of it).
     for slug in ("princess-irulan-corrino", "ghalta-primal-hunger--finish"):

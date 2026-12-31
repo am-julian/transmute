@@ -13,6 +13,9 @@ Usage: python3 pipeline/feedback.py "Meren of Clan Nel Toth" "Card Name" "too sl
 """
 from __future__ import annotations
 
+import contextlib
+import fcntl
+import hashlib
 import json
 import re
 import os
@@ -26,7 +29,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cardbase  # noqa: E402
 import offsite  # noqa: E402
-from common import DATA, PREFS, load_prefs, slug  # noqa: E402
+from common import DATA, PREFS, SENT_AGAIN, append_row, load_prefs, slug, write_whole  # noqa: E402
 from shells import rebuild_like, saved_deck  # noqa: E402
 
 LOG = DATA / "feedback.jsonl"
@@ -34,7 +37,7 @@ ACTIONS = {"replace", "ban_everywhere", "keep"}
 
 
 def _save_prefs(prefs: dict):
-    PREFS.write_text(json.dumps(prefs, indent=1))
+    write_whole(PREFS, json.dumps(prefs, indent=1))
 
 
 def _deck_names(commander: str, deck_slug: str | None = None) -> set[str]:
@@ -43,15 +46,19 @@ def _deck_names(commander: str, deck_slug: str | None = None) -> set[str]:
 
 
 def _log(entry: dict):
-    with LOG.open("a") as f:
-        f.write(json.dumps({"ts": time.time(), **entry}) + "\n")
+    append_row(LOG, {"ts": time.time(), **entry})
     offsite.nudge()
 
 
 def history(commander: str) -> list[dict]:
     if not LOG.exists():
         return []
-    rows = [json.loads(line) for line in LOG.read_text().splitlines() if line.strip()]
+    rows = []
+    for line in LOG.read_text().splitlines():
+        try:
+            rows.append(json.loads(line))
+        except ValueError:
+            continue  # a blank line, or one a crash cut off
     told = {r["follows"] for r in rows if r.get("follows")}  # a swap whose note was answered later is one change, not two
     return [r for r in rows if r.get("commander") == commander and r["ts"] not in told][::-1]
 
@@ -91,7 +98,7 @@ def replace(commander: str, card: str, scope: str = "commander", cb=None, log: b
             _ban(prefs, cmd.name, c.name, scope)
             _save_prefs(prefs)
             before = _deck_names(cmd.name, deck_slug)
-            deck = rebuild_like(deck_slug, cmd.name, cb=cb, prefs=prefs)
+            deck = rebuild_like(deck_slug, cmd.name, cb=cb, prefs=prefs, locked=True)
             after = {d["name"] for d in deck["cards"] if not d.get("qty")}
             deck["added"] = sorted(after - before) if before else []
         deck["removed"] = c.name
@@ -117,6 +124,13 @@ def _stand_in(ctx, commander: str, card: str, deck_slug: str | None):
             return found
 
 
+def _banned_everywhere(commander: str, card: str) -> bool:
+    """Did a change to this commander's decks put the card on the never list, since it was last undone? (No history: yes.)"""
+    rows = [r["action"] for r in history(commander) if r.get("card") == card and r.get("action") in ("replace", "ban_everywhere", "undo")
+            and r.get("of") != "add"]  # undoing an added card lifts no ban
+    return not rows or "ban_everywhere" in rows[:rows.index("undo") if "undo" in rows else None]
+
+
 def unban(commander: str, card: str, deck_slug: str | None = None, cb=None) -> dict:
     """Undo a replace or ban. In the deck it left, the card goes back in for the one that took its place."""
     import swap
@@ -125,7 +139,8 @@ def unban(commander: str, card: str, deck_slug: str | None = None, cb=None) -> d
         prefs = load_prefs()
         bans = prefs.get("commander_bans", {}).get(commander, [])
         prefs.setdefault("commander_bans", {})[commander] = [n for n in bans if n != card]
-        prefs["never"] = [n for n in prefs.get("never", []) if n != card]
+        if _banned_everywhere(commander, card):  # not one that another commander's deck banned everywhere
+            prefs["never"] = [n for n in prefs.get("never", []) if n != card]
         _save_prefs(prefs)
         _log({"commander": commander, "card": card, "note": None, "action": "undo", "reply": None, "slug": deck_slug})
         return prefs
@@ -133,14 +148,14 @@ def unban(commander: str, card: str, deck_slug: str | None = None, cb=None) -> d
     with swap.lock():
         was = swap.saved(deck_slug)
         if not was:
-            return rebuild_like(deck_slug, commander, prefs=lift())
+            return rebuild_like(deck_slug, commander, prefs=lift(), locked=True)
         cb = swap.cards_for(deck_slug, cb)
         c = cb.find(card)
         if not c:
             raise ValueError(f"Couldn't find {card}")
-        ctx = swap.context(cb, deck_slug)
+        ctx = swap.context(cb, deck_slug, back=c.name)
         if swap.in_deck(ctx, c.name):
-            deck = was
+            deck = {**was, "added": [c.name]}  # pressed twice, or again after an undo that was cut off: it's back, so say so
         else:
             out = _stand_in(ctx, commander, card, deck_slug)
             if out:
@@ -391,18 +406,35 @@ def _with_what(cb, ctx, out, now, text: str) -> tuple[list, list, list[str]]:
     return can, wanted, no
 
 
+@contextlib.contextmanager
+def one_try(*what: str):
+    """The same note sent again waits for the first try's answer, which can take Claude a minute, and then hands that back.
+    Other notes don't wait, but for the odd one that shares a lock file (there are 256 at most). A try that dies lets go."""
+    path = DATA / "cache" / f"note-{hashlib.sha1(json.dumps(what).encode()).hexdigest()[:2]}.lock"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        yield
+
+
 def answer(commander: str, card: str, text: str, into: str, deck_slug: str, cb=None) -> dict:
     """Claude's answer to a note on a card that's already been swapped: a reply, and another card for the slot if one
     suits the note better. Runs after the swap, so the player never waits for it."""
     import evals
     import plan as plans
     import swap
+    import unfinished
 
     cb = swap.cards_for(deck_slug, cb)
     c, cmd, now = cb.find(card), cb.find(commander), cb.find(into)
     deck = swap.saved(deck_slug)
     if not c or not cmd or not now or not deck:
         raise ValueError("That deck or card isn't here any more.")
+    was = next((r for r in history(cmd.name) if r.get("card") == c.name and r.get("slug") == deck_slug), {})
+    again = was.get("note") == text and time.time() - was["ts"] < SENT_AGAIN
+    if again and "lesson" in was:  # the same note, sent again: Claude has answered it
+        return {**{k: was[k] for k in ("action", "reply", "added", "card", "lesson")},
+                **({"deck": {**deck, "added": was["added"]}} if was["added"] not in ([], [now.name]) else {})}
     ctx = swap.context(cb, deck_slug)
     gp = ctx[2] or {}
     labels = lambda x: ", ".join(gp["steps"][i]["label"] for i in plans.card_steps(gp, x)) if gp.get("steps") else ""  # noqa: E731
@@ -424,8 +456,9 @@ def answer(commander: str, card: str, text: str, into: str, deck_slug: str, cb=N
     except Exception as e:  # noqa: BLE001  no Claude: the swap stands, unless the note itself says which card to put in
         if not wanted:
             out = {"action": "replace", "added": [now.name], "reply": said(f"Couldn't weigh in: {e}.")}
-            if last:
-                _log({"commander": cmd.name, "card": c.name, "note": text, **out, "slug": deck_slug, "follows": last["ts"]})
+            if last and not again:
+                with swap.lock():  # a swap that's cut off puts the history back to where it began: nothing else may land in between
+                    _log({"commander": cmd.name, "card": c.name, "note": text, **out, "slug": deck_slug, "follows": last["ts"]})
             return {**out, "card": c.name, "offline": True}
         got = {"pick": wanted[0].name, "reply": f"Couldn't weigh in: {e}."}
         offline = True
@@ -452,15 +485,14 @@ def answer(commander: str, card: str, text: str, into: str, deck_slug: str, cb=N
             _save_prefs(prefs)
         else:
             everywhere = False
-        if lesson:
-            if got.get("lesson_scope") == "all":  # a rule for every deck: Ghalta's note can fix the next commander too
-                plans.add_shared_lesson(lesson)
-            else:
-                plans.add_lesson(cmd.name, lesson, ctx[0].get("playstyle"))
         out = {"action": "keep" if undone else "ban_everywhere" if everywhere else "replace", "reply": said(*done, str(got.get("reply") or "")),
                "added": [] if undone else [now.name]}
-        _log({"commander": cmd.name, "card": c.name, "note": text, **out, "lesson": lesson or None, "slug": deck_slug,
-              "lesson_scope": got.get("lesson_scope") if lesson else None, "follows": last.get("ts")})
+        # "all": a rule for every deck. Ghalta's note can fix the next commander too.
+        teach = {"to": "all" if got.get("lesson_scope") == "all" else "commander", "text": lesson, "commander": cmd.name, "playstyle": ctx[0].get("playstyle")}
+        unfinished.save(LOG, json.dumps({"ts": time.time(), "commander": cmd.name, "card": c.name, "note": text, **out, "lesson": lesson or None,
+                                         "slug": deck_slug, "lesson_scope": got.get("lesson_scope") if lesson else None, "follows": last.get("ts")}),
+                        teach if lesson else None)
+    offsite.nudge()
     return {**out, "card": c.name, "lesson": lesson or None, **({"deck": {**deck, "added": [now.name]}} if deck else {})}
 
 
@@ -482,17 +514,19 @@ def note(commander: str, card: str, text: str, cb=None, deck_slug: str | None = 
     if isinstance(lesson, str) and lesson.strip():
         import plan as plans
 
-        if decision.get("lesson_scope") == "all":  # a rule for every deck: Ghalta's note can fix the next commander too
-            plans.add_shared_lesson(lesson.strip())
-        else:
-            plans.add_lesson(cmd.name, lesson.strip(), ps_key)
+        with swap.lock():
+            if decision.get("lesson_scope") == "all":  # a rule for every deck: Ghalta's note can fix the next commander too
+                plans.add_shared_lesson(lesson.strip())
+            else:
+                plans.add_lesson(cmd.name, lesson.strip(), ps_key)
     out = {"action": decision["action"], "reply": decision["reply"], "card": c.name, "lesson": lesson or None}
     if decision["action"] != "keep":
         out["deck"] = replace(cmd.name, c.name, "everywhere" if decision["action"] == "ban_everywhere" else "commander",
                               cb=cb, log=False, deck_slug=deck_slug)
-    _log({"commander": cmd.name, "card": c.name, "note": text, "action": decision["action"], "reply": decision["reply"],
-          "lesson": lesson or None, "lesson_scope": decision.get("lesson_scope") if lesson else None,
-          "added": out.get("deck", {}).get("added", [])})
+    with swap.lock():
+        _log({"commander": cmd.name, "card": c.name, "note": text, "action": decision["action"], "reply": decision["reply"],
+              "lesson": lesson or None, "lesson_scope": decision.get("lesson_scope") if lesson else None,
+              "added": out.get("deck", {}).get("added", [])})
     return out
 
 

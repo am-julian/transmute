@@ -1,5 +1,5 @@
 {
- "about": "The first round of lesson tests (sim/LESSON-TESTS.md). The deck lessons of the Dec 29 and 30 notes join `lessons` on Dec 31, before anything is written down. `asked`: the round of blind predictions a lesson was in, word for word.",
+ "about": "The first round of lesson tests (sim/LESSON-TESTS.md). `asked`: the round of blind predictions a lesson was in, word for word. `not`: the commanders of the game the lesson came from.",
  "always": [
   "Extra combats are not extra turns: they give no new untap, upkeep or draw step."
  ],
@@ -181,6 +181,17 @@
    "moves": [
     "mv",
     -1
+   ]
+  },
+  {
+   "id": "indestructible-answer",
+   "fit": "every",
+   "for": "Every deck",
+   "text": "Among a deck's removal, want some that works on a creature that can't be destroyed: exile, bounce, a sacrifice effect or -X/-X. A build can set this aside when its colours have little of it.",
+   "asked": "2026-12-31-second",
+   "not": [
+    "Vazi, Keen Negotiator",
+    "Valduk, Keeper of the Flame"
    ]
   }
  ]

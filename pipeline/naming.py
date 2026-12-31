@@ -18,7 +18,7 @@ import json
 import re
 from pathlib import Path
 
-from common import DECKS
+from common import DECKS, write_whole
 
 _BUDGET_TAG = re.compile(r"--b\d+(?:-\d+)?(?=--finish$)")
 
@@ -173,7 +173,7 @@ def base_deleted(base_slug: str):
     """Mark the upgrades of a deck being deleted, so a later deck doesn't take its slug and become their base."""
     for s, d in upgrades_of_slug(base_slug):
         d["base_deleted"] = base_slug
-        (DECKS / f"{s}.json").write_text(json.dumps(d, indent=1, ensure_ascii=False))
+        write_whole(DECKS / f"{s}.json", json.dumps(d, indent=1, ensure_ascii=False))
 
 
 def upgrades_of(base_slug: str) -> list[tuple[str, dict]]:
@@ -225,5 +225,5 @@ def rename(slug: str, title: str) -> dict:
         raise ValueError("That deck isn't saved.")
     d = json.loads(p.read_text())
     d["title"] = title
-    p.write_text(json.dumps(d, indent=1, ensure_ascii=False))
+    write_whole(p, json.dumps(d, indent=1, ensure_ascii=False))
     return {"slug": p.stem, "title": title}

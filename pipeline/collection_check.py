@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Checks that a real card list can't end up in git: the collection starts as a copy of the sample, one that's already
-there is never overwritten, and git ignores it. No card data needed.
+there is never overwritten, and git ignores it, half-saved copies of it, the decks built from it and
+everything else you save. No card data needed.
 Usage: python3 pipeline/collection_check.py"""
+import hashlib
+import json
 import subprocess
 import sys
 import tempfile
@@ -11,7 +14,20 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cardbase  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-SAMPLE = "data/collections/demo.csv"
+SHIPPED = {  # sha256, first 16; pipeline/demo_collection.py writes a new sample on purpose, then change it here
+    "collections/demo.csv": "4247a3a5fca23998",
+    "decks/anim-pakal-thousandth-moon.json": "59487c9a7188750f",
+    "decks/anim-pakal-thousandth-moon.txt": "4c5fdea2e18bd249",
+    "decks/the-scarab-god.json": "7a9e7d1712ed1709",
+    "decks/the-scarab-god.txt": "e7bb3268db1bb6cc",
+    "decks/zacama-primal-calamity.json": "a70b3877d3b0c1c2",
+    "decks/zacama-primal-calamity.txt": "053dc8b6fc16c4ab",
+}
+PRIVATE = ["collection.csv", ".collection.csv.123.tmp", "collection.csv.restore-tmp", "collection.json", "collection--r1.json", "collections/r1.csv",
+           "collections/.r1.csv.123.tmp", "collection-sources/r1/idle/a.txt", "demo_owned.csv", "decks/my-deck.json", "decks/my-deck.txt", "decks/r1/my-deck.json",
+           "decks/history/my-deck.json", "decks/.my-deck.json.123.tmp", "bench/runs/a.json", "bench/latest.md", "plans/my-commander.json", "plans/old/a.json",
+           "plans/a--imported.json", "lessons/goad.json", "evals/r1.json", "human/a.txt", "ratings.jsonl", "feedback.jsonl", "waitlist.jsonl", "prefs.json", "unfinished.json",
+           ".restore-undo/a.tar.gz", ".seed-backup/a", "anything-new.json"]
 fails = []
 
 
@@ -33,13 +49,18 @@ with tempfile.TemporaryDirectory() as tmp:
     cardbase.COLLECTION, cardbase.COLLECTION_ID = data / "collections/r1.csv", "r1"
     check("another collection is never filled in", (cardbase.seed_collection(), cardbase.COLLECTION.exists()), (False, False))
 
-check("the sample is in the repo", (ROOT / SAMPLE).exists(), True)
+# What git holds must be the samples as they shipped: with your own cards saved over one, this fails before you push.
+for name, want in SHIPPED.items():
+    f = ROOT / "data" / name
+    check(f"data/{name} is as it shipped (to put it back: git checkout data/{name})", f.exists() and hashlib.sha256(f.read_bytes()).hexdigest()[:16], want)
 if (ROOT / ".git").exists():
     git = lambda *a: subprocess.run(["git", "-C", str(ROOT), *a], capture_output=True, text=True)  # noqa: E731
-    for f in ("data/collection.csv", "data/collection.json", "data/collections/r1.csv", "data/collection--r1.json"):
-        check(f"git ignores {f}", git("check-ignore", "-q", "--no-index", f).returncode, 0)
-    tracked = [f for f in git("ls-files", "data").stdout.split() if f.startswith("data/collection")]
-    check("the sample is the only collection in git", tracked, [SAMPLE])
+    for f in PRIVATE:
+        check(f"git ignores data/{f}", git("check-ignore", "-q", "--no-index", f"data/{f}").returncode, 0)
+    tracked = [f.removeprefix("data/") for f in git("ls-files", "data/collection*", "data/decks").stdout.split()]
+    check("the samples are the only card lists and decks in git", sorted(tracked), sorted(SHIPPED))
+    for f in git("ls-files", "data/plans").stdout.split():
+        check(f"{f} holds none of your notes", json.loads((ROOT / f).read_text()).get("lessons") or [], [])
 else:
     print("collection_check: not a git checkout, so what git ignores wasn't checked")
 

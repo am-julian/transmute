@@ -46,7 +46,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bracket  # noqa: E402
 import cardbase  # noqa: E402
-from common import COLLECTION_ID, COLLECTION_JSON, DATA, DECKS, PREFS, load_prefs  # noqa: E402
+import unfinished  # noqa: E402
+from common import COLLECTION_ID, COLLECTION_JSON, DATA, DECKS, PREFS, load_prefs, write_whole  # noqa: E402
 
 
 def binder_value(d: dict) -> float:
@@ -289,8 +290,18 @@ def _bracket(d: dict, slug_: str | None = None) -> dict:
     return b
 
 
+# These read a saved deck and write it back, or remove it: they wait for a swap that is still saving, which would otherwise
+# lose the new name, or bring the deck back. Every other change to a saved deck takes the same lock itself (swap.py).
+TAKES_TURNS = {"rename_deck", "delete_deck"}
+
+
 def _answer(req: dict):
     """The op's reply. One that is a whole deck, from whichever op, carries its bracket."""
+    if req.get("op") in TAKES_TURNS:
+        import swap
+
+        with swap.lock():
+            return _run(req)
     out = _run(req)
     if isinstance(out, dict) and isinstance(out.get("commander"), dict) and isinstance(out.get("cards"), list):
         out["bracket"] = _bracket(out, out.get("slug"))
@@ -298,6 +309,10 @@ def _answer(req: dict):
 
 
 def run(req: dict):
+    if (DATA / "cache" / "swap-before.json").exists():  # a swap is still saving, or was cut off halfway
+        import swap
+
+        swap.finish_cut_off()
     op, rater = req.get("op"), str(req.get("rater") or "owner")
     if rater == "owner" or not _eval_order():
         return _answer(req)
@@ -349,16 +364,15 @@ def _run(req: dict):
 
         cb = cardbase.load()
         if not COLLECTION_ID:  # the theme rankings are the owner's; another collection only refreshes its own page
-            (DATA / "archetypes.json").write_text(json.dumps(archetypes.score_themes(cb=cb), ensure_ascii=False))
-        COLLECTION_JSON.write_text(json.dumps(collection.build(req.get("label", "ManaBox export"), cb=cb),
-                                                         ensure_ascii=False))
+            write_whole(DATA / "archetypes.json", json.dumps(archetypes.score_themes(cb=cb), ensure_ascii=False))
+        write_whole(COLLECTION_JSON, json.dumps(collection.build(req.get("label", "ManaBox export"), cb=cb), ensure_ascii=False))
         return {"ok": True, "owned": sum(1 for _ in cb.owned())}
     if op == "archetypes":
         path = DATA / "archetypes.json"
         if not path.exists() or req.get("rebuild"):
             import archetypes
 
-            path.write_text(json.dumps(archetypes.score_themes(), ensure_ascii=False))
+            write_whole(path, json.dumps(archetypes.score_themes(), ensure_ascii=False))
         out = json.loads(path.read_text())
         if rater != "owner":  # the themes' votes are the owner's, as in prefs
             for t in out.get("themes", []):
@@ -403,17 +417,11 @@ def _run(req: dict):
         slug_, new = req.get("slug") or None, bool(req.get("new"))
         if by_rater:  # a rater's build goes in their own slot, whatever the page asked for
             slug_, new = _rater_slot(str(req["commander"]), req.get("playstyle"), req.get("mode") or "free", rater)
-        deck = build_for(str(req["commander"]), save=req.get("save", True) and not frozen, playstyle=req.get("playstyle") or None,
+        deck = build_for(str(req["commander"]), save=req.get("save", True), playstyle=req.get("playstyle") or None,
                          mode=req.get("mode") or "free", budget=float(req["budget"]) if req.get("budget") is not None else None,
-                         slug=slug_, new=new)
-        if by_rater:
-            deck["creator"] = rater
+                         slug=slug_, new=new, creator=rater if by_rater else None, once=rater if rater != GUEST else None, keep=frozen)
         if frozen and deck["slug"] in frozen:  # don't overwrite a deck under eval: hand back the saved one
             return json.loads((DECKS / f"{deck['slug']}.json").read_text())
-        if (frozen or by_rater) and req.get("save", True) and deck["valid"]:
-            from finish import write
-
-            write(deck)
         return deck
     if op == "add_options":
         from adds import options
@@ -489,10 +497,11 @@ def _run(req: dict):
 
         return replace(str(req["commander"]), str(req["card"]), req.get("scope", "commander"), deck_slug=req.get("slug"))
     if op == "card_note":
-        from feedback import answer, note
+        from feedback import answer, note, one_try
 
         if req.get("into"):  # the site: already swapped, now Claude reads why
-            return answer(str(req["commander"]), str(req["card"]), str(req["note"])[:500], str(req["into"]), str(req["slug"]))
+            with one_try(str(req["slug"]), str(req["card"]), str(req["note"])):
+                return answer(str(req["commander"]), str(req["card"]), str(req["note"])[:500], str(req["into"]), str(req["slug"]))
         return note(str(req["commander"]), str(req["card"]), str(req["note"])[:500], deck_slug=req.get("slug"))
     if op == "card_feedback":
         from feedback import history
@@ -543,7 +552,7 @@ def _run(req: dict):
 
         name = Path(str(req["slug"])).name
         base_deleted(name)
-        for ext in (".json", ".txt"):
+        for ext in (".txt", ".json"):  # the deck last: stopped in between, it's still listed and can be deleted again
             (DECKS / f"{name}{ext}").unlink(missing_ok=True)
         return {"ok": True}
     if op == "names":
@@ -650,13 +659,17 @@ def _run(req: dict):
             raise ValueError(_not_here(rater))
         return rate_public("demo" if COLLECTION_ID else "showcase", name, req.get("score"))
     if op == "prefs":
+        if isinstance(req.get("set"), dict) or isinstance(req.get("vote"), dict):
+            import swap
+
+            with swap.lock():  # a swap that is running saves its ban in the same file
+                prefs = load_prefs()
+                if isinstance(req.get("set"), dict):
+                    prefs.update(req["set"])
+                if isinstance(req.get("vote"), dict):  # {"key": "commander:Name", "value": -1|0|1}
+                    prefs.setdefault("votes", {})[req["vote"]["key"]] = int(req["vote"]["value"])
+                write_whole(PREFS, json.dumps(prefs, indent=1))
         prefs = load_prefs()
-        if isinstance(req.get("set"), dict):
-            prefs.update(req["set"])
-            PREFS.write_text(json.dumps(prefs, indent=1))
-        if isinstance(req.get("vote"), dict):  # {"key": "commander:Name", "value": -1|0|1}
-            prefs.setdefault("votes", {})[req["vote"]["key"]] = int(req["vote"]["value"])
-            PREFS.write_text(json.dumps(prefs, indent=1))
         if rater != "owner":  # the owner's votes are private: a rater sees the settings, not the votes
             prefs = {**prefs, "votes": {}}
         return prefs
@@ -778,6 +791,7 @@ def _variants(commander: str, list_slug: str | None = None) -> dict:
 def main():
     try:
         req = {"op": sys.argv[1]} if len(sys.argv) > 1 else json.loads(sys.stdin.read() or "{}")
+        unfinished.finish()  # a note whose save died halfway
         print(json.dumps(run(req), ensure_ascii=False))
         if _unchecked:
             bracket.nudge()

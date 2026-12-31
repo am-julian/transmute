@@ -18,7 +18,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import offsite  # noqa: E402
-from common import DATA  # noqa: E402
+from common import DATA, SENT_AGAIN, append_row  # noqa: E402
 
 LOG = DATA / "ratings.jsonl"
 KINDS = {"readout", "deck"}
@@ -29,6 +29,8 @@ def rate(kind: str, commander: str, score: int, playstyle: str | None = None, mo
          basis: str | None = None, slug: str | None = None) -> dict:
     import plan as plans
     import playstyle as styles
+    import swap
+    import unfinished
 
     if kind not in KINDS:
         raise ValueError(f"kind must be one of {sorted(KINDS)}")
@@ -39,13 +41,10 @@ def rate(kind: str, commander: str, score: int, playstyle: str | None = None, mo
     lesson_to = None
     if note:
         if scope == "all":
-            plans.add_shared_lesson(note)
             lesson_to = "all"
         elif scope == "playstyle" and playstyle:
-            styles.add_lesson(playstyle, note)
             lesson_to = "playstyle"
         elif plans.load(commander, playstyle):
-            plans.add_lesson(commander, note, playstyle)
             lesson_to = "commander"
         else:
             lesson_to = None  # no plan yet to attach it to; it's still in the log
@@ -54,9 +53,13 @@ def rate(kind: str, commander: str, score: int, playstyle: str | None = None, mo
              "readiness": readiness, "basis": basis}
     if slug:  # a commander can have many decks: a deck rating belongs to one of them
         entry["slug"] = slug
-    LOG.parent.mkdir(parents=True, exist_ok=True)
-    with LOG.open("a") as f:
-        f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+    lesson = {"to": lesson_to, "text": note, "commander": commander, "playstyle": playstyle} if lesson_to else None
+    about = ("kind", "commander", "playstyle", "mode", "slug")
+    with swap.lock():  # look and add in one turn: the first try may still be running
+        was = next((r for r in reversed(all_ratings()) if all(r.get(k) == entry.get(k) for k in about)), None)
+        if was and entry["ts"] - was["ts"] < SENT_AGAIN and {**was, "ts": 0} == {**entry, "ts": 0}:
+            return was  # the same rating, sent again
+        unfinished.save(LOG, json.dumps(entry, ensure_ascii=False), lesson)
     offsite.nudge()
     return entry
 
@@ -64,7 +67,13 @@ def rate(kind: str, commander: str, score: int, playstyle: str | None = None, mo
 def all_ratings() -> list[dict]:
     if not LOG.exists():
         return []
-    return [json.loads(x) for x in LOG.read_text().splitlines() if x.strip()]
+    out = []
+    for x in LOG.read_text(errors="replace").split("\n"):  # not splitlines: a note can hold U+2028
+        try:
+            out.append(json.loads(x))
+        except ValueError:
+            continue  # a blank line, or one a crash cut off (maybe inside a letter: hence errors="replace")
+    return out
 
 
 def key(kind, commander, playstyle=None, mode=None) -> str:

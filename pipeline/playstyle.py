@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import DATA, slug  # noqa: E402
+from common import DATA, slug, write_whole  # noqa: E402
 from taxonomy import THEMES  # noqa: E402
 
 LESSONS = DATA / "lessons"
@@ -293,7 +293,7 @@ def add_lesson(key: str, lesson: str):
     cur = lessons(key)
     if lesson and lesson not in cur:
         cur.append(lesson)
-        (LESSONS / f"{slug(key)}.json").write_text(json.dumps({"playstyle": key, "lessons": cur}, indent=1, ensure_ascii=False))
+        write_whole(LESSONS / f"{slug(key)}.json", json.dumps({"playstyle": key, "lessons": cur}, indent=1, ensure_ascii=False))
 
 
 def main():

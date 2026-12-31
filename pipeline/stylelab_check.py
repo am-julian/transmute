@@ -77,7 +77,7 @@ def card(name, kind="Creature", tags=()):
 # ---------- the clock and the budget ----------
 
 check("it starts at 05:00 UTC", datetime.fromtimestamp(START, timezone.utc).isoformat() == "2027-01-01T05:00:00+00:00")
-for at, want in ((BEFORE, (False, False)), (AFTER, (True, False)), (START + 19 * 3600 - 1, (True, False)), (START + 19 * 3600, (True, True)), (START + 34.5 * 3600, (True, False))):
+for at, want in ((BEFORE, (False, False)), (AFTER, (True, False)), (START + 34 * 3600 - 1, (True, False)), (START + 34 * 3600, (True, True)), (START + 34.5 * 3600, (True, False))):
     with clock(at):
         check("the start, and a pause", (budget.started(), bool(budget.paused())) == want)
 check("the shares make one", abs(sum(file["share"].values()) - 1) < 1e-9 and set(file["share"]) == {"lessons", "playstyles", "new_commanders", "rebuilds"})
@@ -97,7 +97,7 @@ with clock(AFTER):
             check("one setting changes the number of new commanders", explore.a_day(40) == 25)
             check("and 0 playstyle decks turn the tests off", "no share" in sl.waits() and sl.turn() == "lab")
 
-with clock(START + 18.6 * 3600):
+with clock(START + 33.6 * 3600):
     check("nothing new starts in the half hour before a pause", "soon" in sl.waits() and sl.turn() == "lab" and sl.build(log=quiet) == [] and round(budget.hours_left(), 1) == 0.4)
 with clock(START + 40 * 3600):
     check("and without one ahead, nothing is cut short", budget.hours_left() > 1e5)

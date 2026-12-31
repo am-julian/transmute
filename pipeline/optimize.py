@@ -24,7 +24,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import DATA, fits, owned_ok  # noqa: E402
+from common import DATA, fits, owned_ok, write_whole  # noqa: E402
 from deckscore import PAST_TARGET, Scorer, past_credit, q  # noqa: E402
 
 MIN_GAIN = 0.2  # raw score points a swap must add
@@ -175,5 +175,5 @@ def ceiling(sc: Scorer, cmd, plan: dict | None, cards: list, basics: int, prefs:
     best, _, _ = improve(sc, cards, basics, cands, keep, max_swaps=99)
     raw = max(sc.raw(best, basics_after(basics, cards, best)), sc.raw(cards, basics))
     CEILING_DIR.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps({"commander": cmd.name, "raw": raw, "cards": sorted(c.name for c in best)}, indent=1))
+    write_whole(path, json.dumps({"commander": cmd.name, "raw": raw, "cards": sorted(c.name for c in best)}, indent=1))
     return raw

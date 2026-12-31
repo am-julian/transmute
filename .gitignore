@@ -41,25 +41,39 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# Scryfall bulk + pipeline caches
-/data/scryfall/
-/data/cache/
 __pycache__/
-/data/collection.json
-# Your own card list. The first run copies the sample here (cardbase.seed_collection); an upload replaces it.
-/data/collection.csv
-/data/archetypes.json
-/data/prefs.json
-/data/feedback.jsonl
-/data/waitlist.jsonl
-/data/ratings.jsonl
+
+# data/ holds what you upload, build, rate and type, so nothing in it goes to git except what is listed here.
+# pipeline/collection_check.py checks this.
+/data/*
 /data/public-ratings.jsonl
-/data/plan-drafts.jsonl
-/data/plan-timings.jsonl
-/data/offsite-sent.json
-/data/validation/
+/data/waitlist.jsonl
+!/data/links.json
+!/data/testset.json
+!/data/precons/
+!/data/collections/
 /data/collections/*
-# ...except the public demo's sample collection (pipeline/demo_collection.py); what guests build from it stays out
 !/data/collections/demo.csv
-/data/decks/demo/
-/data/collection--*.json
+!/data/decks/
+/data/decks/*
+!/data/decks/anim-pakal-thousandth-moon.*
+!/data/decks/the-scarab-god.*
+!/data/decks/zacama-primal-calamity.*
+!/data/bench/
+/data/bench/*
+!/data/bench/specs.json
+!/data/bench/labels/
+!/data/lessons/
+/data/lessons/*
+!/data/lessons/_all.json
+!/data/lessons/tests/
+# The shipped game plans are in git; new ones stay with you, since your notes are saved in them (git add -f shares one)
+!/data/plans/
+/data/plans/*
+# The lab's results: it commits these itself (sim/LAB.md)
+!/data/sims/
+# Half-written files, if the app is stopped while it saves
+.*.tmp
+*.tmp
+*.restore-tmp
+*.seed-tmp

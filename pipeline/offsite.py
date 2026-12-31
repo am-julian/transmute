@@ -77,7 +77,7 @@ def rows() -> list[dict]:
     out = []
     for log in ("ratings", "feedback", PUBLIC):
         p = DATA / f"{log}.jsonl"
-        for line in p.read_text().split("\n") if p.exists() else []:  # not splitlines: a note can hold U+2028
+        for line in p.read_text(errors="replace").split("\n") if p.exists() else []:  # not splitlines: a note can hold U+2028
             try:
                 out.append({"log": log, "row": json.loads(line)})
             except ValueError:
