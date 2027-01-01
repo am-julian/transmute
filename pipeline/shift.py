@@ -22,6 +22,7 @@ import signal
 import subprocess
 import sys
 import time
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -258,7 +259,7 @@ def sync(message: str):
 
 
 WIDGET_ROWS = 40  # commanders the widget can page through in one of its lists: passed, in testing or given up
-STYLE_ROWS = 12   # and playstyles: this many that work, then this many in testing
+KIND_MIN, KIND_SURE = 10, 30  # decided decks before the widget names a kind of playstyle, and before that is more than a hint (sim/PLAYSTYLES.md)
 LESSONS, LESSON_BRANCH = "data/sims/lessons", "sims/lessons"  # the lesson tests (sim/LESSON-TESTS.md) play on a branch of their own
 LESSON_BATCH, STALL = 4, 90  # commanders in a batch of theirs; seconds GitHub gets to answer
 WIDGET_STATUS = {"counted": "c", "provisional": "v", "playing": "p", "waiting": "w", "given up": "g"}
@@ -305,19 +306,35 @@ def confidence(d: dict) -> dict:
 
 
 def playstyles() -> dict:
-    """For the widget: the playstyle decks (stylelab.py), how many of each status, and a row for each that works or is in testing. Those
-    that work come first, the ones drawn at random before the others, then the surest."""
-    try:
-        decks = json.loads((STYLES / "results.json").read_text())["decks"].values()
-    except (OSError, ValueError, KeyError):  # none has played yet
-        decks = []
-    found = [(WIDGET_STATUS[v["status"]], v) for v in decks if v["status"] in WIDGET_STATUS]
-    short = [widget_name(c) for c in {v["commander"] for _, v in found}]
-    name = lambda c: n if short.count(n := widget_name(c)) == 1 else c[:30]  # noqa: E731  (two Atraxas are told apart)
-    order = lambda x: (x[0] == "w", x[0] == "c" and x[1]["slot"] != "drawn", -x[1]["chance"])  # noqa: E731
-    rows = [[{"n": name(v["commander"]), "l": v["label"][:30], "s": s, "p": sure(v["chance"], s), **({"d": 1} if v["slot"] == "drawn" else {})}
-             for s, v in sorted(found, key=order) if s in of] for of in ("cv", "pw")]
-    return {"t": {s: sum(x == s for x, _ in found) for s in sorted({x for x, _ in found})}, "rows": [x for part in rows for x in part[:STYLE_ROWS]]}
+    """For the widget: the playstyle decks (stylelab.py) in a summary that stays the same size however many there are. t: how many of each
+    status. commanders: [with a playstyle that works, tried]. claude, drawn: [work, decided] of the playstyles that Claude picked and of those
+    drawn at random. best, least: [kind, work, decided] for the kinds of playstyle that work most and least often, once two kinds have
+    KIND_MIN decided decks; hint: one of them has fewer than KIND_SURE. newest: the deck built last of those that work. A deck is decided
+    when it works or is given up."""
+    def read(f):
+        try:
+            return json.loads((STYLES / f).read_text())
+        except (OSError, ValueError):  # none has played yet
+            return {}
+
+    decks = [(i, WIDGET_STATUS[v["status"]], v) for i, v in read("results.json").get("decks", {}).items() if v["status"] in WIDGET_STATUS]
+    works = [(i, v) for i, s, v in decks if s in "cv"]
+    done = [(s in "cv", v) for _, s, v in decks if s in "cvg"]
+    tally = lambda keep: [sum(w for w, v in done if keep(v)), sum(1 for _, v in done if keep(v))]  # noqa: E731
+    out = {"t": dict(sorted(Counter(s for _, s, _ in decks).items())), "commanders": [len({v["commander"] for _, v in works}), len({v["commander"] for _, _, v in decks})],
+           "claude": tally(lambda v: v["slot"] != "drawn"), "drawn": tally(lambda v: v["slot"] == "drawn")}
+    kinds = [[k[:30], *tally(lambda v: v["label"] == k)] for k in sorted({v["label"] for _, v in done})]
+    kinds = [k for k in kinds if k[2] >= KIND_MIN]
+    if len(kinds) > 1:
+        # Few decks of a kind can all work by luck, so each rate is pulled towards that of all playstyles, as if by KIND_MIN more decks.
+        usual = len(works) / len(done)
+        kinds.sort(key=lambda k: -(k[1] + KIND_MIN * usual) / (k[2] + KIND_MIN))
+        out |= {"best": kinds[0], "least": kinds[-1], "hint": min(kinds[0][2], kinds[-1][2]) < KIND_SURE}
+    if works:
+        built = {x["id"]: x["built"] for t in read("tests.json").values() for x in t["slots"].values() if x.get("built")}
+        i, v = max(works, key=lambda x: (built.get(x[0], ""), x[1]["slot"] == "drawn", x[1]["chance"]))
+        out["newest"] = [widget_name(v["commander"]), v["label"][:30]]
+    return out
 
 
 def lesson_games(day: str) -> tuple[dict, int] | None:

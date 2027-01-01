@@ -72,26 +72,39 @@ shift.STYLES, today = tmp / "styles", time.strftime("%Y-%m-%d")
 budget.started = lambda: False
 check("nothing of January before it starts", shift.january({}), {})
 budget.started, shift.lesson_games = lambda: True, lambda day: ({"run": "groups", "g": 7, "of": 3600}, 5)
-check("zeros on the first day", shift.january({}), {"styles": {"t": {}, "rows": []}, "lessons": {"run": "groups", "g": 7, "of": 3600}, "today": [today, 0, 0, 5]})
-style = lambda c, label, s, chance, slot="first": {"commander": c, "label": label, "slot": slot, "status": s, "chance": chance, "games": 20}  # noqa: E731
+none = {"t": {}, "commanders": [0, 0], "claude": [0, 0], "drawn": [0, 0]}
+check("zeros on the first day", shift.january({}), {"styles": none, "lessons": {"run": "groups", "g": 7, "of": 3600}, "today": [today, 0, 0, 5]})
 shift.STYLES.mkdir()
-(shift.STYLES / "results.json").write_text(json.dumps({"decks": dict(enumerate([
-    style("Close", "Goad", "playing", 0.898), style("Sure", "Voltron", "counted", 0.999), style("New", "Mill", "waiting", 0.33, "drawn"), style("Out", "Blink", "given up", 0.05),
-    style("Brago, King Eternal", "Theft", "counted", 0.91, "drawn"), style("Stuck", "Wheels", "broken", 0.5), *(style(f"Later {i}", "Dice and coins", "playing", 0.4) for i in range(30))]))}))
+
+
+def styled(*rows, built=None):
+    """The playstyle results with these decks: commander, kind, status, slot."""
+    decks = {f"d{i}": {"commander": c, "label": k, "status": s, "slot": slot, "chance": 0.95, "games": 20} for i, (c, k, s, slot) in enumerate(rows)}
+    (shift.STYLES / "results.json").write_text(json.dumps({"decks": decks}))
+    (shift.STYLES / "tests.json").write_text(json.dumps({"t": {"slots": {i: {"id": i, "built": day} for i, day in (built or {}).items()} | {"second": {"tried": []}}}}))
+    return shift.playstyles()
+
+
+few = [("Sure", "Voltron", "counted", "first"), ("Brago, King Eternal", "Theft", "counted", "drawn"), ("Brago, King Eternal", "Goad", "counted", "second"), ("Out", "Blink", "given up", "drawn"),
+       ("Close", "Goad", "playing", "first"), ("New", "Mill", "waiting", "drawn"), ("Stuck", "Wheels", "broken", "first")]
+check("a few playstyles: a commander with two that work counts once, a broken deck not at all, no kind is named yet", styled(*few, built={"d0": "2027-01-01", "d1": "2027-01-02"}), {
+    "t": {"c": 3, "g": 1, "p": 1, "w": 1}, "commanders": [2, 5], "claude": [2, 2], "drawn": [1, 2], "newest": ["Brago", "Theft"]})
+many = lambda kind, works, out: [(f"{kind} {i}", kind, "counted" if i < works else "given up", "first") for i in range(works + out)]  # noqa: E731
+kinds = lambda *rows: {k: v for k, v in styled(*(r for x in rows for r in x)).items() if k in ("best", "least", "hint")}  # noqa: E731
+check("one kind with enough decks is neither the best nor the least", kinds(many("Tokens", 10, 5), many("Mill", 1, 8)), {})
+check("the kinds that work most and least often, and 9 decks are too few", kinds(many("Tokens", 10, 5), many("Poison", 2, 9), many("Blink", 6, 6), many("Mill", 9, 0)),
+      {"best": ["Tokens", 10, 15], "least": ["Poison", 2, 11], "hint": True})
+check("10 of 10 by luck doesn't beat 76 of 80", kinds(many("Lucky", 10, 0), many("Tokens", 76, 4), many("Poison", 10, 60))["best"], ["Tokens", 76, 80])
+check("with 30 decks each it is no hint any more", kinds(many("Tokens", 25, 5), many("Poison", 5, 25))["hint"], False)
+size = lambda n: len(json.dumps(styled(*((f"Commander {i}", f"Kind {i % 21}", ("counted", "given up", "playing")[i % 3], "first") for i in range(n)))))  # noqa: E731
+check("600 decks still fit in a few lines", size(600) < 300, True)
+styled(*few)
 (shift.STYLES / "games.jsonl").write_text(f'{{"id": "1", "at": "{today}T01:00:00"}}\n{{"id": "2", "at": "2000-01-01T01:00:00"}}\n')
 fresh = shift.january({"days": [{"day": "2000-01-01", "games": 9}, {"day": today, "games": 3}]})
-check("playstyles: what works first, the one drawn at random on top, then the surest; 89.8% doesn't read as passed", fresh["styles"]["rows"][:4], [
-    {"n": "Brago", "l": "Theft", "s": "c", "p": 91, "d": 1}, {"n": "Sure", "l": "Voltron", "s": "c", "p": 99}, {"n": "Close", "l": "Goad", "s": "p", "p": 89},
-    {"n": "Later 0", "l": "Dice and coins", "s": "p", "p": 40}])
-check("all are counted, and 12 in testing are listed after those that work", (fresh["styles"]["t"], len(fresh["styles"]["rows"])), ({"c": 2, "g": 1, "p": 31, "w": 1}, 14))
 check("the day's games, by kind", fresh["today"], [today, 3, 1, 5])
 shift.lesson_games = lambda day: None
 without = shift.january({})
 check("without GitHub the playstyles and the lab's own games are still there", (list(without), without["today"]), (["styles", "today"], [today, 0, 1, None]))
-(shift.STYLES / "results.json").write_text(json.dumps({"decks": {i: style(c, "Tokens", "counted", 0.95) for i, c in enumerate(
-    ["Atraxa, Praetors' Voice", "Atraxa, Grand Unifier", "Atraxa, Grand Unifier", "Krenko, Tin Street Kingpin"])}}))
-check("two Atraxas are told apart, and one with two playstyles keeps its short name only if it is alone", sorted({x["n"] for x in shift.playstyles()["rows"]}),
-      ["Atraxa, Grand Unifier", "Atraxa, Praetors' Voice", "Krenko"])
 with contextlib.redirect_stderr(io.StringIO()):
     (shift.STYLES / "results.json").write_text('{"decks": {"x": {"status": "counted"}}}')
     shift.lesson_games = lambda day: ({"run": "groups", "g": 7, "of": 3600}, 5)
