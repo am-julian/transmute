@@ -22,6 +22,7 @@ import signal
 import subprocess
 import sys
 import time
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -32,6 +33,7 @@ QUIET = 75 * 60        # no push for this long: the shift is dead (a slow chunk 
 WINDOW = 60 * 60       # the next shift gets ready this long before the end, so an hourly check always falls inside it
 GRACE = 20 * 60        # the last games may run this long past the end
 RANKINGS = ROOT / "data" / "sims" / "rankings.json"
+STYLES = ROOT / "data" / "sims" / "playstyles"
 PUBLISHED = LOCAL.parent / "published.json"  # the games in the feeds this container last wrote
 PAUSE = float(os.environ.get("SHIFT_PAUSE", "1"))  # scales the waits between pushes (the checks set it to 0)
 SETTLE = 5 * 60        # pushes this soon after "done" are the ended shift's own
@@ -56,9 +58,12 @@ def state(shift: dict | None, last_push: float, now: float) -> str:
     return "FREE"
 
 
-def git(*args: str, ok: bool = False) -> str:
-    """Git's output; a failure stops the script, unless ok."""
-    r = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True)
+def git(*args: str, ok: bool = False, wait: float | None = None) -> str:
+    """Git's output; a failure stops the script, unless ok. wait: seconds after which a stalled network counts as a failure."""
+    try:
+        r = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, timeout=wait)
+    except subprocess.TimeoutExpired:
+        raise SystemExit(f"git {' '.join(args)} got no answer in {wait:.0f} seconds") from None
     if r.returncode and not ok:
         raise SystemExit(f"git {' '.join(args)} failed:\n{r.stderr.strip() or r.stdout.strip()}")
     return r.stdout.strip() if not r.returncode else ""
@@ -254,6 +259,9 @@ def sync(message: str):
 
 
 WIDGET_ROWS = 40  # commanders the widget can page through in one of its lists: passed, in testing or given up
+KIND_MIN = 10  # decided decks before the widget names a kind of playstyle as the best or the weakest so far
+LESSONS, LESSON_BRANCH = "data/sims/lessons", "sims/lessons"  # the lesson tests (sim/LESSON-TESTS.md) play on a branch of their own
+LESSON_BATCH, STALL = 4, 90  # commanders in a batch of theirs; seconds GitHub gets to answer
 WIDGET_STATUS = {"counted": "c", "provisional": "v", "playing": "p", "waiting": "w", "given up": "g"}
 
 
@@ -262,10 +270,18 @@ def widget_name(full: str, most: int = 30) -> str:
     return (n.split(",")[0] if len(n) > 18 else n)[:most]
 
 
+def sure(chance: float, status: str) -> int:
+    """The chance in whole percent: never certain, and 89.6% that hasn't passed doesn't read as 90%."""
+    import strength  # here, so the rest of this script needs nothing else
+
+    p = min(round(100 * chance), 99)
+    return p if status in "cv" else min(p, math.ceil(100 * strength.PROVEN) - 1)
+
+
 def confidence(d: dict) -> dict:
     """For the widget: how sure we are that each commander we test is at or above the median precon (strength.north_star), and
     how many there are of each status (they stay right when a list is cut to WIDGET_ROWS). Empty for rankings without it."""
-    import strength  # here, so the rest of this script needs nothing else
+    import strength
 
     rows = [r for r in (d.get("north_star") or {}).get("rows", []) if r.get("status") in WIDGET_STATUS]
     if not rows:
@@ -280,16 +296,96 @@ def confidence(d: dict) -> dict:
         group = [x for x in out if (x["s"] in "vpw") == (s in "vpw") and (s in "vpw" or x["s"] == s)]
         if len(group) >= WIDGET_ROWS:
             continue
-        p = min(round(100 * r["chance"]), 99)  # never certain
-        if s not in "cv":  # 89.6% hasn't passed, so it doesn't read as 90%
-            p = min(p, math.ceil(100 * strength.PROVEN) - 1)
-        row = {"n": n if short.count(n) == 1 else r["commander"][:30], "s": s, "p": p, "g": r["games"]}
+        row = {"n": n if short.count(n) == 1 else r["commander"][:30], "s": s, "p": sure(r["chance"], s), "g": r["games"]}
         if r["id"] in score:
             row["r"] = score[r["id"]]
         if s == "p" and 0 < (r["more_games"] or 0) < strength.FAR:
             row["m"] = r["more_games"]
         out.append(row)
     return {"totals": totals, "commanders": out}
+
+
+def playstyles() -> dict:
+    """For the widget: the playstyle decks (stylelab.py) in a summary that stays the same size however many there are. t: how many of each
+    status. commanders: [with a playstyle that works, tried]. claude, drawn: [work, decided] of the playstyles that Claude picked and of those
+    drawn at random. best, least: [kind, work, decided] for the kinds of playstyle that work most and least often so far, of those with
+    KIND_MIN decided decks, once one is above the rate of all playstyles and one below it. newest: the deck built last of those that work.
+    A deck is decided when it works or is given up."""
+    def read(f):
+        try:
+            return json.loads((STYLES / f).read_text())
+        except FileNotFoundError:  # none has played yet
+            return {}
+
+    decks = [(i, WIDGET_STATUS[v["status"]], v) for i, v in read("results.json").get("decks", {}).items() if v["status"] in WIDGET_STATUS]
+    works = [(i, v) for i, s, v in decks if s in "cv"]
+    done = [(s in "cv", v) for _, s, v in decks if s in "cvg"]
+    tally = lambda keep: [sum(w for w, v in done if keep(v)), sum(1 for _, v in done if keep(v))]  # noqa: E731
+    out = {"t": dict(sorted(Counter(s for _, s, _ in decks).items())), "commanders": [len({v["commander"] for _, v in works}), len({v["commander"] for _, _, v in decks})],
+           "claude": tally(lambda v: v["slot"] != "drawn"), "drawn": tally(lambda v: v["slot"] == "drawn")}
+    kinds = [[k[:30], *tally(lambda v: v["label"] == k)] for k in sorted({v["label"] for _, v in done})]
+    kinds = [k for k in kinds if k[2] >= KIND_MIN]
+    usual = len(works) / max(1, len(done))
+    if kinds:
+        # Few decks of a kind can all work by luck, so each rate is pulled towards that of all playstyles, as if by KIND_MIN more decks.
+        kinds.sort(key=lambda k: -(k[1] + KIND_MIN * usual) / (k[2] + KIND_MIN))
+        if kinds[0][1] / kinds[0][2] > usual > kinds[-1][1] / kinds[-1][2]:
+            out |= {"best": kinds[0], "least": kinds[-1]}
+    if works:
+        built = {x["id"]: x["built"] for t in read("tests.json").values() for x in t["slots"].values() if x.get("built")}
+        i, v = max(works, key=lambda x: (built.get(x[0], ""), x[1]["slot"] == "drawn", x[1]["chance"]))
+        out["newest"] = [widget_name(v["commander"]), v["label"][:30]]
+    return out
+
+
+def lesson_games(day: str) -> tuple[dict, int] | None:
+    """How far the lesson tests are, and their games on this day. Counts only: git counts the lines, and nothing here reads who won. The run
+    is the newest one written down; "of" leaves out commanders that dropped out, and once all batches are done it is what was played (a game
+    that Forge couldn't finish is never made up for). None when GitHub can't be reached."""
+    ref = f"origin/{LESSON_BRANCH}"
+    try:
+        if not git("ls-remote", "--heads", "origin", f"refs/heads/{LESSON_BRANCH}", wait=STALL):
+            return {"g": 0, "of": 0}, 0  # no run is written down yet
+        git("fetch", "-q", "origin", f"+refs/heads/{LESSON_BRANCH}:refs/remotes/{ref}", wait=STALL)
+    except SystemExit:
+        return None
+
+    def count(folder: str, text: str) -> int:
+        out = git("grep", "--no-color", "-cF", "-e", text, ref, "--", f":(glob){folder}/games.jsonl", ok=True)
+        return sum(int(x.rsplit(":", 1)[1]) for x in out.splitlines())
+
+    names = git("ls-tree", "-r", "--name-only", ref, "--", f"{LESSONS}/").splitlines()
+    get = lambda f: json.loads(git("show", f"{ref}:{f}"))  # noqa: E731
+    runs = [get(f) for f in names if f.endswith("/run.json")]
+    if not runs:
+        return {"g": 0, "of": 0}, 0
+    run = max(runs, key=lambda r: (r["number"], ("groups", "single", "list").index(r["stage"])))
+    here = f"{LESSONS}/{run['name']}/"
+    gone = sum(len(get(f)) for f in names if f.startswith(here) and f.endswith("/dropped.json"))
+    g, done = count(f"{here}*", '"id"'), sum(f.startswith(here) and f.endswith("/done.json") for f in names)
+    of = g if done >= math.ceil(len(run["commanders"]) / LESSON_BATCH) else 2 * run["games"] * (len(run["commanders"]) - gone)
+    return {"run": run["stage"], "g": g, "of": of}, count(f"{LESSONS}/*/*", f'"at": "{day}')
+
+
+def january(d: dict) -> dict:
+    """For the widget, once the 2027 setup has started (budget.py): the playstyles, how far the lesson tests are, and the day's games: on
+    commanders, on playstyles, on lessons (null when they can't be counted). A part that fails is left out: it never costs the widget the rest."""
+    import budget
+
+    def part(f, *args):
+        try:
+            return f(*args)
+        except (Exception, SystemExit) as e:  # noqa: BLE001  (git() stops with SystemExit)
+            print(f"widget: without {f.__name__} ({type(e).__name__}: {e})", file=sys.stderr)
+            return None
+
+    if not part(budget.started):
+        return {}
+    day, played = time.strftime("%Y-%m-%d"), STYLES / "games.jsonl"  # the day as sim.py and days.py count it
+    styles, lessons = part(playstyles), part(lesson_games, day)
+    own = next((x["games"] for x in d.get("days") or [] if x["day"] == day), 0)
+    mine = played.read_text().count(f'"at": "{day}') if played.exists() else 0
+    return {**({"styles": styles} if styles else {}), **({"lessons": lessons[0]} if lessons else {}), "today": [day, own, mine, lessons[1] if lessons else None]}
 
 
 def ranked() -> dict | None:
@@ -326,8 +422,8 @@ def feeds(folder: str):
 
 def widget(d: dict) -> str:
     """The iPhone widget's data in short keys (it must stay under 16 KB): the count of each status, the last days
-    (day, passed, given up, games that day), the confidence in each commander, and the top of the rankings. A widget from before
-    Dec 28 shows the last two."""
+    (day, passed, given up, games that day), the confidence in each commander, the top of the rankings, and since 2027 what january()
+    adds. A widget from before Dec 28 shows the top of the rankings."""
     kinds = {"ours": "o", "previous": "p", "precon": "c", "explore": "e", "people": "f"}
 
     def name(x: dict) -> str:
@@ -337,7 +433,7 @@ def widget(d: dict) -> str:
 
     rows = [{"n": name(x), "k": kinds.get(x["kind"], "c"), "r": round(x["rating"]), "u": round(x["rd"]), "d": round(x.get("delta") or 0),
              "w": x["winpct"], "g": x["games"]} for x in d["decks"][:60]]
-    text = json.dumps({"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "games": d["games"], **confidence(d),
+    text = json.dumps({"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "games": d["games"], **confidence(d), **january(d),
                        "days": [[x["day"], x["star"], x["given_up"], x["games"]] for x in (d.get("days") or [])[-7:]], "decks": rows},
                       separators=(",", ":"), ensure_ascii=False)
     if len(text.encode()) >= 16000:

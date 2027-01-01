@@ -9,9 +9,11 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
+import budget  # noqa: E402
 import feedback  # noqa: E402
 import shift  # noqa: E402
 import sim  # noqa: E402
@@ -63,7 +65,56 @@ ranks = {"games": 9, "decks": [{"id": "Krenko, Mob Boss of the Goblins", "rating
     star("New One", "waiting", 0.326, 0), star("Ghalta", "provisional", 0.93), star("Far, the Off", "playing", 0.55, more=5000),
     star("Close", "given up", 0.898, 400), *(star(f"Weak {i}", "given up", 0.05) for i in range(49))]}}
 got = shift.confidence(ranks)
+# What January 2027 adds: the playstyles, how far the lesson tests are, and the day's games. Their branch is tested below.
 real = shift.RANKINGS, shift.PUBLISHED
+real_lessons, real_styles, started = shift.lesson_games, shift.STYLES, budget.started
+shift.STYLES, today = tmp / "styles", time.strftime("%Y-%m-%d")
+budget.started = lambda: False
+check("nothing of January before it starts", shift.january({}), {})
+budget.started, shift.lesson_games = lambda: True, lambda day: ({"run": "groups", "g": 7, "of": 3600}, 5)
+none = {"t": {}, "commanders": [0, 0], "claude": [0, 0], "drawn": [0, 0]}
+check("zeros on the first day", shift.january({}), {"styles": none, "lessons": {"run": "groups", "g": 7, "of": 3600}, "today": [today, 0, 0, 5]})
+shift.STYLES.mkdir()
+
+
+def styled(*rows, built=None):
+    """The playstyle results with these decks: commander, kind, status, slot."""
+    decks = {f"d{i}": {"commander": c, "label": k, "status": s, "slot": slot, "chance": 0.95, "games": 20} for i, (c, k, s, slot) in enumerate(rows)}
+    (shift.STYLES / "results.json").write_text(json.dumps({"decks": decks}))
+    (shift.STYLES / "tests.json").write_text(json.dumps({"t": {"slots": {i: {"id": i, "built": day} for i, day in (built or {}).items()} | {"second": {"tried": []}}}}))
+    return shift.playstyles()
+
+
+few = [("Sure", "Voltron", "counted", "first"), ("Brago, King Eternal", "Theft", "counted", "drawn"), ("Brago, King Eternal", "Goad", "counted", "second"), ("Out", "Blink", "given up", "drawn"),
+       ("Close", "Goad", "playing", "first"), ("New", "Mill", "waiting", "drawn"), ("Stuck", "Wheels", "broken", "first")]
+check("a few playstyles: a commander with two that work counts once, a broken deck not at all, no kind is named yet", styled(*few, built={"d0": "2027-01-01", "d1": "2027-01-02"}), {
+    "t": {"c": 3, "g": 1, "p": 1, "w": 1}, "commanders": [2, 5], "claude": [2, 2], "drawn": [1, 2], "newest": ["Brago", "Theft"]})
+many = lambda kind, works, out: [(f"{kind} {i}", kind, "counted" if i < works else "given up", "first") for i in range(works + out)]  # noqa: E731
+kinds = lambda *rows: {k: v for k, v in styled(*(r for x in rows for r in x)).items() if k in ("best", "least")}  # noqa: E731
+check("one kind with enough decks is neither the best nor the least", kinds(many("Tokens", 10, 5), many("Mill", 1, 8)), {})
+check("the kinds that work most and least often, and 9 decks are too few", kinds(many("Tokens", 10, 5), many("Poison", 2, 9), many("Blink", 6, 6), many("Mill", 9, 0)),
+      {"best": ["Tokens", 10, 15], "least": ["Poison", 2, 11]})
+check("10 of 10 by luck doesn't beat 76 of 80", kinds(many("Lucky", 10, 0), many("Tokens", 76, 4), many("Poison", 10, 60))["best"], ["Tokens", 76, 80])
+check("kinds that do equally well are neither", kinds(many("Lucky", 10, 0), many("Tokens", 10, 0)), {})
+check("nor is a kind the best when it is below the usual rate", kinds(many("Mill", 1, 9), many("Poison", 20, 80), *(many(f"Kind {i}", 9, 0) for i in range(9))), {})
+size = lambda n: len(json.dumps(styled(*((f"Commander {i}", f"Kind {i % 21}", ("counted", "given up", "playing")[i % 3], "first") for i in range(n)))))  # noqa: E731
+check("600 decks still fit in a few lines", size(600) < 300, True)
+styled(*few)
+(shift.STYLES / "games.jsonl").write_text(f'{{"id": "1", "at": "{today}T01:00:00"}}\n{{"id": "2", "at": "2000-01-01T01:00:00"}}\n')
+fresh = shift.january({"days": [{"day": "2000-01-01", "games": 9}, {"day": today, "games": 3}]})
+check("the day's games, by kind", fresh["today"], [today, 3, 1, 5])
+shift.lesson_games = lambda day: None
+without = shift.january({})
+check("without GitHub the playstyles and the lab's own games are still there", (list(without), without["today"]), (["styles", "today"], [today, 0, 1, None]))
+with contextlib.redirect_stderr(io.StringIO()):
+    (shift.STYLES / "results.json").write_text('{"decks": {"x": {"status": "counted"}}}')
+    shift.lesson_games = lambda day: ({"run": "groups", "g": 7, "of": 3600}, 5)
+    check("results it can't read cost only the playstyles", list(shift.january({})), ["lessons", "today"])
+    (shift.STYLES / "results.json").unlink()
+    shift.lesson_games = lambda day: sys.exit("git show failed")
+    shift.lesson_games.__name__ = "lesson_games"
+    check("a git command that fails costs only the lessons", list(shift.january({})), ["styles", "today"])
+shift.lesson_games = lambda day: None
 shift.RANKINGS, shift.PUBLISHED = tmp / "ranks.json", tmp / "mark" / "published.json"
 check("nothing to publish before the first report", shift.feeds_due(), False)
 full = {**ranks, "decks": [], "days": [{"day": f"2026-12-{d}", "star": d, "given_up": 2, "games": 3, "usage": {}} for d in range(10, 20)]}
@@ -98,6 +149,7 @@ except SystemExit as e:
     why = str(e)
 check("a widget too big says so, and leaves the page alone to publish", ("too big" in why, sorted(f.name for f in (tmp / "feeds").iterdir())), (True, ["page.json"]))
 shift.RANKINGS, shift.PUBLISHED = real
+shift.lesson_games, shift.STYLES, budget.started = real_lessons, real_styles, started
 check("the widget counts every commander", got["totals"], {"c": 1, "v": 1, "p": 2, "w": 1, "g": 50})
 check("and lists them, up to 40 of a kind", (len(got["commanders"]), sum(r["s"] == "g" for r in got["commanders"])), (45, 40))
 check("89.9% doesn't read as passed, and the score, the games left and two Krenkos are told apart", got["commanders"][:5], [
@@ -225,6 +277,37 @@ with open(a / "data/sims/games.jsonl", "a") as f:
 check("a shift that lost its claim stops", sh("status", a), "LOST")
 git("fetch", "-q", cwd=a)
 check("and its games are pushed, with the new claim kept", ("a4" in show("games.jsonl"), json.loads(show("shift.json"))["id"] != "stale"), (True, True))
+# How far the lesson tests are, for the widget: counts from their own branch.
+root, shift.ROOT = shift.ROOT, a
+check("no lesson run is written down yet", shift.lesson_games("2027-01-02"), ({"g": 0, "of": 0}, 0))
+git("checkout", "-q", "-B", "sims/lessons", "origin/main", cwd=a)
+for name, stage, games in (("first-groups", "groups", ["2027-01-01"] * 3), ("first-single", "single", ["2027-01-01", "2027-01-02", "2027-01-02"])):
+    folder = a / "data/sims/lessons" / name
+    for i, day in enumerate(games):
+        batch = folder / f"b{i % 2}"
+        batch.mkdir(parents=True, exist_ok=True)
+        with open(batch / "games.jsonl", "a") as f:
+            f.write(json.dumps({"id": str(i), "winner": 1, "at": f"{day}T0{i}:00:00"}) + "\n")
+    (folder / "run.json").write_text(json.dumps({"name": name, "number": 1, "stage": stage, "games": 30, "commanders": [{}] * 10}))
+(folder / "b0" / "dropped.json").write_text('{"Someone": "no deck"}')
+git("add", "-A", cwd=a)
+git("commit", "-qm", "lessons", cwd=a)
+git("push", "-q", "origin", "HEAD:sims/lessons", cwd=a)
+check("the newest run's games, without those of a commander that dropped out, and the day's", shift.lesson_games("2027-01-02"), ({"run": "single", "g": 3, "of": 540}, 2))
+check("a day counts both runs", shift.lesson_games("2027-01-01")[1], 4)
+for i in range(3):
+    (folder / f"b{i}").mkdir(exist_ok=True)
+    (folder / f"b{i}" / "done.json").write_text("{}")
+git("add", "-A", cwd=a)
+git("commit", "-qm", "all batches are done", cwd=a)
+git("push", "-q", "origin", "HEAD:sims/lessons", cwd=a)
+check("a run that is done reads as done, with the games it really played", shift.lesson_games("2027-01-02")[0], {"run": "single", "g": 3, "of": 3})
+git("remote", "set-url", "origin", str(tmp / "gone.git"), cwd=a)
+check("no network: no count, and no error", shift.lesson_games("2027-01-02"), None)
+real_run = shift.subprocess.run
+shift.subprocess.run = lambda cmd, **k: real_run(["sleep", "5"], **{**k, "timeout": k["timeout"] and 0.1})
+check("GitHub that never answers isn't waited for", shift.lesson_games("2027-01-02"), None)
+shift.subprocess.run, shift.ROOT = real_run, root
 shutil.rmtree(tmp, ignore_errors=True)
 
 print("\n".join(["lab_check FAILED:"] + fails) if fails else "lab_check: all passed")
