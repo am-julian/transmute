@@ -600,6 +600,8 @@ export function DeckView({ slug }: { slug: string }) {
   const nonland = deck.cards.filter((c) => !c.qty && typeGroup(c) !== "Lands" && !(c.name !== deck.commander.name && deck.commander.name.split(" + ").includes(c.name))).map((c) => c.name).sort();
   const moreUpgrades = readOnly ? [] : ups.filter((u) => u.slug !== deck.slug && !Object.values(deck.variants ?? {}).includes(u.slug));
   const linked = new Set([...moreUpgrades.map((u) => u.slug), ...(mode === "finish" ? [deck.family?.base] : [])]);
+  // "#2" tells two builds apart: with no other one this viewer can open, it says nothing.
+  const numbered = (deck.version ?? 1) > 1 && (deck.siblings ?? []).some((x) => x.version !== deck.version && (x.build === "imported") === fixed);
   const siblings = (deck.siblings ?? []).filter((x) => !linked.has(x.slug));
 
   const toc: TocItem[] = [
@@ -620,7 +622,7 @@ export function DeckView({ slug }: { slug: string }) {
       <div>
       <p className="tm-eyebrow flex flex-wrap items-center gap-x-2 gap-y-1">
         <Link href={guest === "demo" ? "/" : "/decks"} className="-my-3 inline-block py-3 hover:underline">{guest === "demo" ? "← Demo" : guest ? "← Showcase" : "← Decks"}</Link>
-        {[!fixed && style, fixed && (deck.slug === deck.variants?.list_up ? "Your list + $50 upgrade" : "Imported deck"), mode === "free" && "Free build", (deck.version ?? 1) > 1 && `#${deck.version}`]
+        {[!fixed && style, fixed && (deck.slug === deck.variants?.list_up ? "Your list + $50 upgrade" : "Imported deck"), mode === "free" && "Free build", numbered && `#${deck.version}`]
           .filter(Boolean)
           .map((x) => <span key={String(x)}>· {x}</span>)}
         {mode === "finish" && <span className="rounded-full bg-mint-tint px-2.5 py-0.5 text-mint-text">Upgraded</span>}
@@ -1442,12 +1444,12 @@ function StrengthBlock({ bracket, standing }: { bracket: Bracket; standing: Retu
         <dl className="mt-3 space-y-1 border-t border-hairline pt-3 text-sm">
           {standing.strong.length > 0 && (
             <div>
-              <dt className="inline font-semibold">Strengths:</dt> <dd className="inline">{standing.strong.join(", ")}</dd>
+              <dt className="inline font-semibold">Strongest parts:</dt> <dd className="inline">{standing.strong.join(", ")}</dd>
             </div>
           )}
           {standing.weak.length > 0 && (
             <div>
-              <dt className="inline font-semibold">Weaknesses:</dt> <dd className="inline">{standing.weak.join(", ")}</dd>
+              <dt className="inline font-semibold">Weakest parts:</dt> <dd className="inline">{standing.weak.join(", ")}</dd>
             </div>
           )}
         </dl>
@@ -1567,11 +1569,12 @@ function ManaChapter({ curve, colors }: { curve: DeckScore["curve"]; colors: str
 
 const NEW = "rounded-full bg-mint-tint font-semibold text-mint-text";
 
-/** An imported list's own cards to buy aren't new to it: only what was swapped in since is. */
+/** An imported list's own cards to buy aren't new to it: only what was swapped in since is. Nor is the commander to any deck. */
 const Imported = createContext(false);
 const OpenTile = createContext<(card: PCard) => void>(() => {});
 function useBuyLabel(card: PCard) {
-  return useContext(Imported) && !card.replaces ? "To buy" : "New";
+  const imported = useContext(Imported);
+  return card.role === "commander" || (imported && !card.replaces) ? "To buy" : "New";
 }
 
 /** isNew: a card this deck still has to buy. */

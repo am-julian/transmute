@@ -342,7 +342,9 @@ def coverage(cb, plan: dict, cards: list[dict]) -> dict:
                       "avg_mv": round(sum(mv) / len(mv), 1) if mv else None, "cards": sorted(c.name for c in hits)})
     avoid = [{"label": a["label"], "cards": sorted(c.name for c in deck if matches(a["match"], c))}
              for a in plan.get("avoid", [])]
-    return {"summary": plan["summary"], "line": one_line(plan), "fantasy": fantasy_of(plan),
+    names = [c.name for c in deck] + [plan.get("commander") or ""]
+    words = lambda text: only_cards_in(text, names, lambda n: is_card(cb, n))
+    return {"summary": words(plan["summary"]), "line": words(one_line(plan)), "fantasy": words(fantasy_of(plan)),
             "fantasy_cards": plan.get("fantasy_cards", []), "playstyle_label": plan.get("playstyle_label"),
             "source": plan.get("source", "claude"), "theme": plan.get("theme"), "steps": steps,
             "avoid": [a for a in avoid if a["cards"]], "score": round(100 * score / wsum),
@@ -441,6 +443,39 @@ def add_lesson(name: str, lesson: str, ps=None):
     if plan and lesson and lesson not in plan.setdefault("lessons", []):
         plan["lessons"].append(lesson)
         save(name, plan, ps)
+
+
+# An aside that names cards: " like Blood Artist and Zulaport Cutthroat". Not "looks like", which is a comparison.
+_NAME = r"[A-Z][\w'\u2019\-]*(?:(?:,? (?:of|the|to|in|from|for|with|at|on|a))* [A-Z][\w'\u2019\-]*)*"
+_ASIDE = re.compile(rf"(?<!look)(?<!looks)(?<!feel)(?<!feels)(?<!plays)(?<!acts),? (?:like|such as) ({_NAME}(?:(?:, (?:and |or )?| and | or ){_NAME})*)")
+
+
+def is_card(cb, name: str) -> bool:
+    """Is this a card's name, or a legend's short one ("Gonti" for "Gonti, Lord of Luxury")?"""
+    key = name.lower().replace("\u2019", "'")
+    return key in cb.by_name or any(n.startswith(key + ",") for n in cb.by_name)
+
+
+def only_cards_in(text: str, names, known) -> str:
+    """The plan's words for one deck. A plan is written before the deck is, so an aside can name a card this build
+    doesn't have ("thieves like Gonti"): that name goes, and the aside with it when none is left. Anything that isn't
+    surely a list of cards stays as written. known(name): is it a card? Asked only about names the deck doesn't have."""
+    have = {f.strip().lower().replace("\u2019", "'") for n in names for whole in re.split(r" // | \+ ", n) for f in (whole, whole.split(",")[0])}
+    here = lambda n: n.lower().replace("\u2019", "'") in have
+
+    def fix(m: re.Match) -> str:
+        if here(m[1]):
+            return m[0]
+        if known(m[1]):  # one name with a comma in it
+            return ""
+        listed = re.split(r", (?:and |or )?| and | or ", m[1])
+        keep = [n for n in listed if here(n)]
+        if len(keep) == len(listed) or not all(here(n) or known(n) for n in listed):
+            return m[0]
+        joint = " or " if " or " in m[1] else " and "
+        return m[0][: m.start(1) - m.start()] + (", ".join(keep[:-1]) + joint if keep[1:] else "") + keep[-1] if keep else ""
+
+    return _ASIDE.sub(fix, text)
 
 
 def one_line(plan: dict) -> str:
@@ -881,7 +916,7 @@ If both tags and oracle are empty, the type/mana-value limits alone define the s
  "fantasy": "one sentence, at most 16 words: the moment this deck is built to have",
  "fantasy_cards": ["1-3 exact card names (not the commander) that embody the fantasy, in this color identity"],
  "line": "one line, at most 12 words, naming the plan and any backup, e.g. \\"Reanimator, with a lifegain beatdown backup.\\"",
- "summary": "1-2 short plain sentences, at most 25 words in all: how this deck wins, e.g. \\"Warp and swing with giant creatures and artifacts. Double strike and extra combats close out the game.\\"",
+ "summary": "1-2 short plain sentences, at most 25 words in all: how this deck wins, e.g. \\"Warp and swing with giant creatures and artifacts. Double strike and extra combats close out the game.\\" Name no card but the commander, unless it is in a list the player gave: the deck may not have it.",
  "theme": one of {themes} or null (the closest broad archetype, used to fill leftover slots),
  "posture": one of {postures}. It sets how much ramp, removal, board wipes and protection the deck runs,
  "steps": [

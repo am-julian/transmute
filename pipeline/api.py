@@ -619,6 +619,13 @@ def _run(req: dict):
         d.setdefault("built_at", _mtime_date(p))
         d["replaced_images"] = _replaced_images(d)
         d["variants"] = v = _variants_open_to(_variants(d["commander"]["name"], name), rater)
+        if d.get("plan"):  # decks saved before plan.coverage() did this
+            import plan as plans
+
+            names = [c["name"] for c in d["cards"]] + [d["commander"]["name"]]
+            for k in ("summary", "line", "fantasy"):
+                if d["plan"].get(k):
+                    d["plan"][k] = plans.only_cards_in(d["plan"][k], names, lambda n: plans.is_card(cardbase.load(), n))
         if rater != OWNER:  # "Your pick" is the owner's pick: to anyone else it's wrong
             for c in d.get("cards", []) + d.get("upgrades", []) + d.get("buy_list", []):
                 if c.get("why"):

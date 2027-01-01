@@ -101,6 +101,28 @@ check("a line cut off by a crash loses nothing", public_ratings.LOG.read_text().
 
 check("owner: a missing deck still points at the collection switch", "header" in (refusal(api.OWNER, "no-such-deck") or ""), True)
 
+# The plan's words never promise a card the deck doesn't have (a plan is written before the deck is).
+import plan as plans  # noqa: E402
+
+CARDS = {"gonti", "gonti, lord of luxury", "craterhoof behemoth", "blood artist", "zulaport cutthroat"}
+IN = ["Blood Artist", "Tatyova, Benthic Druid"]
+for said, want in {
+    "Add enter-trigger thieves like Gonti to take over their deck.": "Add enter-trigger thieves to take over their deck.",
+    "Thieves like Gonti, Lord of Luxury take over.": "Thieves take over.",
+    "Sacrifice them to drains, like Blood Artist and Zulaport Cutthroat, so they lose.": "Sacrifice them to drains, like Blood Artist, so they lose.",
+    "A finisher such as Craterhoof Behemoth ends it.": "A finisher ends it.",
+    "Win with drains like Blood Artist.": None,      # it's in the deck
+    "Blink value lands like Tatyova does.": None,    # the commander, by their short name
+    "Big tribes like Goblins or Elves swarm.": None,  # not cards
+    "It looks like Craterhoof Behemoth.": None,      # not an aside
+}.items():
+    check(f"the plan's words: {said}", plans.only_cards_in(said, IN, lambda n: n.lower() in CARDS), want or said)
+d = json.loads((decks / f"{FREE}.json").read_text())
+d["plan"]["summary"] = "Thieves like Gonti take over."
+(decks / f"{FREE}.json").write_text(json.dumps(d))
+plans.is_card, api.cardbase.load = lambda cb, n: n.lower() in CARDS, lambda: None
+check("a saved deck's plan too", ask(api.GUEST, FREE)["plan"]["summary"], "Thieves take over.")
+
 if fails:
     print("\n".join(f"FAIL {f}" for f in fails))
     sys.exit(1)
