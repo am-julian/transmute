@@ -28,6 +28,9 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const amplitudeKey = process.env.AMPLITUDE_API_KEY?.trim();
   return (
     <html lang="en" data-theme="daylight">
+      {/* Fetched with the page, not once the CSS asks for them: titles don't start out in another typeface. */}
+      <link rel="preload" href="/fonts/Unbounded-Variable.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      <link rel="preload" href="/fonts/Manrope-Variable.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       <body className="antialiased">
         <TooltipProvider>
           <Shell rater={viewer.kind === "rater" ? viewer.name : null} signedIn={viewer.kind === "owner" || viewer.kind === "rater"} guest={viewer.kind === "guest"} whose={whose} analytics={!!amplitudeKey}>{children}</Shell>

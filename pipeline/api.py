@@ -37,6 +37,7 @@ ops:
 """
 from __future__ import annotations
 
+import functools
 import json
 import os
 import sys
@@ -619,6 +620,15 @@ def _run(req: dict):
         d.setdefault("built_at", _mtime_date(p))
         d["replaced_images"] = _replaced_images(d)
         d["variants"] = v = _variants_open_to(_variants(d["commander"]["name"], name), rater)
+        if d.get("plan"):  # decks saved before plan.coverage() did this
+            import plan as plans
+
+            names = [c["name"] for c in d["cards"]] + [d["commander"]["name"]]
+            cards = functools.cache(cardbase.on_hand)  # read once, and only if a name has to be looked up
+            known = lambda n: cards() is not None and plans.is_card(cards(), n)
+            for k in ("summary", "line", "fantasy"):
+                if d["plan"].get(k):
+                    d["plan"][k] = plans.only_cards_in(d["plan"][k], names, known)
         if rater != OWNER:  # "Your pick" is the owner's pick: to anyone else it's wrong
             for c in d.get("cards", []) + d.get("upgrades", []) + d.get("buy_list", []):
                 if c.get("why"):
