@@ -259,7 +259,7 @@ def sync(message: str):
 
 
 WIDGET_ROWS = 40  # commanders the widget can page through in one of its lists: passed, in testing or given up
-KIND_MIN, KIND_SURE = 10, 30  # decided decks before the widget names a kind of playstyle, and before that is more than a hint (sim/PLAYSTYLES.md)
+KIND_MIN = 10  # decided decks before the widget names a kind of playstyle as the best or the weakest so far
 LESSONS, LESSON_BRANCH = "data/sims/lessons", "sims/lessons"  # the lesson tests (sim/LESSON-TESTS.md) play on a branch of their own
 LESSON_BATCH, STALL = 4, 90  # commanders in a batch of theirs; seconds GitHub gets to answer
 WIDGET_STATUS = {"counted": "c", "provisional": "v", "playing": "p", "waiting": "w", "given up": "g"}
@@ -308,13 +308,13 @@ def confidence(d: dict) -> dict:
 def playstyles() -> dict:
     """For the widget: the playstyle decks (stylelab.py) in a summary that stays the same size however many there are. t: how many of each
     status. commanders: [with a playstyle that works, tried]. claude, drawn: [work, decided] of the playstyles that Claude picked and of those
-    drawn at random. best, least: [kind, work, decided] for the kinds of playstyle that work most and least often, once two kinds have
-    KIND_MIN decided decks; hint: one of them has fewer than KIND_SURE. newest: the deck built last of those that work. A deck is decided
-    when it works or is given up."""
+    drawn at random. best, least: [kind, work, decided] for the kinds of playstyle that work most and least often so far, of those with
+    KIND_MIN decided decks, once one is above the rate of all playstyles and one below it. newest: the deck built last of those that work.
+    A deck is decided when it works or is given up."""
     def read(f):
         try:
             return json.loads((STYLES / f).read_text())
-        except (OSError, ValueError):  # none has played yet
+        except FileNotFoundError:  # none has played yet
             return {}
 
     decks = [(i, WIDGET_STATUS[v["status"]], v) for i, v in read("results.json").get("decks", {}).items() if v["status"] in WIDGET_STATUS]
@@ -325,11 +325,12 @@ def playstyles() -> dict:
            "claude": tally(lambda v: v["slot"] != "drawn"), "drawn": tally(lambda v: v["slot"] == "drawn")}
     kinds = [[k[:30], *tally(lambda v: v["label"] == k)] for k in sorted({v["label"] for _, v in done})]
     kinds = [k for k in kinds if k[2] >= KIND_MIN]
-    if len(kinds) > 1:
+    usual = len(works) / max(1, len(done))
+    if kinds:
         # Few decks of a kind can all work by luck, so each rate is pulled towards that of all playstyles, as if by KIND_MIN more decks.
-        usual = len(works) / len(done)
         kinds.sort(key=lambda k: -(k[1] + KIND_MIN * usual) / (k[2] + KIND_MIN))
-        out |= {"best": kinds[0], "least": kinds[-1], "hint": min(kinds[0][2], kinds[-1][2]) < KIND_SURE}
+        if kinds[0][1] / kinds[0][2] > usual > kinds[-1][1] / kinds[-1][2]:
+            out |= {"best": kinds[0], "least": kinds[-1]}
     if works:
         built = {x["id"]: x["built"] for t in read("tests.json").values() for x in t["slots"].values() if x.get("built")}
         i, v = max(works, key=lambda x: (built.get(x[0], ""), x[1]["slot"] == "drawn", x[1]["chance"]))

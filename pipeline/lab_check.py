@@ -90,12 +90,13 @@ few = [("Sure", "Voltron", "counted", "first"), ("Brago, King Eternal", "Theft",
 check("a few playstyles: a commander with two that work counts once, a broken deck not at all, no kind is named yet", styled(*few, built={"d0": "2027-01-01", "d1": "2027-01-02"}), {
     "t": {"c": 3, "g": 1, "p": 1, "w": 1}, "commanders": [2, 5], "claude": [2, 2], "drawn": [1, 2], "newest": ["Brago", "Theft"]})
 many = lambda kind, works, out: [(f"{kind} {i}", kind, "counted" if i < works else "given up", "first") for i in range(works + out)]  # noqa: E731
-kinds = lambda *rows: {k: v for k, v in styled(*(r for x in rows for r in x)).items() if k in ("best", "least", "hint")}  # noqa: E731
+kinds = lambda *rows: {k: v for k, v in styled(*(r for x in rows for r in x)).items() if k in ("best", "least")}  # noqa: E731
 check("one kind with enough decks is neither the best nor the least", kinds(many("Tokens", 10, 5), many("Mill", 1, 8)), {})
 check("the kinds that work most and least often, and 9 decks are too few", kinds(many("Tokens", 10, 5), many("Poison", 2, 9), many("Blink", 6, 6), many("Mill", 9, 0)),
-      {"best": ["Tokens", 10, 15], "least": ["Poison", 2, 11], "hint": True})
+      {"best": ["Tokens", 10, 15], "least": ["Poison", 2, 11]})
 check("10 of 10 by luck doesn't beat 76 of 80", kinds(many("Lucky", 10, 0), many("Tokens", 76, 4), many("Poison", 10, 60))["best"], ["Tokens", 76, 80])
-check("with 30 decks each it is no hint any more", kinds(many("Tokens", 25, 5), many("Poison", 5, 25))["hint"], False)
+check("kinds that do equally well are neither", kinds(many("Lucky", 10, 0), many("Tokens", 10, 0)), {})
+check("nor is a kind the best when it is below the usual rate", kinds(many("Mill", 1, 9), many("Poison", 20, 80), *(many(f"Kind {i}", 9, 0) for i in range(9))), {})
 size = lambda n: len(json.dumps(styled(*((f"Commander {i}", f"Kind {i % 21}", ("counted", "given up", "playing")[i % 3], "first") for i in range(n)))))  # noqa: E731
 check("600 decks still fit in a few lines", size(600) < 300, True)
 styled(*few)
