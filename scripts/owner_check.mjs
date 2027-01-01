@@ -74,7 +74,7 @@ const theirs = { owner: true, found: [true], "own list": true };
 check("the pipeline, with both set", pipeline("boss", { ...named, TRANSMUTE_COLLECTION: "boss" }), { id: "boss", ...theirs });
 check("the pipeline, with neither", pipeline("owner", { TRANSMUTE_COLLECTION: "owner" }), { id: "owner", ...theirs });
 check("what was saved under another id isn't found", pipeline("boss", {}), { id: "owner", ...theirs, found: [false] });
-for (const OWNER_ID of ["claude", "Two Words"]) check(`OWNER_ID=${OWNER_ID} signs nobody in`, site({ OWNER_ID }).id, undefined);
+for (const OWNER_ID of ["claude", "demo", "guest", "Two Words"]) check(`OWNER_ID=${OWNER_ID} signs nobody in`, site({ OWNER_ID }).id, undefined);
 const route = fs.readFileSync(path.join(SRC, "app/api/brew/route.ts"), "utf8");
 check("the site tells the pipeline the owner's id", /body\.rater = .*: OWNER_ID;/.test(route), true);
 // A private copy that is somebody's live site (pipeline/collection_check.py says how it is marked) has to say whose it is.

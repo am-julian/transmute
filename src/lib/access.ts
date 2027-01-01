@@ -30,7 +30,7 @@ export const OWNER_ID = process.env.OWNER_ID?.trim() || "owner";
 export const OWNER_NAME = process.env.OWNER_NAME?.trim() || "";
 /** The owner in a sentence: "Only ... can do that", "...'s collection". */
 export const OWNER = OWNER_NAME || "the owner";
-const NOT_A_PERSON = ["claude", "agent", "state"]; // other files in data/evals
+const NOT_A_PERSON = ["claude", "agent", "state", "demo", "guest"]; // other files in data/evals, the sample collection, and a visitor
 const RESERVED = new Set(["owner", OWNER_ID, ...NOT_A_PERSON]);
 const MIN_CODE = 8;
 
@@ -104,7 +104,7 @@ function config(): { open: true } | { open: false; secret: string } | { open: fa
   if (!owner) {
     return process.env.FLY_APP_NAME ? { open: false, error: "OWNER_PASSWORD isn't set." } : { open: true };
   }
-  if (!RATER_ID.test(OWNER_ID) || NOT_A_PERSON.includes(OWNER_ID)) return { open: false, error: "OWNER_ID must be a short lowercase id, and not claude, agent or state." };
+  if (!RATER_ID.test(OWNER_ID) || NOT_A_PERSON.includes(OWNER_ID)) return { open: false, error: "OWNER_ID must be a short lowercase id, and not claude, agent, state, demo or guest." };
   if (owner.length < MIN_CODE) return { open: false, error: `OWNER_PASSWORD must be at least ${MIN_CODE} characters.` };
   const secret = process.env.SESSION_SECRET ?? "";
   if (secret.length < 32) return { open: false, error: "SESSION_SECRET must be at least 32 characters." };

@@ -12,6 +12,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+for k in [k for k in os.environ if k.startswith("FEEDBACK_GITHUB_")]:
+    del os.environ[k]  # nothing made up here goes to a real issue
 os.environ.pop("TRANSMUTE_COLLECTION", None)  # the owner's binder, as when they open a friend's deck
 os.environ["TRANSMUTE_NO_CLAUDE"] = os.environ["TRANSMUTE_NO_API"] = "1"
 sys.path.insert(0, str(Path(__file__).parent))
