@@ -57,9 +57,12 @@ def state(shift: dict | None, last_push: float, now: float) -> str:
     return "FREE"
 
 
-def git(*args: str, ok: bool = False) -> str:
-    """Git's output; a failure stops the script, unless ok."""
-    r = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True)
+def git(*args: str, ok: bool = False, wait: float | None = None) -> str:
+    """Git's output; a failure stops the script, unless ok. wait: seconds after which a stalled network counts as a failure."""
+    try:
+        r = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, timeout=wait)
+    except subprocess.TimeoutExpired:
+        raise SystemExit(f"git {' '.join(args)} got no answer in {wait:.0f} seconds") from None
     if r.returncode and not ok:
         raise SystemExit(f"git {' '.join(args)} failed:\n{r.stderr.strip() or r.stdout.strip()}")
     return r.stdout.strip() if not r.returncode else ""
@@ -255,8 +258,9 @@ def sync(message: str):
 
 
 WIDGET_ROWS = 40  # commanders the widget can page through in one of its lists: passed, in testing or given up
-STYLE_ROWS = 20   # and playstyles: those that work, then those in testing
+STYLE_ROWS = 12   # and playstyles: this many that work, then this many in testing
 LESSONS, LESSON_BRANCH = "data/sims/lessons", "sims/lessons"  # the lesson tests (sim/LESSON-TESTS.md) play on a branch of their own
+LESSON_BATCH, STALL = 4, 90  # commanders in a batch of theirs; seconds GitHub gets to answer
 WIDGET_STATUS = {"counted": "c", "provisional": "v", "playing": "p", "waiting": "w", "given up": "g"}
 
 
@@ -308,25 +312,28 @@ def playstyles() -> dict:
     except (OSError, ValueError, KeyError):  # none has played yet
         decks = []
     found = [(WIDGET_STATUS[v["status"]], v) for v in decks if v["status"] in WIDGET_STATUS]
-    order = lambda x: (x[0] != "c", x[0] == "w", x[0] == "c" and x[1]["slot"] != "drawn", -x[1]["chance"])  # noqa: E731
-    rows = [{"n": widget_name(v["commander"]), "l": v["label"][:30], "s": s, "p": sure(v["chance"], s), **({"d": 1} if v["slot"] == "drawn" else {})}
-            for s, v in sorted(found, key=order) if s != "g"]
-    return {"t": {s: sum(x == s for x, _ in found) for s in sorted({x for x, _ in found})}, "rows": rows[:STYLE_ROWS]}
+    short = [widget_name(c) for c in {v["commander"] for _, v in found}]
+    name = lambda c: n if short.count(n := widget_name(c)) == 1 else c[:30]  # noqa: E731  (two Atraxas are told apart)
+    order = lambda x: (x[0] == "w", x[0] == "c" and x[1]["slot"] != "drawn", -x[1]["chance"])  # noqa: E731
+    rows = [[{"n": name(v["commander"]), "l": v["label"][:30], "s": s, "p": sure(v["chance"], s), **({"d": 1} if v["slot"] == "drawn" else {})}
+             for s, v in sorted(found, key=order) if s in of] for of in ("cv", "pw")]
+    return {"t": {s: sum(x == s for x, _ in found) for s in sorted({x for x, _ in found})}, "rows": [x for part in rows for x in part[:STYLE_ROWS]]}
 
 
 def lesson_games(day: str) -> tuple[dict, int] | None:
     """How far the lesson tests are, and their games on this day. Counts only: git counts the lines, and nothing here reads who won. The run
-    is the newest one written down; "of" leaves out commanders that dropped out. None when GitHub can't be reached."""
+    is the newest one written down; "of" leaves out commanders that dropped out, and once all batches are done it is what was played (a game
+    that Forge couldn't finish is never made up for). None when GitHub can't be reached."""
     ref = f"origin/{LESSON_BRANCH}"
     try:
-        if not git("ls-remote", "--heads", "origin", f"refs/heads/{LESSON_BRANCH}"):
+        if not git("ls-remote", "--heads", "origin", f"refs/heads/{LESSON_BRANCH}", wait=STALL):
             return {"g": 0, "of": 0}, 0  # no run is written down yet
-        git("fetch", "-q", "origin", f"+refs/heads/{LESSON_BRANCH}:refs/remotes/{ref}")
+        git("fetch", "-q", "origin", f"+refs/heads/{LESSON_BRANCH}:refs/remotes/{ref}", wait=STALL)
     except SystemExit:
         return None
 
     def count(folder: str, text: str) -> int:
-        out = git("grep", "-cF", "-e", text, ref, "--", f":(glob){folder}/games.jsonl", ok=True)
+        out = git("grep", "--no-color", "-cF", "-e", text, ref, "--", f":(glob){folder}/games.jsonl", ok=True)
         return sum(int(x.rsplit(":", 1)[1]) for x in out.splitlines())
 
     names = git("ls-tree", "-r", "--name-only", ref, "--", f"{LESSONS}/").splitlines()
@@ -337,28 +344,30 @@ def lesson_games(day: str) -> tuple[dict, int] | None:
     run = max(runs, key=lambda r: (r["number"], ("groups", "single", "list").index(r["stage"])))
     here = f"{LESSONS}/{run['name']}/"
     gone = sum(len(get(f)) for f in names if f.startswith(here) and f.endswith("/dropped.json"))
-    return ({"run": run["stage"], "g": count(f"{here}*", '"id"'), "of": 2 * run["games"] * (len(run["commanders"]) - gone)},
-            count(f"{LESSONS}/*/*", f'"at": "{day}'))
+    g, done = count(f"{here}*", '"id"'), sum(f.startswith(here) and f.endswith("/done.json") for f in names)
+    of = g if done >= math.ceil(len(run["commanders"]) / LESSON_BATCH) else 2 * run["games"] * (len(run["commanders"]) - gone)
+    return {"run": run["stage"], "g": g, "of": of}, count(f"{LESSONS}/*/*", f'"at": "{day}')
 
 
 def january(d: dict) -> dict:
     """For the widget, once the 2027 setup has started (budget.py): the playstyles, how far the lesson tests are, and the day's games: on
-    commanders, on playstyles, on lessons. A problem here never costs the widget the rest."""
+    commanders, on playstyles, on lessons (null when they can't be counted). A part that fails is left out: it never costs the widget the rest."""
     import budget
 
-    try:
-        if not budget.started():
-            return {}
-        day = time.strftime("%Y-%m-%d")  # as sim.py and days.py count a day
-        out = {"styles": playstyles()}
-        if lessons := lesson_games(day):
-            own = next((x["games"] for x in d.get("days") or [] if x["day"] == day), 0)
-            played = STYLES / "games.jsonl"
-            out |= {"lessons": lessons[0], "today": [day, own, played.read_text().count(f'"at": "{day}') if played.exists() else 0, lessons[1]]}
-        return out
-    except (Exception, SystemExit) as e:  # noqa: BLE001  (git() stops with SystemExit)
-        print(f"widget: without January's numbers ({type(e).__name__}: {e})", file=sys.stderr)
+    def part(f, *args):
+        try:
+            return f(*args)
+        except (Exception, SystemExit) as e:  # noqa: BLE001  (git() stops with SystemExit)
+            print(f"widget: without {f.__name__} ({type(e).__name__}: {e})", file=sys.stderr)
+            return None
+
+    if not part(budget.started):
         return {}
+    day, played = time.strftime("%Y-%m-%d"), STYLES / "games.jsonl"  # the day as sim.py and days.py count it
+    styles, lessons = part(playstyles), part(lesson_games, day)
+    own = next((x["games"] for x in d.get("days") or [] if x["day"] == day), 0)
+    mine = played.read_text().count(f'"at": "{day}') if played.exists() else 0
+    return {**({"styles": styles} if styles else {}), **({"lessons": lessons[0]} if lessons else {}), "today": [day, own, mine, lessons[1] if lessons else None]}
 
 
 def ranked() -> dict | None:

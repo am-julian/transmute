@@ -78,22 +78,29 @@ shift.STYLES.mkdir()
 (shift.STYLES / "results.json").write_text(json.dumps({"decks": dict(enumerate([
     style("Close", "Goad", "playing", 0.898), style("Sure", "Voltron", "counted", 0.999), style("New", "Mill", "waiting", 0.33, "drawn"), style("Out", "Blink", "given up", 0.05),
     style("Brago, King Eternal", "Theft", "counted", 0.91, "drawn"), style("Stuck", "Wheels", "broken", 0.5), *(style(f"Later {i}", "Dice and coins", "playing", 0.4) for i in range(30))]))}))
-(shift.STYLES / "games.jsonl").write_text(f'{{"id": "1", "at": "{today}T01:00:00"}}\n{{"id": "2", "at": "2026-12-31T01:00:00"}}\n')
-fresh = shift.january({"days": [{"day": "2026-12-31", "games": 9}, {"day": today, "games": 3}]})
+(shift.STYLES / "games.jsonl").write_text(f'{{"id": "1", "at": "{today}T01:00:00"}}\n{{"id": "2", "at": "2000-01-01T01:00:00"}}\n')
+fresh = shift.january({"days": [{"day": "2000-01-01", "games": 9}, {"day": today, "games": 3}]})
 check("playstyles: what works first, the one drawn at random on top, then the surest; 89.8% doesn't read as passed", fresh["styles"]["rows"][:4], [
     {"n": "Brago", "l": "Theft", "s": "c", "p": 91, "d": 1}, {"n": "Sure", "l": "Voltron", "s": "c", "p": 99}, {"n": "Close", "l": "Goad", "s": "p", "p": 89},
     {"n": "Later 0", "l": "Dice and coins", "s": "p", "p": 40}])
-check("all are counted, and 20 are listed", (fresh["styles"]["t"], len(fresh["styles"]["rows"])), ({"c": 2, "g": 1, "p": 31, "w": 1}, 20))
+check("all are counted, and 12 in testing are listed after those that work", (fresh["styles"]["t"], len(fresh["styles"]["rows"])), ({"c": 2, "g": 1, "p": 31, "w": 1}, 14))
 check("the day's games, by kind", fresh["today"], [today, 3, 1, 5])
 shift.lesson_games = lambda day: None
-check("without GitHub the playstyles are still there", list(shift.january({})), ["styles"])
-(shift.STYLES / "results.json").write_text('{"decks": {"x": {"status": "counted"}}}')
+without = shift.january({})
+check("without GitHub the playstyles and the lab's own games are still there", (list(without), without["today"]), (["styles", "today"], [today, 0, 1, None]))
+(shift.STYLES / "results.json").write_text(json.dumps({"decks": {i: style(c, "Tokens", "counted", 0.95) for i, c in enumerate(
+    ["Atraxa, Praetors' Voice", "Atraxa, Grand Unifier", "Atraxa, Grand Unifier", "Krenko, Tin Street Kingpin"])}}))
+check("two Atraxas are told apart, and one with two playstyles keeps its short name only if it is alone", sorted({x["n"] for x in shift.playstyles()["rows"]}),
+      ["Atraxa, Grand Unifier", "Atraxa, Praetors' Voice", "Krenko"])
 with contextlib.redirect_stderr(io.StringIO()):
-    check("results it can't read never cost the widget the rest", shift.january({}), {})
-(shift.STYLES / "results.json").unlink()
-shift.lesson_games = lambda day: sys.exit("git show failed")
-with contextlib.redirect_stderr(io.StringIO()):
-    check("nor does a git command that fails", shift.january({}), {})
+    (shift.STYLES / "results.json").write_text('{"decks": {"x": {"status": "counted"}}}')
+    shift.lesson_games = lambda day: ({"run": "groups", "g": 7, "of": 3600}, 5)
+    check("results it can't read cost only the playstyles", list(shift.january({})), ["lessons", "today"])
+    (shift.STYLES / "results.json").unlink()
+    shift.lesson_games = lambda day: sys.exit("git show failed")
+    shift.lesson_games.__name__ = "lesson_games"
+    check("a git command that fails costs only the lessons", list(shift.january({})), ["styles", "today"])
+shift.lesson_games = lambda day: None
 shift.RANKINGS, shift.PUBLISHED = tmp / "ranks.json", tmp / "mark" / "published.json"
 check("nothing to publish before the first report", shift.feeds_due(), False)
 full = {**ranks, "decks": [], "days": [{"day": f"2026-12-{d}", "star": d, "given_up": 2, "games": 3, "usage": {}} for d in range(10, 20)]}
@@ -274,9 +281,19 @@ git("commit", "-qm", "lessons", cwd=a)
 git("push", "-q", "origin", "HEAD:sims/lessons", cwd=a)
 check("the newest run's games, without those of a commander that dropped out, and the day's", shift.lesson_games("2027-01-02"), ({"run": "single", "g": 3, "of": 540}, 2))
 check("a day counts both runs", shift.lesson_games("2027-01-01")[1], 4)
+for i in range(3):
+    (folder / f"b{i}").mkdir(exist_ok=True)
+    (folder / f"b{i}" / "done.json").write_text("{}")
+git("add", "-A", cwd=a)
+git("commit", "-qm", "all batches are done", cwd=a)
+git("push", "-q", "origin", "HEAD:sims/lessons", cwd=a)
+check("a run that is done reads as done, with the games it really played", shift.lesson_games("2027-01-02")[0], {"run": "single", "g": 3, "of": 3})
 git("remote", "set-url", "origin", str(tmp / "gone.git"), cwd=a)
 check("no network: no count, and no error", shift.lesson_games("2027-01-02"), None)
-shift.ROOT = root
+real_run = shift.subprocess.run
+shift.subprocess.run = lambda cmd, **k: real_run(["sleep", "5"], **{**k, "timeout": k["timeout"] and 0.1})
+check("GitHub that never answers isn't waited for", shift.lesson_games("2027-01-02"), None)
+shift.subprocess.run, shift.ROOT = real_run, root
 shutil.rmtree(tmp, ignore_errors=True)
 
 print("\n".join(["lab_check FAILED:"] + fails) if fails else "lab_check: all passed")
