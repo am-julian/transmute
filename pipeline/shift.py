@@ -32,6 +32,7 @@ QUIET = 75 * 60        # no push for this long: the shift is dead (a slow chunk 
 WINDOW = 60 * 60       # the next shift gets ready this long before the end, so an hourly check always falls inside it
 GRACE = 20 * 60        # the last games may run this long past the end
 RANKINGS = ROOT / "data" / "sims" / "rankings.json"
+STYLES = ROOT / "data" / "sims" / "playstyles"
 PUBLISHED = LOCAL.parent / "published.json"  # the games in the feeds this container last wrote
 PAUSE = float(os.environ.get("SHIFT_PAUSE", "1"))  # scales the waits between pushes (the checks set it to 0)
 SETTLE = 5 * 60        # pushes this soon after "done" are the ended shift's own
@@ -254,6 +255,8 @@ def sync(message: str):
 
 
 WIDGET_ROWS = 40  # commanders the widget can page through in one of its lists: passed, in testing or given up
+STYLE_ROWS = 20   # and playstyles: those that work, then those in testing
+LESSONS, LESSON_BRANCH = "data/sims/lessons", "sims/lessons"  # the lesson tests (sim/LESSON-TESTS.md) play on a branch of their own
 WIDGET_STATUS = {"counted": "c", "provisional": "v", "playing": "p", "waiting": "w", "given up": "g"}
 
 
@@ -262,10 +265,18 @@ def widget_name(full: str, most: int = 30) -> str:
     return (n.split(",")[0] if len(n) > 18 else n)[:most]
 
 
+def sure(chance: float, status: str) -> int:
+    """The chance in whole percent: never certain, and 89.6% that hasn't passed doesn't read as 90%."""
+    import strength  # here, so the rest of this script needs nothing else
+
+    p = min(round(100 * chance), 99)
+    return p if status in "cv" else min(p, math.ceil(100 * strength.PROVEN) - 1)
+
+
 def confidence(d: dict) -> dict:
     """For the widget: how sure we are that each commander we test is at or above the median precon (strength.north_star), and
     how many there are of each status (they stay right when a list is cut to WIDGET_ROWS). Empty for rankings without it."""
-    import strength  # here, so the rest of this script needs nothing else
+    import strength
 
     rows = [r for r in (d.get("north_star") or {}).get("rows", []) if r.get("status") in WIDGET_STATUS]
     if not rows:
@@ -280,16 +291,74 @@ def confidence(d: dict) -> dict:
         group = [x for x in out if (x["s"] in "vpw") == (s in "vpw") and (s in "vpw" or x["s"] == s)]
         if len(group) >= WIDGET_ROWS:
             continue
-        p = min(round(100 * r["chance"]), 99)  # never certain
-        if s not in "cv":  # 89.6% hasn't passed, so it doesn't read as 90%
-            p = min(p, math.ceil(100 * strength.PROVEN) - 1)
-        row = {"n": n if short.count(n) == 1 else r["commander"][:30], "s": s, "p": p, "g": r["games"]}
+        row = {"n": n if short.count(n) == 1 else r["commander"][:30], "s": s, "p": sure(r["chance"], s), "g": r["games"]}
         if r["id"] in score:
             row["r"] = score[r["id"]]
         if s == "p" and 0 < (r["more_games"] or 0) < strength.FAR:
             row["m"] = r["more_games"]
         out.append(row)
     return {"totals": totals, "commanders": out}
+
+
+def playstyles() -> dict:
+    """For the widget: the playstyle decks (stylelab.py), how many of each status, and a row for each that works or is in testing. Those
+    that work come first, the ones drawn at random before the others, then the surest."""
+    try:
+        decks = json.loads((STYLES / "results.json").read_text())["decks"].values()
+    except (OSError, ValueError, KeyError):  # none has played yet
+        decks = []
+    found = [(WIDGET_STATUS[v["status"]], v) for v in decks if v["status"] in WIDGET_STATUS]
+    order = lambda x: (x[0] != "c", x[0] == "w", x[0] == "c" and x[1]["slot"] != "drawn", -x[1]["chance"])  # noqa: E731
+    rows = [{"n": widget_name(v["commander"]), "l": v["label"][:30], "s": s, "p": sure(v["chance"], s), **({"d": 1} if v["slot"] == "drawn" else {})}
+            for s, v in sorted(found, key=order) if s != "g"]
+    return {"t": {s: sum(x == s for x, _ in found) for s in sorted({x for x, _ in found})}, "rows": rows[:STYLE_ROWS]}
+
+
+def lesson_games(day: str) -> tuple[dict, int] | None:
+    """How far the lesson tests are, and their games on this day. Counts only: git counts the lines, and nothing here reads who won. The run
+    is the newest one written down; "of" leaves out commanders that dropped out. None when GitHub can't be reached."""
+    ref = f"origin/{LESSON_BRANCH}"
+    try:
+        if not git("ls-remote", "--heads", "origin", f"refs/heads/{LESSON_BRANCH}"):
+            return {"g": 0, "of": 0}, 0  # no run is written down yet
+        git("fetch", "-q", "origin", f"+refs/heads/{LESSON_BRANCH}:refs/remotes/{ref}")
+    except SystemExit:
+        return None
+
+    def count(folder: str, text: str) -> int:
+        out = git("grep", "-cF", "-e", text, ref, "--", f":(glob){folder}/games.jsonl", ok=True)
+        return sum(int(x.rsplit(":", 1)[1]) for x in out.splitlines())
+
+    names = git("ls-tree", "-r", "--name-only", ref, "--", f"{LESSONS}/").splitlines()
+    get = lambda f: json.loads(git("show", f"{ref}:{f}"))  # noqa: E731
+    runs = [get(f) for f in names if f.endswith("/run.json")]
+    if not runs:
+        return {"g": 0, "of": 0}, 0
+    run = max(runs, key=lambda r: (r["number"], ("groups", "single", "list").index(r["stage"])))
+    here = f"{LESSONS}/{run['name']}/"
+    gone = sum(len(get(f)) for f in names if f.startswith(here) and f.endswith("/dropped.json"))
+    return ({"run": run["stage"], "g": count(f"{here}*", '"id"'), "of": 2 * run["games"] * (len(run["commanders"]) - gone)},
+            count(f"{LESSONS}/*/*", f'"at": "{day}'))
+
+
+def january(d: dict) -> dict:
+    """For the widget, once the 2027 setup has started (budget.py): the playstyles, how far the lesson tests are, and the day's games: on
+    commanders, on playstyles, on lessons. A problem here never costs the widget the rest."""
+    import budget
+
+    try:
+        if not budget.started():
+            return {}
+        day = time.strftime("%Y-%m-%d")  # as sim.py and days.py count a day
+        out = {"styles": playstyles()}
+        if lessons := lesson_games(day):
+            own = next((x["games"] for x in d.get("days") or [] if x["day"] == day), 0)
+            played = STYLES / "games.jsonl"
+            out |= {"lessons": lessons[0], "today": [day, own, played.read_text().count(f'"at": "{day}') if played.exists() else 0, lessons[1]]}
+        return out
+    except (Exception, SystemExit) as e:  # noqa: BLE001  (git() stops with SystemExit)
+        print(f"widget: without January's numbers ({type(e).__name__}: {e})", file=sys.stderr)
+        return {}
 
 
 def ranked() -> dict | None:
@@ -326,8 +395,8 @@ def feeds(folder: str):
 
 def widget(d: dict) -> str:
     """The iPhone widget's data in short keys (it must stay under 16 KB): the count of each status, the last days
-    (day, passed, given up, games that day), the confidence in each commander, and the top of the rankings. A widget from before
-    Dec 28 shows the last two."""
+    (day, passed, given up, games that day), the confidence in each commander, the top of the rankings, and since 2027 what january()
+    adds. A widget from before Dec 28 shows the top of the rankings."""
     kinds = {"ours": "o", "previous": "p", "precon": "c", "explore": "e", "people": "f"}
 
     def name(x: dict) -> str:
@@ -337,7 +406,7 @@ def widget(d: dict) -> str:
 
     rows = [{"n": name(x), "k": kinds.get(x["kind"], "c"), "r": round(x["rating"]), "u": round(x["rd"]), "d": round(x.get("delta") or 0),
              "w": x["winpct"], "g": x["games"]} for x in d["decks"][:60]]
-    text = json.dumps({"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "games": d["games"], **confidence(d),
+    text = json.dumps({"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "games": d["games"], **confidence(d), **january(d),
                        "days": [[x["day"], x["star"], x["given_up"], x["games"]] for x in (d.get("days") or [])[-7:]], "decks": rows},
                       separators=(",", ":"), ensure_ascii=False)
     if len(text.encode()) >= 16000:
