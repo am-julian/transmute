@@ -111,6 +111,10 @@ for said, want in {
     "Thieves like Gonti, Lord of Luxury take over.": "Thieves take over.",
     "Sacrifice them to drains, like Blood Artist and Zulaport Cutthroat, so they lose.": "Sacrifice them to drains, like Blood Artist, so they lose.",
     "A finisher such as Craterhoof Behemoth ends it.": "A finisher ends it.",
+    "With thieves like Gonti, Blood Artist drains the table.": "With thieves, Blood Artist drains the table.",
+    "Use drains like Blood Artist, Gonti, or Craterhoof Behemoth.": "Use drains like Blood Artist.",
+    "Pick bombs like Gonti and Tatyova returns them.": None,  # the last name starts the next clause
+    "Play like Gonti.": None,                        # a comparison
     "Win with drains like Blood Artist.": None,      # it's in the deck
     "Blink value lands like Tatyova does.": None,    # the commander, by their short name
     "Big tribes like Goblins or Elves swarm.": None,  # not cards
@@ -120,7 +124,9 @@ for said, want in {
 d = json.loads((decks / f"{FREE}.json").read_text())
 d["plan"]["summary"] = "Thieves like Gonti take over."
 (decks / f"{FREE}.json").write_text(json.dumps(d))
-plans.is_card, api.cardbase.load = lambda cb, n: n.lower() in CARDS, lambda: None
+plans.is_card, api.cardbase.on_hand = lambda cb, n: n.lower() in CARDS, lambda: None
+check("without card data a deck still opens, its words as written", ask(api.GUEST, FREE)["plan"]["summary"], "Thieves like Gonti take over.")
+api.cardbase.on_hand = lambda: "the card data"
 check("a saved deck's plan too", ask(api.GUEST, FREE)["plan"]["summary"], "Thieves take over.")
 
 if fails:

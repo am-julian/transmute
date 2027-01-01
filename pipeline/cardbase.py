@@ -337,6 +337,14 @@ def load(rebuild: bool = False, collection: Path | None = None, cache: Path | No
     return cb
 
 
+def on_hand() -> CardBase | None:
+    """The saved card data, however old, or None: for a page that can do without it and mustn't wait for a build."""
+    try:
+        return pickle.loads(CACHE.read_bytes())
+    except Exception:  # not there, or saved by other code
+        return None
+
+
 def _load_overrides() -> dict[str, dict]:
     out: dict[str, dict] = {}
     if not OVERRIDES.exists():

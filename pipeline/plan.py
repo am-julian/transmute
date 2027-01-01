@@ -342,7 +342,7 @@ def coverage(cb, plan: dict, cards: list[dict]) -> dict:
                       "avg_mv": round(sum(mv) / len(mv), 1) if mv else None, "cards": sorted(c.name for c in hits)})
     avoid = [{"label": a["label"], "cards": sorted(c.name for c in deck if matches(a["match"], c))}
              for a in plan.get("avoid", [])]
-    names = [c.name for c in deck] + [plan.get("commander") or ""]
+    names = [d["name"] for d in cards] + [plan.get("commander") or ""]
     words = lambda text: only_cards_in(text, names, lambda n: is_card(cb, n))
     return {"summary": words(plan["summary"]), "line": words(one_line(plan)), "fantasy": words(fantasy_of(plan)),
             "fantasy_cards": plan.get("fantasy_cards", []), "playstyle_label": plan.get("playstyle_label"),
@@ -445,15 +445,18 @@ def add_lesson(name: str, lesson: str, ps=None):
         save(name, plan, ps)
 
 
-# An aside that names cards: " like Blood Artist and Zulaport Cutthroat". Not "looks like", which is a comparison.
+# An aside that names cards: " like Blood Artist and Zulaport Cutthroat", "such as A, B or C", "like Gonti, Lord of Luxury".
 _NAME = r"[A-Z][\w'\u2019\-]*(?:(?:,? (?:of|the|to|in|from|for|with|at|on|a))* [A-Z][\w'\u2019\-]*)*"
-_ASIDE = re.compile(rf"(?<!look)(?<!looks)(?<!feel)(?<!feels)(?<!plays)(?<!acts),? (?:like|such as) ({_NAME}(?:(?:, (?:and |or )?| and | or ){_NAME})*)")
+_ASIDE = re.compile(rf",? (?:like|such as) ({_NAME}(?:(?:, {_NAME})*,? (?:and|or) {_NAME}|, {_NAME})?)")
+# "Looks like Gonti", "just like Gonti": a comparison, not an aside.
+_COMPARES = set("look looks feel feels play plays act acts work works seem seems sound sounds is are be just much more".split())
 
 
 def is_card(cb, name: str) -> bool:
-    """Is this a card's name, or a legend's short one ("Gonti" for "Gonti, Lord of Luxury")?"""
+    """Is this a card's name, or a legend's short one ("Gonti" for "Gonti, Lord of Luxury")? Not a keyword ("Storm")."""
     key = name.lower().replace("\u2019", "'")
-    return key in cb.by_name or any(n.startswith(key + ",") for n in cb.by_name)
+    return key in cb.by_name or (any(n.startswith(key + ",") for n in cb.by_name)
+                                 and not any(key == k.lower() for c in cb.cards.values() for k in c.keywords))
 
 
 def only_cards_in(text: str, names, known) -> str:
@@ -464,11 +467,17 @@ def only_cards_in(text: str, names, known) -> str:
     here = lambda n: n.lower().replace("\u2019", "'") in have
 
     def fix(m: re.Match) -> str:
-        if here(m[1]):
+        before = re.search(r"(\w+)$", text[: m.start()])
+        if not before or before[1].lower() in _COMPARES or here(m[1]):
             return m[0]
-        if known(m[1]):  # one name with a comma in it
-            return ""
-        listed = re.split(r", (?:and |or )?| and | or ", m[1])
+        listed = re.split(r",? (?:and|or) |, ", m[1])
+        if len(listed) == 1 or not re.search(r" (?:and|or) ", m[1]):
+            if len(listed) > 1 and known(m[1]):  # one name with a comma in it
+                return ""
+            # "With thieves like Gonti, Blood Artist drains": the second name starts the next clause.
+            return m[0] if here(listed[0]) or not known(listed[0]) else m[1][len(listed[0]):]
+        if re.match(r" [a-z]+s\b", text[m.end():]):
+            return m[0]  # "bombs like Gonti and Blood Artist drains them": the last name may be the next clause's
         keep = [n for n in listed if here(n)]
         if len(keep) == len(listed) or not all(here(n) or known(n) for n in listed):
             return m[0]

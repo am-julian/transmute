@@ -37,6 +37,7 @@ ops:
 """
 from __future__ import annotations
 
+import functools
 import json
 import os
 import sys
@@ -623,9 +624,11 @@ def _run(req: dict):
             import plan as plans
 
             names = [c["name"] for c in d["cards"]] + [d["commander"]["name"]]
+            cards = functools.cache(cardbase.on_hand)  # read once, and only if a name has to be looked up
+            known = lambda n: cards() is not None and plans.is_card(cards(), n)
             for k in ("summary", "line", "fantasy"):
                 if d["plan"].get(k):
-                    d["plan"][k] = plans.only_cards_in(d["plan"][k], names, lambda n: plans.is_card(cardbase.load(), n))
+                    d["plan"][k] = plans.only_cards_in(d["plan"][k], names, known)
         if rater != OWNER:  # "Your pick" is the owner's pick: to anyone else it's wrong
             for c in d.get("cards", []) + d.get("upgrades", []) + d.get("buy_list", []):
                 if c.get("why"):

@@ -614,6 +614,7 @@ export function DeckView({ slug }: { slug: string }) {
 
   return (
     <Imported.Provider value={fixed}>
+    <Lead.Provider value={deck.commander.name}>
     <OpenTile.Provider value={openTile}>
     <div className="lg:grid lg:grid-cols-[136px_minmax(0,1fr)] lg:gap-10">
     <DeckToc items={toc} />
@@ -1095,6 +1096,7 @@ export function DeckView({ slug }: { slug: string }) {
     {outcome && !working && <OutcomeCard outcome={outcome} onUndo={undo} onClose={() => setOutcome(null)} />}
     </div>
     </OpenTile.Provider>
+    </Lead.Provider>
     </Imported.Provider>
   );
 }
@@ -1571,10 +1573,13 @@ const NEW = "rounded-full bg-mint-tint font-semibold text-mint-text";
 
 /** An imported list's own cards to buy aren't new to it: only what was swapped in since is. Nor is the commander to any deck. */
 const Imported = createContext(false);
+/** The commander's name, "A + B" for partners. */
+const Lead = createContext("");
 const OpenTile = createContext<(card: PCard) => void>(() => {});
 function useBuyLabel(card: PCard) {
   const imported = useContext(Imported);
-  return card.role === "commander" || (imported && !card.replaces) ? "To buy" : "New";
+  const lead = useContext(Lead).split(" + ").includes(card.name); // a partner is a card among the 99 too
+  return lead || card.role === "commander" || (imported && !card.replaces) ? "To buy" : "New";
 }
 
 /** isNew: a card this deck still has to buy. */
