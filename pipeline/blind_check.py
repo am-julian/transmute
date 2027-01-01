@@ -138,7 +138,7 @@ for who in ("r1", "r2"):  # r2 has no deck in the round: its scores are still no
     check(f"round on, {who}: adds work outside the round", leaks(ask(who, "potential_adds", slug=OTHER)))
 check("round on: the eval shows no score before rating", leaks(ask("r1", "eval_state")), False)
 
-on = {(op, str(kw)): ask("owner", op, **kw) for op, kw in READS + ADDS}
+on = {(op, str(kw)): ask(api.OWNER, op, **kw) for op, kw in READS + ADDS}
 guest = ask(api.GUEST, "decks")
 check("round on, guest: the round's deck isn't listed", sorted(r["slug"] for r in guest["decks"]), sorted([BASE, OTHER, OTHER_UP]))
 check("round on, guest: only other commanders' decks show scores", sorted(r["slug"] for r in guest["decks"] if leaks(r)), [OTHER, OTHER_UP])
@@ -167,7 +167,7 @@ def through_main(**req):
 
 
 check("round on: the site's way in hides a rater's scores", leaks(through_main(op="deck", slug=ROUND, rater="r1")), False)
-check("round on: and keeps the owner's", leaks(through_main(op="deck", slug=ROUND, rater="owner")))
+check("round on: and keeps the owner's", leaks(through_main(op="deck", slug=ROUND, rater=api.OWNER)))
 try:
     ask(api.GUEST, "deck", slug=ROUND)
     fails.append("round on, guest: the round's deck should be refused")
@@ -176,7 +176,7 @@ except ValueError:
 
 set_round(False)
 for op, kw in READS + ADDS:
-    off = ask("owner", op, **kw)
+    off = ask(api.OWNER, op, **kw)
     check(f"owner: {op} {kw} has its scores with a round on", leaks(on[op, str(kw)]))
     if op == "decks":  # the page's own switch for hiding the list's scores: it follows the round for the owner too, as before
         check("owner: eval_active follows the round", (on[op, str(kw)].pop("eval_active"), off.pop("eval_active")), (True, False))

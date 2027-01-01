@@ -37,6 +37,9 @@ DATA = ROOT / "data"
 SCRYFALL = DATA / "scryfall"
 CACHE = DATA / "cache" / "cardbase.pkl"
 COLLECTION = DATA / "collection.csv"
+# The owner's id on everything they save: their ratings are data/evals/<id>.json. src/lib/access.ts reads the same setting. Changing it on a
+# site that is in use hides what the owner saved under the old one.
+OWNER = os.environ.get("OWNER_ID", "").strip() or "owner"
 # Demo hack (round 6): cards treated as owned without touching the real ManaBox export. Same columns
 # (Name is enough; Scryfall ID optional). Delete the file to undo.
 DEMO_OWNED = DATA / "demo_owned.csv"
@@ -44,10 +47,10 @@ DEMO_OWNED = DATA / "demo_owned.csv"
 
 def _collection() -> tuple[str | None, Path]:
     """Whose collection this process reads. TRANSMUTE_COLLECTION is an id (data/collections/<id>.csv) or a
-    CSV path; unset or "owner" is the owner's ManaBox export. Each collection has its own card cache, decks folder and
+    CSV path; unset or OWNER is the owner's ManaBox export. Each collection has its own card cache, decks folder and
     Collection page; the demo hack only applies to the owner's."""
     v = os.environ.get("TRANSMUTE_COLLECTION", "").strip()
-    if not v or v == "owner":
+    if not v or v == OWNER:
         return None, COLLECTION
     if v.endswith(".csv") or "/" in v:
         return Path(v).resolve().stem, Path(v).resolve()
@@ -301,7 +304,7 @@ def for_deck(deck: dict, cb: CardBase | None = None) -> CardBase:
     this process's own (`cb`, when it's loaded already) for a deck that names none. If that collection isn't here it
     refuses: with another binder, a card would be called owned, or to buy, for the wrong person."""
     label = str(deck.get("collection") or "").strip()
-    cid, here = label.lower(), (COLLECTION_ID or "owner").lower()
+    cid, here = label.lower(), (COLLECTION_ID or OWNER).lower()
     if not cid or cid == here:
         return cb or load()
     path = DATA / "collections" / f"{cid}.csv"

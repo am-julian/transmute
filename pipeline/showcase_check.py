@@ -56,7 +56,7 @@ for slug in (FREE, UP):
     check(f"guest, {slug}: every linked version opens", {s: refusal(api.GUEST, s) for s in d["variants"].values()}, {FREE: None, UP: None})
     check(f"guest, {slug}: nothing about the owner's list", "from_list" in d, False)
     check(f"guest, {slug}: no 'Your pick'", [c["why"] for c in d["cards"]], ["Ramps.", "Draws cards."])
-    d = ask("owner", slug)
+    d = ask(api.OWNER, slug)
     check(f"owner, {slug}: their list is linked", d["variants"], {"list": LIST, "scratch": FREE, "scratch_up": UP})
     check(f"owner, {slug}: their pick is named", d["cards"][0]["why"], "Ramps. Your pick.")
 # The page links a guest straight to the deck's saved pair (its free build, or its upgrade), so that has to open too.
@@ -64,7 +64,7 @@ check("guest: an upgrade's base is linked when it opens", ask(api.GUEST, UP)["fa
 check("guest: a base's upgrade is linked", [u["slug"] for u in ask(api.GUEST, FREE)["family"]["upgrades"]], [UP])
 api.HIDDEN_DECKS = {FREE}
 check("guest: a hidden base isn't", ask(api.GUEST, UP)["family"]["base"], None)
-check("owner: a hidden base still is", ask("owner", UP)["family"]["base"], FREE)
+check("owner: a hidden base still is", ask(api.OWNER, UP)["family"]["base"], FREE)
 api.HIDDEN_DECKS = set()
 check("a rater isn't told the owner's pick is theirs", ask("r1", FREE)["cards"][0]["why"], "Ramps.")
 
@@ -91,7 +91,7 @@ check("with the deck and nothing else", (sorted(row), row["source"], row["slug"]
 api._eval_order = lambda: {UP}
 check("no stars for a pasted list, a round's deck, one that isn't there, or half a star", [isinstance(star(api.GUEST, s, n), str) for s, n in
       ((LIST, 4), (UP, 4), ("no-such-deck", 4), (FREE, 6), (FREE, 0), (FREE, 2.5), (FREE, True))], [True] * 7)
-check("a rater and the owner are refused", [isinstance(star(w, FREE), str) for w in ("r1", "owner")], [True, True])
+check("a rater and the owner are refused", [isinstance(star(w, FREE), str) for w in ("r1", api.OWNER)], [True, True])
 api._eval_order = lambda: set()
 public_ratings.LOG.write_text("{}\n" * public_ratings.MAX_ROWS)
 check("a full file takes no more", star(api.GUEST, FREE), "Ratings are closed for now.")
@@ -99,7 +99,7 @@ public_ratings.LOG.write_text('{"cut')
 star(api.GUEST, FREE)
 check("a line cut off by a crash loses nothing", public_ratings.LOG.read_text().startswith('{"cut\n{"ts"'), True)
 
-check("owner: a missing deck still points at the collection switch", "header" in (refusal("owner", "no-such-deck") or ""), True)
+check("owner: a missing deck still points at the collection switch", "header" in (refusal(api.OWNER, "no-such-deck") or ""), True)
 
 if fails:
     print("\n".join(f"FAIL {f}" for f in fails))

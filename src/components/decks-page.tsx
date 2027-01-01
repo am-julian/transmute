@@ -83,7 +83,6 @@ export function DecksPage() {
   const [evalActive, setEvalActive] = useState(false);
   const [sort, setSort] = useState<Sort | null>(guest ? "name" : null); // null: newest first, the order they come in;
   const [importing, setImporting] = useState(false);
-  const [owner, setOwner] = useState<string | null>(null);
 
   useEffect(() => {
     brew<{ decks: DeckLite[]; eval_active?: boolean }>("decks", guest ? { showcase: true } : {})
@@ -92,13 +91,6 @@ export function DecksPage() {
         setEvalActive(!!r.eval_active);
       })
       .catch(() => setDecks([]));
-    if (guest) return;
-    fetch("/api/collections")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((s: { collections: { id: string; label: string }[]; current: string } | null) =>
-        setOwner(s?.collections.find((c) => c.id === s.current)?.label ?? null),
-      )
-      .catch(() => {});
   }, [guest]);
 
   // An eval round hides scores so its raters score blind; the server never sets it for a guest (op "decks" in pipeline/api.py).
@@ -120,7 +112,7 @@ export function DecksPage() {
           <p className="mt-2 text-ink-muted">
             {guest ? (
               "Sample decks, tested in simulated games against precons."
-            ) : readOnly ? `Built from ${owner ? `${owner}’s` : "the owner’s"} collection.` : "Every deck you’ve transmuted or imported."}
+            ) : readOnly ? `Built from ${whose} collection.` : "Every deck you’ve transmuted or imported."}
           </p>
         </div>
         {!guest && <Locked>

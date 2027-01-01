@@ -45,6 +45,7 @@ def game(at, winner, mc=True, run=None):
     return {"id": at, "run": run or at[:10], "at": at, "mc": mc, "seats": ["ours@1", "pre@1", "pre@2", "old@1"], "winner": winner}
 
 
+recap.PAGE = ""
 with tempfile.TemporaryDirectory() as tmp:
     sims, out = Path(tmp) / "sims", Path(tmp) / "out"
     (sims / "notes").mkdir(parents=True)
@@ -72,6 +73,9 @@ with tempfile.TemporaryDirectory() as tmp:
     check("the bar is the median precon", c["bar"] == 1450 and c["over"] == 1)
     check("movers go both ways", [r["id"] for r in c["up"] + c["down"]] == ["ours@1", "pre@1"])
     check("lessons come from every section, the latest first", c["lessons"] == ["Use cheap sweepers.", "Two lines.", "Old one."])
+    check("with no rankings page, the email names none", "full power rankings" not in ((out / "recap.html").read_text() + (out / "recap.txt").read_text()).lower())
+    recap.PAGE = "https://example.com/rankings"
+    recap.write(sims, out)
     page = (out / "recap.html").read_text()
     check("the check for unreadable text finds the Dec 24 one", unreadable('<div style="background:#14161f;color:#e8eaf2">') == ["#e8eaf2", "background"])
     check("every word can be read without a background, light or dark", unreadable(page) == [])

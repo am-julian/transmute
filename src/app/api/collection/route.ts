@@ -1,7 +1,7 @@
 import fs from "fs";
 import { NextResponse } from "next/server";
 import path from "path";
-import { viewerFrom } from "@/lib/access";
+import { OWNER, viewerFrom } from "@/lib/access";
 import { DEMO_COLLECTION, collectionCsv, collectionEnv, collectionFrom } from "@/lib/collections";
 import { runPipeline } from "@/lib/pipeline";
 
@@ -17,7 +17,7 @@ function writeWhole(file: string, body: string | Buffer) {
 
 export async function POST(request: Request) {
   if (viewerFrom(request).kind !== "owner") {
-    return NextResponse.json({ error: "Only the owner can do that." }, { status: 403 });
+    return NextResponse.json({ error: `Only ${OWNER} can do that.` }, { status: 403 });
   }
   const text = await request.text();
   if (!text || text.length < 20) {

@@ -1,5 +1,5 @@
 import fs from "fs";
-import { type Viewer, viewerFrom } from "@/lib/access";
+import { OWNER, OWNER_ID, OWNER_NAME, type Viewer, viewerFrom } from "@/lib/access";
 import { dataPath } from "@/lib/pipeline";
 
 /**
@@ -9,7 +9,7 @@ import { dataPath } from "@/lib/pipeline";
  * with the same id (R1 signs in as rater "r1") see it or can switch to it; everyone else gets the owner's.
  */
 export const COLLECTION_COOKIE = "tm_collection";
-export const DEFAULT_COLLECTION = "owner";
+export const DEFAULT_COLLECTION = OWNER_ID;
 /** The public demo's sample collection (data/collections/demo.csv, written by pipeline/demo_collection.py). A guest
  * is pinned to it, whatever cookie they send, and never sees the owner's or a friend's. */
 export const DEMO_COLLECTION = "demo";
@@ -40,7 +40,7 @@ export function listCollections(viewer: Viewer): CollectionInfo[] {
         .map((f) => f.slice(0, -4))
         .sort()
     : [];
-  const all = [{ id: DEFAULT_COLLECTION, label: "My collection" }, ...ids.filter((id) => id !== DEFAULT_COLLECTION).map((id) => ({ id, label: label(id) }))];
+  const all = [{ id: DEFAULT_COLLECTION, label: OWNER_NAME || "My collection" }, ...ids.filter((id) => id !== DEFAULT_COLLECTION).map((id) => ({ id, label: label(id) }))];
   return all.filter((c) => maySee(c.id, viewer));
 }
 
@@ -63,7 +63,7 @@ export function collectionFromCookie(raw: string | undefined, viewer: Viewer): s
 /** Whose cards the page is showing, as the viewer reads it: "your", except a rater looking at the owner's ("the owner's"). */
 export function whoseFor(viewer: Viewer, collection: string): string {
   if (viewer.kind === "guest") return "the sample";
-  return viewer.kind === "rater" && collection !== viewer.id ? "the owner's" : "your";
+  return viewer.kind === "rater" && collection !== viewer.id ? `${OWNER}'s` : "your";
 }
 
 export const collectionEnv = (id: string) => ({ TRANSMUTE_COLLECTION: id });

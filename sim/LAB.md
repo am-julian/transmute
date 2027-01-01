@@ -18,7 +18,7 @@ A scheduled Claude Code session fires every hour, reads this file and follows it
 
 `python3 pipeline/shift.py play` plays in chunks of 20 games, on every core, and pushes after each. Beside each chunk it builds a new commander, up to the day's number. The games go where they can settle most commanders (`pipeline/pods.py`, `pipeline/strength.py`). Never build, pick or judge a deck by hand.
 
-Each push includes `data/sims/`, with a copy of every deck in `data/decks/` that has played. So run the lab in a private copy: here git ignores that folder. At the end of the copy's `.gitignore`, add the lines `# This is a private copy` (`pipeline/collection_check.py` then lets your own files into git) and `!/data/sims/`.
+Each push includes `data/sims/`, with a copy of every deck in `data/decks/` that has played. So run the lab in a private copy: here git ignores that folder. At the end of the copy's `.gitignore`, add the lines `# This is a private copy` (`pipeline/collection_check.py` then lets your own files into git) and `!/data/sims/`. If it is also your live site, `fly.toml` there sets `OWNER_ID`.
 
 Check every 10 minutes with `python3 pipeline/shift.py status`, and do what it says. `python3 pipeline/shift.py feeds <folder>` writes the data for a rankings page.
 
@@ -28,7 +28,7 @@ Check every 10 minutes with `python3 pipeline/shift.py status`, and do what it s
 
 1. **Read** a few losses of new builds: `python3 pipeline/sim.py show <id>`. Was it the deck, or did Forge's AI misplay?
 2. **Write** the day's note in `data/sims/notes/`: the batch, the losses read, and proposed lessons, each citing its games. Don't open the blind predictions, and don't compare the ways of building (`sim/SPLIT.md`), before their date.
-3. **Recap:** `python3 pipeline/recap.py` writes a short email. It sends nothing itself.
+3. **Recap:** `python3 pipeline/recap.py` writes a short email, with a link to your rankings page if `RANKINGS_PAGE` holds its address. It sends nothing itself.
 
 ## 6. End the shift
 

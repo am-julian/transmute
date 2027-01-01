@@ -19,7 +19,7 @@ import forge.game.zone.ZoneType;
 
 /**
  * Which land Forge's AI earthbends. Replaces Forge's class of the same name (it comes first on the class path; see
- * sim.py), which always spreads counters over untapped basics. The owner's rules (Dec 22):
+ * sim.py), which always spreads counters over untapped basics. Julian's rules (Dec 22):
  *  - a small earthbend goes on a fetch land that can be cracked now: it comes back, for another landfall;
  *  - a deck where power matters (Toph) keeps growing one land, best of all one that can't be blocked (Secret Tunnel) or
  *    has vigilance (Rumble Arena);

@@ -10,6 +10,9 @@ import crypto from "crypto";
  *                   Claude writing the plan for a commander that has none (capped per day: RATER_PLANS_PER_DAY).
  *                   Their builds are saved with "creator": <id> and never over someone else's deck. They can't
  *                   edit a saved deck. Their ratings go to data/evals/<id>.json.
+ *   OWNER_ID        The owner's id on what they save, "owner" unless set (pipeline/cardbase.py reads it too). On a site that
+ *                   is in use, changing it hides what they saved under the old one.
+ *   OWNER_NAME      What the site calls the owner when someone else is looking. Unset: "the owner".
  *   SESSION_SECRET  Signs the sign-in cookie. Changing it signs everyone out.
  *
  *   PUBLIC_DEMO     "1" opens the public demo: someone with no sign-in is a guest instead of being sent to /login.
@@ -22,7 +25,13 @@ import crypto from "crypto";
 export const COOKIE = "tm_session";
 const MAX_AGE_S = 30 * 24 * 3600;
 const RATER_ID = /^[a-z0-9][a-z0-9_-]{0,31}$/;
-const RESERVED = new Set(["owner", "claude", "agent", "state"]);
+export const OWNER_ID = process.env.OWNER_ID?.trim() || "owner";
+/** The owner's name, or "". */
+export const OWNER_NAME = process.env.OWNER_NAME?.trim() || "";
+/** The owner in a sentence: "Only ... can do that", "...'s collection". */
+export const OWNER = OWNER_NAME || "the owner";
+const NOT_A_PERSON = ["claude", "agent", "state", "demo", "guest"]; // other files in data/evals, the sample collection, and a visitor
+const RESERVED = new Set(["owner", OWNER_ID, ...NOT_A_PERSON]);
 const MIN_CODE = 8;
 
 export type Viewer =
@@ -95,6 +104,7 @@ function config(): { open: true } | { open: false; secret: string } | { open: fa
   if (!owner) {
     return process.env.FLY_APP_NAME ? { open: false, error: "OWNER_PASSWORD isn't set." } : { open: true };
   }
+  if (!RATER_ID.test(OWNER_ID) || NOT_A_PERSON.includes(OWNER_ID)) return { open: false, error: "OWNER_ID must be a short lowercase id, and not claude, agent, state, demo or guest." };
   if (owner.length < MIN_CODE) return { open: false, error: `OWNER_PASSWORD must be at least ${MIN_CODE} characters.` };
   const secret = process.env.SESSION_SECRET ?? "";
   if (secret.length < 32) return { open: false, error: "SESSION_SECRET must be at least 32 characters." };
@@ -139,7 +149,7 @@ export function signIn(code: string): { value: string; maxAge: number; kind: "ow
   const cfg = config();
   if (!("secret" in cfg) || !code) return null;
   let who: { kind: "owner" | "rater"; id: string } | null = null;
-  if (same(code, process.env.OWNER_PASSWORD!)) who = { kind: "owner", id: "owner" };
+  if (same(code, process.env.OWNER_PASSWORD!)) who = { kind: "owner", id: OWNER_ID };
   for (const r of raters()) if (same(code, r.code)) who ??= { kind: "rater", id: r.id };
   if (!who) return null;
   const payload = ["v1", who.kind, who.id, String(Math.floor(Date.now() / 1000) + MAX_AGE_S)].join(".");

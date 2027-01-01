@@ -26,7 +26,7 @@ SHIPPED = {  # sha256, first 16; pipeline/demo_collection.py writes a new sample
 PRIVATE = ["collection.csv", ".collection.csv.123.tmp", "collection.csv.restore-tmp", "collection.json", "collection--r1.json", "collections/r1.csv",
            "collections/.r1.csv.123.tmp", "collection-sources/r1/idle/a.txt", "demo_owned.csv", "decks/my-deck.json", "decks/my-deck.txt", "decks/r1/my-deck.json",
            "decks/history/my-deck.json", "decks/.my-deck.json.123.tmp", "bench/runs/a.json", "bench/latest.md", "plans/my-commander.json", "plans/old/a.json",
-           "plans/a--imported.json", "lessons/goad.json", "evals/r1.json", "human/a.txt", "ratings.jsonl", "feedback.jsonl", "waitlist.jsonl", "prefs.json", "unfinished.json",
+           "plans/a--imported.json", "lessons/goad.json", "evals/r1.json", "rounds/2026-12-31/owner.json", "human/a.txt", "ratings.jsonl", "feedback.jsonl", "waitlist.jsonl", "prefs.json", "unfinished.json",
            "sims/games.jsonl", "sims/notes/2027-01-01.md", "sims/lessons/first-groups/run.json",
            ".restore-undo/a.tar.gz", ".seed-backup/a", "anything-new.json"]
 MARK = "# This is a private copy"  # a line in .gitignore. Such a copy may hold your own cards and the lab's games, so only the first checks count there

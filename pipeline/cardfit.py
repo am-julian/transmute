@@ -82,7 +82,7 @@ Check the rules, not the theme (eval round 3 found each of these):
   - Mana that only pays for X costs or one card type (Nexos) is not ramp for a deck without those; color fixing
     (Joiner Adept, Dune Chanter) adds no mana and does nothing in a one-color deck.
   - A creature only gains from a keyword it doesn't already have: flying for Drakes adds nothing.
-(the owner's labels, Dec 22:) Technically doing a step's job is not enough; rate how well it does it for its cost.
+(Julian's labels, Dec 22:) Technically doing a step's job is not enough; rate how well it does it for its cost.
   - Card advantage: "refill" means repeatable or burst draw; a 2-mana cantrip refills nothing.
   - Rate: 3 mana for one temporary token, or 8 mana in total to get menace, is filler at best.
   - Conditional payoffs need enablers: a card that pays off only when you gain 5 life in a turn, cast many

@@ -1,7 +1,7 @@
 import crypto from "crypto";
 import fs from "fs";
 import { NextResponse } from "next/server";
-import { viewerFrom } from "@/lib/access";
+import { OWNER, viewerFrom } from "@/lib/access";
 import { collectionCsv, collectionEnv, collectionFrom, collectionJson } from "@/lib/collections";
 import { readJson, runPipeline } from "@/lib/pipeline";
 
@@ -44,7 +44,7 @@ export async function GET(request: Request) {
   // Raters may browse the collection (read-only); uploading a new CSV stays owner-only (api/collection).
   const kind = viewerFrom(request).kind;
   if (kind !== "owner" && kind !== "rater") {
-    return NextResponse.json({ error: "Only the owner can do that." }, { status: 403 });
+    return NextResponse.json({ error: `Only ${OWNER} can do that.` }, { status: 403 });
   }
   const collection = await collectionPage(collectionFrom(request));
   if (!collection) {

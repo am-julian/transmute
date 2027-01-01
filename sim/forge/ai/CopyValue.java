@@ -11,7 +11,7 @@ import forge.game.trigger.TriggerType;
 
 /**
  * What one more copy of a creature is worth, for Auras that copy what they enchant (Springheart Nantuko). Nothing here
- * names a card. The owner's rule (Dec 22): put it on whatever you'd want the most copies of. A copy is worth its enters
+ * names a card. Julian's rule (Dec 22): put it on whatever you'd want the most copies of. A copy is worth its enters
  * triggers plus what it adds for good (a land, mana, a body, abilities). A copy of a legendary creature is lost to the
  * legend rule, so only its enters triggers count, and they have to be good enough by themselves.
  * Forge's own classes call this through the edits in sim/ai-code-edits.json.

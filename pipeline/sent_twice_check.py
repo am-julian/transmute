@@ -91,7 +91,7 @@ check("the same list on another day is a new deck, as before", brew(), f"{K}--v4
 
 # Sent again while the first try still runs: the other try starts and is saved in the middle of this one.
 NAME, SAVE = ("before it picks a name", shells, "next_free_slug"), ("just before its save", readiness, "readout")
-for who, whose, (step, module, at) in (("owner", None, NAME), ("owner", None, SAVE), ("r2", "r2", NAME), ("r3", "r3", SAVE)):
+for who, whose, (step, module, at) in ((api.OWNER, None, NAME), (api.OWNER, None, SAVE), ("r2", "r2", NAME), ("r3", "r3", SAVE)):
     LIST[0] = f"1 Krenko\n1 {who} {step}\n"
     before, real = saved(), getattr(module, at)
 

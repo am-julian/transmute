@@ -11,7 +11,7 @@ import forge.game.zone.ZoneType;
 
 /**
  * Cumulative upkeep. Forge pays it whenever it can, so a W/U deck paid six mana a turn to keep Mystic Remora while
- * holding a castable Sol Ring and creatures (game 20261223-141336-0-000, turn 33). The owner's rule (Dec 23): such a
+ * holding a castable Sol Ring and creatures (game 20261223-141336-0-000, turn 33). Julian's rule (Dec 23): such a
  * permanent is worth keeping, so pay while it's cheap, and let it go once the upkeep stops us casting what we'd cast this
  * turn or grows past a sensible share of our mana, unless there is nothing in hand to cast anyway.
  *  - one mana: always pay;
