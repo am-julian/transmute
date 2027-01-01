@@ -20,7 +20,7 @@ import forge.game.zone.ZoneType;
  * when each mode on its own passes the board-wipe check, so a mode that also hits our artifacts or small creatures sinks
  * the pair and the spell is never cast: a W/U deck held one for many turns with 7-9 lands while "creatures with mana
  * value 4 or greater" plus another mode would have killed the opponents' threats and kept its own small creatures
- * (20261223-141849-2-000). The owner's rule (Dec 23): weigh the best pair of modes as everything of the opponents' it
+ * (20261223-141849-2-000). Julian's rule (Dec 23): weigh the best pair of modes as everything of the opponents' it
  * destroys minus everything of ours, and cast when that is clearly positive. Called from CharmAi and DestroyAllAi
  * through sim/ai-code-edits.json.
  */

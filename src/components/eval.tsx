@@ -261,8 +261,8 @@ function Compare({ row, criteria }: { row: EvalRow; criteria: { key: string; lab
   );
 }
 
-/** /eval: the decks in their shuffled order, progress, and the comparison once rated. */
-export function EvalPage() {
+/** /eval: the decks in their shuffled order, progress, and the comparison once rated. whose: the owner's name for raters, "Robin’s". */
+export function EvalPage({ whose }: { whose: string }) {
   const [st, setSt] = useState<EvalState | null>(null);
   const [busy, setBusy] = useState(false);
   useEffect(() => {
@@ -299,7 +299,7 @@ export function EvalPage() {
               <h1 className="tm-h1">Help us improve Transmute</h1>
               <p className="mt-2 max-w-2xl text-ink-muted">
                 Transmute builds Commander decks from a collection, around how each commander wins. Below are a few it
-                built (from the owner’s collection, or yours if you shared it). Please review each deck&rsquo;s game plan and
+                built (from {whose} collection, or yours if you shared it). Please review each deck&rsquo;s game plan and
                 card list, and give us your thoughts.
               </p>
             </>

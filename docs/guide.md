@@ -9,7 +9,8 @@ One machine with auto-stop (it sleeps when nobody's using it and wakes in a few 
 **Sign-in.** Everyone signs in on `/login` with a code. Set these as Fly secrets:
 
 - `OWNER_PASSWORD`: yours, full access (8+ characters).
-- `RATERS`: one personal code per rater, e.g. `{"r1": {"name": "Rater 1", "code": "long-random-code"}}` (ids lowercase, not `owner`, `claude` or `agent`). Raters rate decks on `/eval`, can look around the rest of the app, and can build decks (see *Playgroup rounds* below); their ratings go to `data/evals/<id>.json`. After rating a deck they see Claude's, the blind agent's and the score, never each other's or yours. Changing a saved deck, a setting or the collection returns 403 for them. Remove someone from `RATERS` to sign them out.
+- `OWNER_ID` and `OWNER_NAME` (optional, no secrets, so they can go in `fly.toml` under `[env]`): the id your ratings are saved under (`data/evals/<id>.json`, `owner` unless set) and what the site calls you when a rater is looking ("Only Robin can do that"). Set the id before you save anything: what was saved under another one isn't found.
+- `RATERS`: one personal code per rater, e.g. `{"r1": {"name": "Rater 1", "code": "long-random-code"}}` (ids lowercase, not your own id, `owner`, `claude` or `agent`). Raters rate decks on `/eval`, can look around the rest of the app, and can build decks (see *Playgroup rounds* below); their ratings go to `data/evals/<id>.json`. After rating a deck they see Claude's, the blind agent's and the score, never each other's or yours. Changing a saved deck, a setting or the collection returns 403 for them. Remove someone from `RATERS` to sign them out.
 - `SESSION_SECRET`: 32+ random characters (`openssl rand -hex 32`). Changing it signs everyone out.
 - `ANTHROPIC_API_KEY`: a key from its own Console workspace with a monthly spend limit. With it set, plans and notes go through the API (Sonnet 5.5 for plans, Haiku 5.5 for notes) instead of the `claude` CLI.
 

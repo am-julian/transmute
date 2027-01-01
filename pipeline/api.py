@@ -47,7 +47,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bracket  # noqa: E402
 import cardbase  # noqa: E402
 import unfinished  # noqa: E402
-from common import COLLECTION_ID, COLLECTION_JSON, DATA, DECKS, PREFS, load_prefs, write_whole  # noqa: E402
+from common import COLLECTION_ID, COLLECTION_JSON, DATA, DECKS, OWNER, PREFS, load_prefs, write_whole  # noqa: E402
 
 
 def binder_value(d: dict) -> float:
@@ -78,7 +78,7 @@ def _may_see(d: dict, rater: str) -> bool:
     """A deck built from a friend's collection ("collection": "R1") is for the owner and that friend only (rater id
     "r1"), like the collection itself (src/lib/collections.ts). The route sets "rater" from who's signed in."""
     own = str(d.get("collection") or "").strip().lower()
-    return not own or rater in ("owner", own)
+    return not own or rater in (OWNER, own)
 
 
 def _not_here(rater: str) -> str:
@@ -313,8 +313,8 @@ def run(req: dict):
         import swap
 
         swap.finish_cut_off()
-    op, rater = req.get("op"), str(req.get("rater") or "owner")
-    if rater == "owner" or not _eval_order():
+    op, rater = req.get("op"), str(req.get("rater") or OWNER)
+    if rater == OWNER or not _eval_order():
         return _answer(req)
     if rater == GUEST:  # their own builds, from the sample collection, are other decks and keep their scores
         return _answer(req) if COLLECTION_ID else _blind_guest(op, _answer(req))
@@ -328,8 +328,8 @@ def run(req: dict):
 
 def _run(req: dict):
     op = req.get("op")
-    rater = str(req.get("rater") or "owner")
-    if rater != "owner" and req.get("slug"):
+    rater = str(req.get("rater") or OWNER)
+    if rater != OWNER and req.get("slug"):
         _check_may_see(str(req["slug"]), rater)
     if op in FROZEN_OPS and op != "delete_deck" and not req.get("slug"):
         raise ValueError("Which deck? This change needs the deck's slug.")
@@ -342,7 +342,7 @@ def _run(req: dict):
     if op == "eval_state":
         import evals
 
-        return evals.state(str(req.get("rater") or evals.OWNER))
+        return evals.state(str(req.get("rater") or OWNER))
     if op == "eval_start":
         import evals
 
@@ -355,7 +355,7 @@ def _run(req: dict):
         import evals
 
         # The route sets "rater" from who's signed in (src/lib/access.ts); the page can't pick it.
-        rater = str(req.get("rater") or evals.OWNER)
+        rater = str(req.get("rater") or OWNER)
         evals.submit(rater, str(req["slug"]), dict(req.get("scores") or {}), req.get("note"))
         return evals.state(rater)
     if op == "refresh":
@@ -374,7 +374,7 @@ def _run(req: dict):
 
             write_whole(path, json.dumps(archetypes.score_themes(), ensure_ascii=False))
         out = json.loads(path.read_text())
-        if rater != "owner":  # the themes' votes are the owner's, as in prefs
+        if rater != OWNER:  # the themes' votes are the owner's, as in prefs
             for t in out.get("themes", []):
                 t["vote"] = 0
         return out
@@ -413,7 +413,7 @@ def _run(req: dict):
         from shells import build_for
 
         frozen = set() if rater == GUEST else _eval_order()  # a guest's builds are in the demo's folder, not the round's
-        by_rater = rater not in ("owner", GUEST)
+        by_rater = rater not in (OWNER, GUEST)
         slug_, new = req.get("slug") or None, bool(req.get("new"))
         if by_rater:  # a rater's build goes in their own slot, whatever the page asked for
             slug_, new = _rater_slot(str(req["commander"]), req.get("playstyle"), req.get("mode") or "free", rater)
@@ -544,7 +544,7 @@ def _run(req: dict):
                          slug=upgrade_slug(base, budget), save=False)
         if not deck["valid"]:
             raise ValueError("; ".join(deck.get("errors") or ["Couldn't build that upgrade."]))
-        if rater not in ("owner", GUEST):
+        if rater not in (OWNER, GUEST):
             deck["creator"] = rater
         return _save_upgrade(deck, base, budget)
     if op == "delete_deck":
@@ -619,7 +619,7 @@ def _run(req: dict):
         d.setdefault("built_at", _mtime_date(p))
         d["replaced_images"] = _replaced_images(d)
         d["variants"] = v = _variants_open_to(_variants(d["commander"]["name"], name), rater)
-        if rater != "owner":  # "Your pick" is the owner's pick: to anyone else it's wrong
+        if rater != OWNER:  # "Your pick" is the owner's pick: to anyone else it's wrong
             for c in d.get("cards", []) + d.get("upgrades", []) + d.get("buy_list", []):
                 if c.get("why"):
                     c["why"] = c["why"].removesuffix(" Your pick.")
@@ -670,7 +670,7 @@ def _run(req: dict):
                     prefs.setdefault("votes", {})[req["vote"]["key"]] = int(req["vote"]["value"])
                 write_whole(PREFS, json.dumps(prefs, indent=1))
         prefs = load_prefs()
-        if rater != "owner":  # the owner's votes are private: a rater sees the settings, not the votes
+        if rater != OWNER:  # the owner's votes are private: a rater sees the settings, not the votes
             prefs = {**prefs, "votes": {}}
         return prefs
     raise ValueError(f"unknown op: {op}")
@@ -726,7 +726,7 @@ def _mtime_date(p: Path) -> str:
     return datetime.date.fromtimestamp(p.stat().st_mtime).isoformat()
 
 
-def _existing(commander: str, rater: str = "owner") -> list[dict]:
+def _existing(commander: str, rater: str = OWNER) -> list[dict]:
     """Every saved deck of this commander, newest first: what a reveal says is already built. Hidden builds included
     (marked "hidden"), so a rebuild opens or replaces a saved deck knowingly instead of building over it."""
     from naming import display_title, kind_of, parent_of

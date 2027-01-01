@@ -10,7 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fit  # noqa: E402
-from cardbase import COLLECTION_ID, COLLECTION_JSON, DECKS, Card, CardBase  # noqa: E402,F401
+from cardbase import COLLECTION_ID, COLLECTION_JSON, DECKS, OWNER, Card, CardBase  # noqa: E402,F401
 from taxonomy import COLOR_ORDER, ROLE_ORDER  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent

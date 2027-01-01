@@ -30,7 +30,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cardbase  # noqa: E402
-from common import DATA, append_row, fits, slug, write_whole  # noqa: E402
+from common import DATA, OWNER, append_row, fits, slug, write_whole  # noqa: E402
 from taxonomy import THEMES  # noqa: E402
 
 PLANS = DATA / "plans"
@@ -1089,7 +1089,7 @@ TIMINGS = DATA / "plan-timings.jsonl"
 
 def _timing(cmd, ps, step: str, seconds: float, **more):
     row = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "commander": cmd.name, "playstyle": _ps_key(ps),
-           "who": os.environ.get("TRANSMUTE_PLAN_WHO") or "owner", "step": step, "seconds": round(seconds, 1), **more}
+           "who": os.environ.get("TRANSMUTE_PLAN_WHO") or OWNER, "step": step, "seconds": round(seconds, 1), **more}
     try:
         with TIMINGS.open("a") as fh:
             fh.write(json.dumps(row, ensure_ascii=False) + "\n")

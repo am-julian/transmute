@@ -4,6 +4,7 @@ at or above the median precon. The games then say who was right (Dec 24, 2026).
 
   python3 pipeline/predict.py status    how many lists have a prediction, how many missed out, and what a prediction costs
   python3 pipeline/predict.py score     the predictions against the games so far, from OPENS on (see "Kept apart")
+  python3 pipeline/predict.py fresh     whether the corrected chances hold on decks they weren't fitted on, once FRESH_LISTS are in
 
 **Blind.** One Claude call per list (explore.py starts it right after the build, and waits for it before the next games start). It
 sees the commander, the 99 cards with their printed text, and what the bar is. It has no tools and starts in a temporary folder,
@@ -36,6 +37,21 @@ How score works, written down before the first prediction:
 - Beside it: the same against the lab's own starting guess, and, on the lists the games have settled (strength.PROVEN or
   strength.GIVE_UP, a group that leaves out the close ones), right or wrong and how often Claude put the stronger of two higher.
 It needs no Forge and no card data: the games, data/sims/rankings.json (which decks are precons) and the explore history.
+
+**Corrected chances (Dec 31, 2026).** On the 571 December lists Claude put decks in the right order but said 69% on average where about
+50% were at precon level. corrected() turns what it said into a chance that fits: 50% becomes 14%, 70% 47% and 80% 71%. It never
+changes the order. Its two numbers come from all 571 lists, the undecided ones too, each weighed by how much its games say. On lists left out
+of the fit, a group's chance was off by 1 to 3 points on average, which is within the noise, against 20 for what Claude said.
+
+The fresh test, written down before the first January list:
+- It takes the first FRESH_LISTS lists predicted from FRESH on that can play, whatever their results. Left out and counted: lists asked with
+  another prompt or answered by another model than in December (the correction isn't about those), predicted too late, broken or
+  holding a combo, and second builds of commanders the lab had given up on.
+- It is judged on the games up to FRESH_DAYS days after the last of them reached strength.FLOOR games, so it says the same whenever it runs.
+- They go into three equal groups by corrected chance. The correction holds if a group's average chance is within FRESH_GAP of the share
+  its games show, on average over the three. In simulation that passes 96% of the time if the correction is right, about 70% if it is 7
+  points too high, 12% if 14 points, and never with what Claude said: a pass rules out a big error, not a small one.
+- Nothing is fitted again before that. January's decks are all built as a third of December's were ("today", split.py).
 """
 from __future__ import annotations
 
@@ -46,7 +62,9 @@ import os
 import random
 import sys
 import time
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -63,6 +81,12 @@ TIMEOUT = 180      # seconds for one call, and the longest finish() may take: th
 TRIES = 6          # failed calls for one list before we leave it out
 OPENS = "2026-12-31"  # nobody looks at the chances before this day
 DRAWS = 1000       # for the range of the difference
+CORRECTION = (-1.082, 1.178)  # corrected(): fitted on the 571 lists of Dec 25 to 31 (sims/daily at 9627deaa)
+FRESH = "2027-01-01"  # lists predicted from here on test the correction. score() stops before them
+FRESH_LISTS = 200  # how many it takes: about two weeks of new commanders
+FRESH_DAYS = 3     # days of games after the last of them has strength.FLOOR
+FITTED = "a38ce1e1"  # the version() that was asked in December
+FRESH_GAP = 0.10   # how far off a group may be, on average, for the correction to hold
 GROUP = 10         # lists in a group before the report says what share of them is at precon level
 
 PROMPT = """You judge a Commander (EDH) deck on sight, before it has played a game.
@@ -252,6 +276,36 @@ def order(strong: list[float], weak: list[float]) -> float | None:
     return sum((p > q) + (p == q) / 2 for p in strong for q in weak) / (len(strong) * len(weak)) if strong and weak else None
 
 
+def corrected(p: float) -> float:
+    """The chance that a list is at precon level when Claude says p."""
+    a, b = CORRECTION
+    return strength.phi(a + b * math.log(p / (1 - p)))
+
+
+def level_share(lists: list[dict], start: tuple[float, float]) -> float:
+    """The share of these lists at precon level, from their games alone. Adding up the lab's chances would lean on its starting guess (`start`:
+    mean and spread) for a list with few games. So that guess is taken out of each list's strength again, and the group gets the mean
+    and spread that fit best. A list still undecided counts too, for as much as its games say."""
+    m0, s0 = start
+    seen = []
+    for x in lists:
+        w = max(1 / x["sd"] ** 2 - 1 / s0 ** 2, 1e-3)  # what the games add
+        seen.append(((x["edge"] / x["sd"] ** 2 - m0 / s0 ** 2) / w, 1 / w))
+    best = max((sum(-math.log(v + t * t) - (y - m) ** 2 / (v + t * t) for y, v in seen), m / t)
+               for m in [i / 20 for i in range(-50, 51)] for t in [i / 10 for i in range(1, 16)])
+    return strength.phi(best[1])
+
+
+def holds(lists: list[dict], start: tuple[float, float]) -> tuple[list[tuple[int, float, float, float]], float]:
+    """Three equal groups by corrected chance: (lists, said, corrected, the games' share) of each, and the average gap of the last two."""
+    xs = sorted(lists, key=lambda x: (x["said"], x["id"]))
+    n = len(xs)
+    parts = [xs[n * i // 3:n * (i + 1) // 3] for i in range(3)]
+    mean = lambda v: sum(v) / len(v)  # noqa: E731
+    out = [(len(g), mean([x["said"] for x in g]), mean([corrected(x["said"]) for x in g]), level_share(g, start)) for g in parts]
+    return out, mean([abs(c - t) for _, _, c, t in out])
+
+
 def compare(rs: list[dict], builds: list[dict], gs: list[dict], precons: set[str], ours: set[str] = frozenset()) -> dict:
     """The lists that count for the score, and the ones left out, by reason. Only games with the strong AI, like the count."""
     have, first = said(rs), first_run(gs)
@@ -261,8 +315,9 @@ def compare(rs: list[dict], builds: list[dict], gs: list[dict], precons: set[str
     late = {k for k, r in have.items() if k in first and first[k] <= r["at"]}
     few = {k for k in have if k not in late and st[k]["games"] < strength.FLOOR}
     new = st["(new)"]["chance"]
-    return {"new": new, "late": sorted(late), "few": sorted(few), "none": [v["id"] for v in missed(rs, builds, first)],
-            "lists": [{**have[k], "said": have[k]["chance"], "truth": st[k]["chance"], "odds": odds(st[k]["chance"], new), "games": st[k]["games"]}
+    return {"new": new, "start": (st["(new)"]["edge"], st["(new)"]["sd"]), "late": sorted(late), "few": sorted(few), "none": [v["id"] for v in missed(rs, builds, first)],
+            "lists": [{**have[k], "said": have[k]["chance"], "truth": st[k]["chance"], "odds": odds(st[k]["chance"], new), "games": st[k]["games"],
+                       "edge": st[k]["edge"], "sd": st[k]["sd"]}
                       for k in have if k not in late | few]}
 
 
@@ -302,12 +357,66 @@ def report(c: dict) -> list[str]:
     return out
 
 
+def judged(rs: list[dict], gs: list[dict]) -> dict:
+    """compare() on the lab's own files."""
+    d = json.loads(sim.RANKINGS.read_text())
+    of = lambda *kinds: {x["id"] for x in d["decks"] if x["kind"] in kinds}  # noqa: E731
+    return compare(rs, history(), gs, of("precon"), of("ours", "previous", "explore"))
+
+
+def fresh_lists(rs: list[dict], builds: list[dict], gs: list[dict], combos: dict) -> tuple[list[dict], Counter]:
+    """The lists the fresh test takes, and why the others from January were left out. Never by how they did."""
+    model = Counter(r.get("model") for r in rs if r["at"] < FRESH and r["version"] == FITTED and "chance" in r).most_common(1)
+    of, first, out, why = {v["id"]: v for v in builds}, first_run(gs), [], Counter()
+    for k, r in said([r for r in rs if r["at"] >= FRESH]).items():
+        v = of.get(k)
+        if r["version"] != FITTED or not model or r.get("model") != model[0][0]:
+            why["asked another way or answered by another model"] += 1
+        elif k in first and first[k] <= r["at"]:
+            why["predicted too late"] += 1
+        elif not v or v["stage"] == "archived" or v.get("combos") or combos.get(k):
+            why["can't play"] += 1
+        elif v.get("retry"):
+            why["second builds"] += 1
+        else:
+            out.append(r)
+    return out[:FRESH_LISTS], why
+
+
+def cut_off(ids: set[str], gs: list[dict]) -> str | None:
+    """Until when games count: FRESH_DAYS after the last of these lists had strength.FLOOR of them. None if that is still to come."""
+    left, last = {k: strength.FLOOR for k in ids}, None
+    for g in sorted(gs, key=lambda g: g["at"]):
+        for s in g["seats"]:
+            if left.get(s):
+                left[s] -= 1
+                last = g["at"] if not left[s] else last
+    if any(left.values()) or not last:
+        return None
+    end = (datetime.fromisoformat(last) + timedelta(days=FRESH_DAYS)).isoformat(timespec="seconds")
+    return end if usage.now() >= end else None
+
+
+def fresh():
+    gs = [g for g in sim.games() if g.get("mc")]
+    rs, why = fresh_lists(rows(), history(), gs, sim.combos())
+    others = f"Left out: {', '.join(f'{n} {w}' for w, n in why.items()) or 'none'}."
+    end = cut_off({r["id"] for r in rs}, gs) if len(rs) == FRESH_LISTS else None
+    if not end:
+        raise SystemExit(f"{len(rs)} of {FRESH_LISTS} lists so far. {others} The test opens {FRESH_DAYS} days after the last of them has {strength.FLOOR} games.")
+    c = judged(rs, [g for g in gs if g["at"] <= end])
+    parts, gap = holds(c["lists"], c["start"])
+    print(f"The first {len(c['lists'])} lists from {FRESH} on, by their games up to {end}. {others}")
+    for n, p, q, t in parts:
+        print(f"  {n} lists: Claude said {p:.0%}, corrected {q:.0%}, games about {t:.0%}")
+    print(f"Average gap {100 * gap:.0f} points (at most {100 * FRESH_GAP:.0f}): the correction " + ("holds." if gap <= FRESH_GAP else "doesn't hold."))
+
+
 def score():
     if usage.now() < OPENS:
         raise SystemExit(f"The predictions stay closed until {OPENS}, so that nothing the lab does can lean on them.")
-    d = json.loads(sim.RANKINGS.read_text())
-    of = lambda *kinds: {x["id"] for x in d["decks"] if x["kind"] in kinds}  # noqa: E731
-    c = compare(rows(), history(), sim.games(), of("precon"), of("ours", "previous", "explore"))
+    c = judged([r for r in rows() if r["at"] < FRESH], sim.games())  # the lists after that are for fresh()
+    c["none"] = [v["id"] for v in history() if v["id"] in c["none"] and v["built"] < FRESH]
     print("\n".join(report(c)))
     asked = sorted({(x["version"], x["model"]) for x in c["lists"]})
     for v, m in asked if len(asked) > 1 else []:  # the prompt or the model changed on the way
@@ -332,6 +441,6 @@ def status():
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2 or sys.argv[1] not in ("status", "score"):
+    if len(sys.argv) != 2 or sys.argv[1] not in ("status", "score", "fresh"):
         raise SystemExit(__doc__)
-    {"status": status, "score": score}[sys.argv[1]]()
+    {"status": status, "score": score, "fresh": fresh}[sys.argv[1]]()

@@ -16,7 +16,7 @@ import forge.game.zone.ZoneType;
 
 /**
  * Who saddles a mount that sacrifices its saddler for cards (Gitrog). Forge taps its worst creature, which decides the
- * sacrifice before anyone thinks about it. The owner's rule (Dec 22): it is a trade. Would I turn this creature into X cards
+ * sacrifice before anyone thinks about it. Julian's rule (Dec 22): it is a trade. Would I turn this creature into X cards
  * and maybe X lands, where X is its power? A big plain body, always; a Lotus Cobra, for two cards when there are lands to
  * drop; a Sheoldred, only when the lands or an empty hand make it worth it. Saddle with the best trade, or not at all.
  * Values are in cards.

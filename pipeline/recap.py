@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 from datetime import datetime, timedelta
@@ -35,7 +36,7 @@ NOTHING_NEW = 3
 # Gmail's connector drops backgrounds, so the email sets none: body text keeps the mail app's own color, and these can be
 # read on white and on a dark theme alike (recap_check.py measures them).
 MUTED, LINE, VIOLET, UP, DOWN = "#6f7285", "#dcdae8", "#7060e0", "#1b8267", "#c9433a"
-PAGE = "https://example.com/rankings"  # where your rankings page is (sim/LAB.md, step 4)
+PAGE = os.environ.get("RANKINGS_PAGE", "").strip()  # where your rankings page is, if you have one: the email links to it
 KINDS = {"ours": "Ours", "precon": "Precon", "people": "Player", "explore": "New build"}
 
 
@@ -276,7 +277,7 @@ def html(c: dict, lead: str) -> str:
            stat(show(c["precon_pct"]), "precon win rate"), "</tr></table>",
            section("Power rankings", table(board)
                    + f'<p style="font-size:12px;color:{MUTED};margin:6px 0">Bold is ours. ± is two standard deviations, so close ratings are a toss-up.</p>'
-                   + f'<p style="margin:6px 0"><a href="{PAGE}" style="color:{VIOLET}">See the full power rankings</a></p>')]
+                   + (f'<p style="margin:6px 0"><a href="{escape(PAGE)}" style="color:{VIOLET}">See the full power rankings</a></p>' if PAGE else ""))]
     if moves:
         out.append(section("Biggest movers", table(moves)))
     if lines := star_lines(c):
@@ -309,7 +310,7 @@ def text(c: dict, lead: str) -> str:
     pct = lambda p: "n/a" if p is None else f"{p}%"  # noqa: E731
     out = [lead, "", f"{c['new']} games ({span(c)}). Our win rate {pct(c['ours_pct'])}, {PAR}% is par; precons {pct(c['precon_pct'])}.", "", "POWER RANKINGS"]
     out += [f"{r['rank']}. {r['name']}: {r['rating']} ± {r['pm']}, {r['winpct']:.0f}% wins, {signed(r['move'])}" for r in c["rows"][:TOP]]
-    out += [f"Full power rankings: {PAGE}"]
+    out += [f"Full power rankings: {PAGE}"] if PAGE else []
     if c["up"] or c["down"]:
         out += ["", "BIGGEST MOVERS"] + [f"{signed(r['move'])} {r['name']} (now #{r['rank']})" for r in c["up"] + c["down"]]
     if star_lines(c):

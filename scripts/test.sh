@@ -41,6 +41,8 @@ echo "== half_deleted_check (a delete stopped halfway can be finished)"
 python3 pipeline/half_deleted_check.py || failed+=("half_deleted_check")
 echo "== sent_twice_check (a save whose answer was lost, sent again, counts once)"
 python3 pipeline/sent_twice_check.py || failed+=("sent_twice_check")
+echo "== ownership_check (a deck from a friend's collection is changed with their cards, not the owner's)"
+python3 pipeline/ownership_check.py || failed+=("ownership_check")
 echo "== replan_over_swap_check (a rebuild keeps a card change made while it ran)"
 python3 pipeline/replan_over_swap_check.py || failed+=("replan_over_swap_check")
 echo "== undo_twice_check (Undo pressed twice says the card is back, and changes nothing more)"
@@ -104,6 +106,8 @@ echo "== cut_line_check (a log line cut off by a crash costs nothing else)"
 python3 pipeline/cut_line_check.py || failed+=("cut_line_check")
 echo "== access_check (owner, rater, public-demo guest: who may call and open what)"
 node --experimental-strip-types --no-warnings scripts/access_check.mjs || failed+=("access_check")
+echo "== owner_check (OWNER_ID and OWNER_NAME: the site and the pipeline look for what the owner saved under one id)"
+node --experimental-strip-types --no-warnings scripts/owner_check.mjs || failed+=("owner_check")
 echo "== type_check (text sizes stay on the brand's scale)"
 node scripts/type_check.mjs || failed+=("type_check")
 echo "== upload_check (an upload that is cut off leaves the old card list)"
@@ -140,6 +144,8 @@ python3 pipeline/ab_check.py || failed+=("ab_check")
 echo "== lessontest_check (lesson tests: what may be tested, the result at 300 pairs, the PR's two files)"
 python3 pipeline/lessontest_check.py || failed+=("lessontest_check")
 
+echo "== lessonround_check (the owner and Claude predict which lessons help: sealed answers, the score)"
+python3 pipeline/lessonround_check.py || failed+=("lessonround_check")
 echo "== stylelab_check (playstyle tests and the 2027 game budget: the clock, the checks on a deck, the games, a pause)"
 python3 pipeline/stylelab_check.py || failed+=("stylelab_check")
 

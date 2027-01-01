@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { GUEST_BUILD_OPS, GUEST_HEAVY_OPS, mayCall, pinnedBudget, RATER_BUILD_OPS, RATER_HEAVY_OPS, viewerFrom } from "@/lib/access";
+import { GUEST_BUILD_OPS, GUEST_HEAVY_OPS, mayCall, OWNER_ID, pinnedBudget, RATER_BUILD_OPS, RATER_HEAVY_OPS, viewerFrom } from "@/lib/access";
 import { ANALYTICS, type ViewerKind } from "@/lib/analytics";
 import { type Ended, resultCommander, sendServerEvent, visitorIp } from "@/lib/analytics-server";
 import { collectionEnv, collectionFrom, DEFAULT_COLLECTION } from "@/lib/collections";
@@ -102,7 +102,7 @@ export async function POST(request: Request) {
     env = { ...(showcase ? collectionEnv(DEFAULT_COLLECTION) : env), TRANSMUTE_NO_CLAUDE: "1" };
   }
   // Who the ratings belong to comes from the sign-in, never from the page.
-  body.rater = viewer.kind === "rater" ? viewer.id : guest ? "guest" : "owner";
+  body.rater = viewer.kind === "rater" ? viewer.id : guest ? "guest" : OWNER_ID;
   try {
     const result = await runPipeline(body, !guest && PLAN_OPS.has(body.op) ? PLAN_TIMEOUT_MS : undefined, env, request.signal, guest);
     const got = result as { valid?: unknown; built?: unknown } | null;

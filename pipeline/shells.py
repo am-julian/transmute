@@ -20,7 +20,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cardbase  # noqa: E402
-from common import card_json, emit, load_prefs, owned_ok  # noqa: E402
+from common import OWNER, card_json, emit, load_prefs, owned_ok  # noqa: E402
 from core import build_core  # noqa: E402
 from finish import finish  # noqa: E402
 from plan import card_steps, narrow as plans_narrow
@@ -213,7 +213,7 @@ def _just_saved(deck: dict, base: str, who: str) -> dict | None:
             d = json.loads(p.read_text())
         except (OSError, ValueError):
             continue
-        if d.get("moxfield") == deck["moxfield"] and (d.get("creator") or "owner") == who and d.get("budget") == deck.get("budget"):
+        if d.get("moxfield") == deck["moxfield"] and (d.get("creator") or OWNER) == who and d.get("budget") == deck.get("budget"):
             return d
     return None
 
@@ -246,7 +246,7 @@ def build_for(name: str, save: bool = True, cb=None, prefs=None, use_plan: bool 
     slug: save over this deck (a rebuild, Replace, Re-plan). new: save beside any deck already there.
     locked: the caller already holds swap.lock.
     creator: the playgroup rater whose deck this is, in it from its first save (an unmarked deck is the owner's).
-    once: with new, who asks ("owner" or a rater's id). The same build sent again (its answer was lost, or it's still
+    once: with new, who asks (OWNER or a rater's id). The same build sent again (its answer was lost, or it's still
     running) hands back the deck the first one saved, not a second copy.
     keep: decks that must stay as they are (an eval round is on): a build that would go over one isn't saved.
     """

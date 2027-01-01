@@ -21,7 +21,7 @@ import forge.game.zone.ZoneType;
 
 /**
  * Attack first, cast afterwards. Forge's strong AI cast 81% of its spells before combat on turns it attacked (144 games,
- * Dec 22), tapping the creatures that should have attacked. The owner's rules (Dec 22); nothing here names a card:
+ * Dec 22), tapping the creatures that should have attacked. Julian's rules (Dec 22); nothing here names a card:
  *  - with something ready to attack, a sorcery-speed spell waits for the second main phase, unless it helps the attack
  *    (removal, a pump, haste, counters, a trigger in play that grows something, a body to saddle with), amplifies it
  *    (Ouroboroid's start of combat trigger, Isshin doubling attack triggers, a damage doubler) or makes mana;

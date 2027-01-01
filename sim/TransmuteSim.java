@@ -24,7 +24,7 @@ import forge.util.MyRandom;
 import forge.view.TimeLimitedCodeBlock;
 
 /**
- * Plays Commander games between Forge AI players for Transmute's simulated-games batch.
+ * Plays Commander games between Forge AI players for Transmute's simulated-games batch (JUL-60).
  *
  * Usage: java -cp forge.jar:. TransmuteSim <pods file> [--mc] [--timeout SECONDS]
  * Each line of the pods file is one game: game id|seed|log path|deck.dck|deck.dck|... (2 to 4 decks, in seat order).

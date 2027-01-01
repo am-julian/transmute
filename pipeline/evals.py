@@ -5,7 +5,7 @@ Eval mode freezes the decks: while it's on, the deck page hides the score and tu
 that changes a deck (Replace, Add, Rebuild, Re-plan), and eval notes never become plan lessons.
 
 Each deck is rated on half stars (0.5-5), one file per rater (data/evals/<rater>.json):
-  owner  you, through the app
+  owner   you, through the app (or your OWNER_ID)
   claude  the session that built the scorer (knows the scores), written from the command line
   agent   a fresh agent with no scores and no plan context, written from the command line
   <id>    a playgroup rater, through the app over Cloudflare Access (ids from data/raters.json)
@@ -40,11 +40,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import offsite  # noqa: E402
-from common import DATA, slug, write_whole  # noqa: E402
+from common import DATA, OWNER, slug, write_whole  # noqa: E402
 
 DIR = DATA / "evals"
 STATE = DIR / "state.json"
-OWNER = "owner"
 AI_RATERS = ("claude", "agent")  # the sealed ratings every human rater sees after rating
 RATER_ID = re.compile(r"^[a-z0-9][a-z0-9_-]{0,31}$")
 CRITERIA = {

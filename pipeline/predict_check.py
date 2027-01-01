@@ -7,6 +7,7 @@ import math
 import os
 import random
 import re
+import statistics
 import sys
 import tempfile
 import time
@@ -214,6 +215,7 @@ check("nor one that had played before the predictions began", [v["id"] for v in 
 decks = {i: {"id": i, "source": f"{'forge' if i[0] == 'p' else 'explore'}:{i.split('@')[0].removeprefix('explore-')}"} for i in [*precons, *ours]}
 lab = strength.of_field([g for g in games if g["mc"]], decks)
 check("the chances are the lab's own", [round(x["truth"] - lab[x["id"]]["chance"], 9) for x in part["lists"]], [0.0])
+check("with the strength behind them", [round(strength.phi(x["edge"] / x["sd"]) - x["truth"], 9) for x in part["lists"]], [0.0])
 check("too few lists is no error", predict.report(part)[-1], "Too few to compare.")
 now, usage.now = usage.now, lambda: "2026-12-30T23:59:59"
 try:
@@ -232,6 +234,99 @@ shown = shown.getvalue()
 check("from then on the whole report prints, also for each model that answered", (shown.count("better than a guess."), "Only prompt v, answered by n" in shown, "60 lists predicted (0 too late" in shown), (3, True, True))
 want = [x["truth"] for x in predict.compare(predict.rows(), [], games, set(precons))["lists"]]
 check("with the same chances", all(f"{t:4.0%}" in shown for t in want))
+usage.now = now
+
+# The corrected chances and their fresh test.
+check("the correction, at the numbers the docs give", [round(predict.corrected(p), 2) for p in (0.5, 0.7, 0.8)], [0.14, 0.47, 0.71])
+check("it never changes the order", [predict.corrected(i / 100) for i in range(1, 100)] == sorted(predict.corrected(i / 100) for i in range(1, 100)))
+start = (-0.1, 0.6)
+
+
+def seen(strength_, sd, i, start=start):
+    """A list as the lab's fit shows it: what its games say (strength_, sd), pulled towards the lab's starting guess."""
+    w, w0 = 1 / sd ** 2, 1 / start[1] ** 2
+    return {"id": f"explore-f{i}@1", "edge": (strength_ * w + start[0] * w0) / (w + w0), "sd": (w + w0) ** -0.5}
+
+
+def january(seed, n, right=True):
+    rng, out = random.Random(seed), []
+    for i in range(n):
+        p = min(0.95, max(0.2, rng.gauss(0.7, 0.13)))
+        want = statistics.NormalDist().inv_cdf(predict.corrected(p) if right else p)
+        sd = rng.choice([0.25, 0.4, 0.6])
+        out.append({**seen(0.5 * (want + rng.gauss(0, 1)) + rng.gauss(0, sd), sd, i), "said": p})
+    return out
+
+
+def group(mean, spread, sd, n=400):
+    return [seen(random.Random(i).gauss(mean, spread) + random.Random(-i - 1).gauss(0, sd), sd, i) for i in range(n)]
+
+
+# Few games a list, so the lab's guess weighs a lot: true shares of 2%, 50%, 98%, and 75% with a wide spread.
+shares = [predict.level_share(group(m, s, 0.6), start) for m, s in ((-0.6, 0.3), (0, 0.3), (0.6, 0.3), (0.8, 1.2))]
+check("a group's share comes from its games, not from the lab's guess", [abs(a - b) < 0.07 for a, b in zip(shares, (0.02, 0.5, 0.98, 0.75))], [True] * 4)
+other = (-1.2, 0.45)
+same = [seen(random.Random(i).gauss(0.2, 0.7), 0.6, i, by) for by in (start, other) for i in range(300)]
+check("whatever that guess is, the answer is the same", abs(predict.level_share(same[:300], start) - predict.level_share(same[300:], other)) < 1e-6)
+lab_says = sum(strength.phi(x["edge"] / x["sd"]) for x in group(0.6, 0.3, 0.6)) / 400
+check("where the lab's chances alone would be far off", lab_says < 0.85)
+results = [predict.holds(january(i, predict.FRESH_LISTS, right), start)[1] <= predict.FRESH_GAP for right in (True, False) for i in range(6)]
+check("the test passes when the correction is right, not when Claude was right all along", (sum(results[:6]) >= 5, sum(results[6:])), (True, 0))
+parts, gap = predict.holds(january(1, 200), start)
+check("three equal groups, by what Claude said", ([g[0] for g in parts], parts[0][1] < parts[1][1] < parts[2][1]), ([66, 67, 67], True))
+check("the gap doesn't cancel out between groups", round(gap, 9), round(sum(abs(g[2] - g[3]) for g in parts) / 3, 9))
+
+# fresh(): which lists, until when, and both verdicts.
+listing = lambda n, at, **kw: row(f"explore-j{n}@1", at, chance=0.8, version=predict.FITTED, model="judge", **kw)  # noqa: E731
+december = [listing(900, "2026-12-26T00:00:00")]
+rs = december + [listing(n, f"2027-01-02T00:00:{n:02d}") for n in range(10)]
+rs[1]["model"], rs[2]["version"] = "another", "another"
+rs.append(listing(11, "2026-12-31T23:00:00") | {"version": "another"})  # a late change in December isn't what was fitted
+built = [b(f"j{n}") for n in range(10)]
+built[3]["stage"], built[4]["combos"], built[5]["retry"] = "archived", [["x", "y"]], 1
+lost_all = [{"run": "20270102-000100", "at": "2027-01-02T01:00:00", "seats": ["explore-j2@1", "explore-j7@1", "p0@1"], "winner": 2}]
+predict.FRESH_LISTS = 2
+taken, why = predict.fresh_lists(rs, built, lost_all, {"explore-j6@1": [["x", "y"]]})
+check("it takes the first lists that can play, asked as in December, whatever their results", [r["id"] for r in taken], ["explore-j2@1", "explore-j7@1"])
+check("and counts the rest by reason", dict(why), {"asked another way or answered by another model": 2, "can't play": 3, "second builds": 1})
+late = predict.fresh_lists(rs, built, [{**lost_all[0], "run": "20270102-000001"}], {})[1]
+check("one predicted after its first run began is out", late["predicted too late"], 2)
+many = [{"at": f"2027-01-{d:02d}T00:00:00", "seats": ["a", "b"] if d <= 15 else ["b"]} for d in range(1, 20)]
+usage.now = lambda: "2027-01-18T00:00:00"
+check("games count until three days after the last list has 15", predict.cut_off({"a", "b"}, many), "2027-01-18T00:00:00")
+check("not while one is short of them", predict.cut_off({"a", "c"}, many), None)
+usage.now = lambda: "2027-01-17T23:59:59"
+check("and not before those days are over", predict.cut_off({"a", "b"}, many), None)
+
+
+def printed(f):
+    with contextlib.redirect_stdout(io.StringIO()) as text:
+        try:
+            f()
+        except SystemExit as e:
+            return str(e)
+    return text.getvalue()
+
+
+predict.FRESH_LISTS, usage.now = 60, lambda: "2027-02-01T00:00:00"
+base_games = [g | {"run": "20270105-000000", "at": "2027-01-05T00:00:00"} for g in games if g["mc"]]
+save_games = lambda gs: sim.GAMES.write_text("".join(json.dumps(g) + "\n" for g in gs))  # noqa: E731
+write = lambda rs: predict.LOG.write_text("".join(json.dumps(r) + "\n" for r in rs))  # noqa: E731
+sim.EXPLORE_HISTORY.write_text(json.dumps({"decks": {i: b(i, id=i) for i in ours} | {"later": b("later", built="2027-01-03")}}))
+sim.COMBOS = tmp / "none.json"
+save_games(base_games)
+asked_in = lambda chance: december + [row(i, f"2027-01-02T00:{n // 60:02d}:{n % 60:02d}", chance=chance(v), version=predict.FITTED, model="judge") for n, (i, v) in enumerate(ours.items())]  # noqa: E731
+write(asked_in(lambda v: 0.9 if v > 0 else 0.4))
+yes = printed(predict.fresh)
+save_games(base_games + [{**base_games[0], "at": "2027-01-20T00:00:00", "seats": [k[0], "p0@1"], "winner": 1}] * 300)
+check("games after that change nothing", printed(predict.fresh), yes)
+save_games(base_games)
+write(asked_in(lambda v: 0.95))
+no = printed(predict.fresh)
+check("both verdicts", [x.strip().split(": the correction ")[-1] for x in (yes, no)], ["holds.", "doesn't hold."])
+write(asked_in(lambda v: 0.9)[:-1])
+check("it stays closed until every list is in, and says what it left out", printed(predict.fresh).startswith("59 of 60 lists so far. Left out: none."))
+check("the December score leaves January alone", (lambda t: ("0 lists scored" in t, "0 built since" in t, "explore-" in t))(printed(predict.score)), (True, True, False))
 usage.now = now
 
 # Kept apart: only explore.py's command starts it, and nothing reads the file.

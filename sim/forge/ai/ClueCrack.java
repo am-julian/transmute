@@ -21,7 +21,7 @@ import forge.game.zone.ZoneType;
  * "Pay N, sacrifice this: draw a card" (Clues and the like). Forge's strong AI built a dozen Clues and cracked about one
  * (8 cracks in 60 games, Dec 23): the Monte Carlo evaluator scores any noncreature permanent at 50 points and a card in
  * hand at 5, so cracking always looked like a loss, and on its own turn the heuristics only cracked with an empty hand.
- * The owner's rule (Dec 23): spend mana that would otherwise go unused on them, at the end of the turn before ours and in
+ * Julian's rule (Dec 23): spend mana that would otherwise go unused on them, at the end of the turn before ours and in
  * our second main phase when nothing in hand is worth casting, keeping mana for instant-speed interaction in hand.
  * A W/U flicker deck also spent every second main phase flickering its Clue maker, so with three or more Clues out the
  * cracks come before abilities that make more of them (see last).
